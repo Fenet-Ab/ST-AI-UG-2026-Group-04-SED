@@ -18,9 +18,13 @@ def get_node_paths(node, path=()):
 
     if isinstance(node, OperatorNode):
         for index, child in enumerate(node.children):
+<<<<<<< HEAD
             paths.extend(
                 get_node_paths(child, path + (index,))
             )
+=======
+            paths.extend(get_node_paths(child, path + (index,)))
+>>>>>>> ee139402ca71ff0a9e4a928710754b496be46eac
 
     return paths
 
@@ -34,9 +38,13 @@ def replace_subtree(node, path, replacement):
     if isinstance(node, OperatorNode):
         index = path[0]
 
+<<<<<<< HEAD
         new_children = [
             child for child in node.children
         ]
+=======
+        new_children = [child for child in node.children]
+>>>>>>> ee139402ca71ff0a9e4a928710754b496be46eac
 
         new_children[index] = replace_subtree(
             new_children[index],
@@ -118,6 +126,7 @@ def crossover(
     replacement1 = ExpressionTree(subtree2).copy().root
     replacement2 = ExpressionTree(subtree1).copy().root
 
+<<<<<<< HEAD
     child1 = ExpressionTree(
         replace_subtree(root1, path1, replacement1)
     )
@@ -125,6 +134,11 @@ def crossover(
     child2 = ExpressionTree(
         replace_subtree(root2, path2, replacement2)
     )
+=======
+    child1 = ExpressionTree(replace_subtree(root1, path1, replacement1))
+
+    child2 = ExpressionTree(replace_subtree(root2, path2, replacement2))
+>>>>>>> ee139402ca71ff0a9e4a928710754b496be46eac
 
     # Reject offspring that exceed the maximum allowed depth.
     if child1.depth() > max_depth:
