@@ -64,9 +64,6 @@ def repair_expression(
         if isinstance(node, PiNode):
             return PiNode()
 
-        if isinstance(node, PiNode):
-            return PiNode()
-
         if isinstance(node, VariableNode):
             if node.index >= n_variables:
                 new_index = node.index % n_variables
