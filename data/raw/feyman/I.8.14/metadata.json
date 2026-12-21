@@ -1,0 +1,41 @@
+{
+    "dataset_name": "I.8.14",
+    "benchmark": "Feynman",
+    "benchmark_version": "1.0.0",
+    "source": "SRToolkit",
+    "source_version": "1.6.0",
+    "n_samples": 10000,
+    "n_features": 4,
+    "X_shape": [
+        10000,
+        4
+    ],
+    "y_shape": [
+        10000
+    ],
+    "seed": 42,
+    "ground_truth": [
+        "sqrt",
+        "(",
+        "(",
+        "X_1",
+        "-",
+        "X_0",
+        ")",
+        "^2",
+        "+",
+        "(",
+        "X_3",
+        "-",
+        "X_2",
+        ")",
+        "^2",
+        ")"
+    ],
+    "original_equation": "d = sqrt((x2-x1)**2+(y2-y1)**2)",
+    "contains_constants": true,
+    "dataset_metadata": {
+        "description": "Feynman benchmark containing 100 equations from the domain of physics. Expressions can contain up to 9 variables.",
+        "citation": "@article{Tegmark2020Feynman,\n  title={{AI Feynman: A physics-inspired method for symbolic regression}},\n  author={Udrescu, Silviu-Marian and Tegmark, Max},\n  journal={Science Advances},\n  volume={6},\n  number={16},\n  pages={eaay2631},\n  year={2020},\n  publisher={American Association for the Advancement of Science}\n}\n"
+    }
+}

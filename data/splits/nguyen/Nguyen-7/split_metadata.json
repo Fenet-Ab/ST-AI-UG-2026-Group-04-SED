@@ -1,0 +1,13 @@
+{
+    "dataset_name": "Nguyen-7",
+    "benchmark": "Nguyen",
+    "random_seed": 42,
+    "n_samples": 10000,
+    "train_samples": 7000,
+    "validation_samples": 1500,
+    "test_samples": 1500,
+    "train_ratio": 0.7,
+    "validation_ratio": 0.15,
+    "test_ratio": 0.15,
+    "split_method": "Random permutation using NumPy default_rng"
+}
