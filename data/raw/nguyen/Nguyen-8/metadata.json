@@ -1,0 +1,38 @@
+{
+    "dataset_name": "Nguyen-8",
+    "benchmark": "Nguyen",
+    "benchmark_version": "12-problem suite",
+    "source": "Local NumPy generation",
+    "n_samples": 10000,
+    "n_features": 1,
+    "X_shape": [
+        10000,
+        1
+    ],
+    "y_shape": [
+        10000
+    ],
+    "data_type": "float64",
+    "seed": 42,
+    "original_equation": "sqrt(x)",
+    "input_variables": [
+        "X_0"
+    ],
+    "input_domain": [
+        [
+            0.0,
+            4.0
+        ]
+    ],
+    "input_ranges": [
+        [
+            0.0012576785763478426,
+            3.999908081670777
+        ]
+    ],
+    "output_range": [
+        0.0354637642721108,
+        1.9999770202856775
+    ],
+    "data_file": "data.npz"
+}

@@ -1,0 +1,38 @@
+{
+    "dataset_name": "Nguyen-7",
+    "benchmark": "Nguyen",
+    "benchmark_version": "12-problem suite",
+    "source": "Local NumPy generation",
+    "n_samples": 10000,
+    "n_features": 1,
+    "X_shape": [
+        10000,
+        1
+    ],
+    "y_shape": [
+        10000
+    ],
+    "data_type": "float64",
+    "seed": 42,
+    "original_equation": "ln(x + 1) + ln(x^2 + 1)",
+    "input_variables": [
+        "X_0"
+    ],
+    "input_domain": [
+        [
+            0.0,
+            2.0
+        ]
+    ],
+    "input_ranges": [
+        [
+            0.0006288392881739213,
+            1.9999540408353884
+        ]
+    ],
+    "output_range": [
+        0.0006290370903709796,
+        2.707998113678165
+    ],
+    "data_file": "data.npz"
+}

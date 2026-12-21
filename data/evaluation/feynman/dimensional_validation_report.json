@@ -1,0 +1,2213 @@
+{
+    "total_equations": 100,
+    "valid_count": 99,
+    "invalid_count": 1,
+    "unsupported_count": 0,
+    "valid_equations": [
+        {
+            "equation_id": "I.10.7",
+            "status": "valid",
+            "calculated_dimension": [
+                0.0,
+                1.0,
+                0.0,
+                -0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                0.0,
+                1.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.11.19",
+            "status": "valid",
+            "calculated_dimension": [
+                2.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "expected_dimension": [
+                2.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.12.1",
+            "status": "valid",
+            "calculated_dimension": [
+                1.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "expected_dimension": [
+                1.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.12.11",
+            "status": "valid",
+            "calculated_dimension": [
+                1.0,
+                1.0,
+                -2.0,
+                0.0,
+                0.0,
+                0,
+                0
+            ],
+            "expected_dimension": [
+                1.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.12.2",
+            "status": "valid",
+            "calculated_dimension": [
+                1.0,
+                1.0,
+                -2.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                1.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.12.4",
+            "status": "valid",
+            "calculated_dimension": [
+                1.0,
+                1.0,
+                -3.0,
+                -1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                1.0,
+                1.0,
+                -3.0,
+                -1.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.12.5",
+            "status": "valid",
+            "calculated_dimension": [
+                1.0,
+                1.0,
+                -2.0,
+                0.0,
+                0.0,
+                0,
+                0
+            ],
+            "expected_dimension": [
+                1.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.13.12",
+            "status": "valid",
+            "calculated_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.13.4",
+            "status": "valid",
+            "calculated_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.14.3",
+            "status": "valid",
+            "calculated_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "expected_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.14.4",
+            "status": "valid",
+            "calculated_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.15.10",
+            "status": "valid",
+            "calculated_dimension": [
+                1.0,
+                1.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                1.0,
+                1.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.15.3t",
+            "status": "valid",
+            "calculated_dimension": [
+                0.0,
+                0.0,
+                1.0,
+                -0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                0.0,
+                0.0,
+                1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.15.3x",
+            "status": "valid",
+            "calculated_dimension": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.16.6",
+            "status": "valid",
+            "calculated_dimension": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.18.12",
+            "status": "valid",
+            "calculated_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.18.14",
+            "status": "valid",
+            "calculated_dimension": [
+                2.0,
+                1.0,
+                -1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                2.0,
+                1.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.18.4",
+            "status": "valid",
+            "calculated_dimension": [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0,
+                0
+            ],
+            "expected_dimension": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.24.6",
+            "status": "valid",
+            "calculated_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.25.13",
+            "status": "valid",
+            "calculated_dimension": [
+                2.0,
+                1.0,
+                -3.0,
+                -1.0,
+                0.0,
+                0,
+                0
+            ],
+            "expected_dimension": [
+                2.0,
+                1.0,
+                -3.0,
+                -1.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.26.2",
+            "status": "valid",
+            "calculated_dimension": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.27.6",
+            "status": "valid",
+            "calculated_dimension": [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.29.16",
+            "status": "valid",
+            "calculated_dimension": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.29.4",
+            "status": "valid",
+            "calculated_dimension": [
+                -1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0,
+                0
+            ],
+            "expected_dimension": [
+                -1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.30.3",
+            "status": "valid",
+            "calculated_dimension": [
+                0.0,
+                1.0,
+                -3.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                0.0,
+                1.0,
+                -3.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.30.5",
+            "status": "valid",
+            "calculated_dimension": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.32.17",
+            "status": "valid",
+            "calculated_dimension": [
+                2.0,
+                1.0,
+                -3.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                2.0,
+                1.0,
+                -3.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.32.5",
+            "status": "valid",
+            "calculated_dimension": [
+                2.0,
+                1.0,
+                -3.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                2.0,
+                1.0,
+                -3.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.34.1",
+            "status": "valid",
+            "calculated_dimension": [
+                0.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                0.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.34.14",
+            "status": "valid",
+            "calculated_dimension": [
+                0.0,
+                0.0,
+                -1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                0.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.34.27",
+            "status": "valid",
+            "calculated_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.34.8",
+            "status": "valid",
+            "calculated_dimension": [
+                0.0,
+                0.0,
+                -1.0,
+                0.0,
+                0.0,
+                0,
+                0
+            ],
+            "expected_dimension": [
+                0.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.37.4",
+            "status": "valid",
+            "calculated_dimension": [
+                0.0,
+                1.0,
+                -3.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "expected_dimension": [
+                0.0,
+                1.0,
+                -3.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.38.12",
+            "status": "valid",
+            "calculated_dimension": [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.39.1",
+            "status": "valid",
+            "calculated_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.39.11",
+            "status": "valid",
+            "calculated_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.39.22",
+            "status": "valid",
+            "calculated_dimension": [
+                -1.0,
+                1.0,
+                -2.0,
+                0.0,
+                0.0,
+                0,
+                0
+            ],
+            "expected_dimension": [
+                -1.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.40.1",
+            "status": "valid",
+            "calculated_dimension": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.41.16",
+            "status": "valid",
+            "calculated_dimension": [
+                0.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                0.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.43.31",
+            "status": "valid",
+            "calculated_dimension": [
+                2.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "expected_dimension": [
+                2.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.43.43",
+            "status": "valid",
+            "calculated_dimension": [
+                1.0,
+                1.0,
+                -3.0,
+                0.0,
+                -1.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                1.0,
+                1.0,
+                -3.0,
+                -0.0,
+                -1.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.44.4",
+            "status": "valid",
+            "calculated_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.47.23",
+            "status": "valid",
+            "calculated_dimension": [
+                1.0,
+                0.0,
+                -1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.48.20",
+            "status": "valid",
+            "calculated_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.50.26",
+            "status": "valid",
+            "calculated_dimension": [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.6.2",
+            "status": "valid",
+            "calculated_dimension": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.6.2a",
+            "status": "valid",
+            "calculated_dimension": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.6.2b",
+            "status": "valid",
+            "calculated_dimension": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.8.14",
+            "status": "valid",
+            "calculated_dimension": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "I.9.18",
+            "status": "valid",
+            "calculated_dimension": [
+                1.0,
+                1.0,
+                -2.0,
+                0.0,
+                0.0,
+                0,
+                0
+            ],
+            "expected_dimension": [
+                1.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "II.10.9",
+            "status": "valid",
+            "calculated_dimension": [
+                1.0,
+                1.0,
+                -3.0,
+                -1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                1.0,
+                1.0,
+                -3.0,
+                -1.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "II.11.20",
+            "status": "valid",
+            "calculated_dimension": [
+                -2.0,
+                0.0,
+                1.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                -2.0,
+                0.0,
+                1.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "II.11.27",
+            "status": "valid",
+            "calculated_dimension": [
+                -2.0,
+                0.0,
+                1.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                -2.0,
+                0.0,
+                1.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "II.11.28",
+            "status": "valid",
+            "calculated_dimension": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "II.11.3",
+            "status": "valid",
+            "calculated_dimension": [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0,
+                0
+            ],
+            "expected_dimension": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "II.11.7",
+            "status": "valid",
+            "calculated_dimension": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "II.13.17",
+            "status": "valid",
+            "calculated_dimension": [
+                0.0,
+                1.0,
+                -2.0,
+                -1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                0.0,
+                1.0,
+                -2.0,
+                -1.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "II.13.23",
+            "status": "valid",
+            "calculated_dimension": [
+                -3.0,
+                0.0,
+                1.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                -3.0,
+                0.0,
+                1.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "II.13.34",
+            "status": "valid",
+            "calculated_dimension": [
+                -2.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                -2.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "II.15.4",
+            "status": "valid",
+            "calculated_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "II.15.5",
+            "status": "valid",
+            "calculated_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "II.2.42",
+            "status": "valid",
+            "calculated_dimension": [
+                2.0,
+                1.0,
+                -3.0,
+                0.0,
+                0.0,
+                0,
+                0
+            ],
+            "expected_dimension": [
+                2.0,
+                1.0,
+                -3.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "II.21.32",
+            "status": "valid",
+            "calculated_dimension": [
+                2.0,
+                1.0,
+                -3.0,
+                -1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                2.0,
+                1.0,
+                -3.0,
+                -1.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "II.24.17",
+            "status": "valid",
+            "calculated_dimension": [
+                -1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                -1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "II.27.16",
+            "status": "valid",
+            "calculated_dimension": [
+                0.0,
+                1.0,
+                -3.0,
+                0.0,
+                0.0,
+                0,
+                0
+            ],
+            "expected_dimension": [
+                0.0,
+                1.0,
+                -3.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "II.27.18",
+            "status": "valid",
+            "calculated_dimension": [
+                -1.0,
+                1.0,
+                -2.0,
+                0.0,
+                0.0,
+                0,
+                0
+            ],
+            "expected_dimension": [
+                -1.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "II.3.24",
+            "status": "valid",
+            "calculated_dimension": [
+                0.0,
+                1.0,
+                -3.0,
+                -0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                0.0,
+                1.0,
+                -3.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "II.34.11",
+            "status": "valid",
+            "calculated_dimension": [
+                0.0,
+                0.0,
+                -1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                0.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "II.34.2",
+            "status": "valid",
+            "calculated_dimension": [
+                2.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                2.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "II.34.29a",
+            "status": "valid",
+            "calculated_dimension": [
+                2.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                2.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "II.34.29b",
+            "status": "valid",
+            "calculated_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "II.34.2a",
+            "status": "valid",
+            "calculated_dimension": [
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "II.35.18",
+            "status": "valid",
+            "calculated_dimension": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "II.35.21",
+            "status": "valid",
+            "calculated_dimension": [
+                -1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                -1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "II.36.38",
+            "status": "valid",
+            "calculated_dimension": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0,
+                0
+            ],
+            "expected_dimension": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "II.37.1",
+            "status": "valid",
+            "calculated_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "II.38.14",
+            "status": "valid",
+            "calculated_dimension": [
+                -1.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                -1.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "II.38.3",
+            "status": "valid",
+            "calculated_dimension": [
+                1.0,
+                1.0,
+                -2.0,
+                0.0,
+                0.0,
+                0,
+                0
+            ],
+            "expected_dimension": [
+                1.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "II.4.23",
+            "status": "valid",
+            "calculated_dimension": [
+                2.0,
+                1.0,
+                -3.0,
+                -1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                2.0,
+                1.0,
+                -3.0,
+                -1.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "II.6.11",
+            "status": "valid",
+            "calculated_dimension": [
+                2.0,
+                1.0,
+                -3.0,
+                -1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                2.0,
+                1.0,
+                -3.0,
+                -1.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "II.6.15a",
+            "status": "valid",
+            "calculated_dimension": [
+                1.0,
+                1.0,
+                -3.0,
+                -1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                1.0,
+                1.0,
+                -3.0,
+                -1.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "II.6.15b",
+            "status": "valid",
+            "calculated_dimension": [
+                1.0,
+                1.0,
+                -3.0,
+                -1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                1.0,
+                1.0,
+                -3.0,
+                -1.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "II.8.31",
+            "status": "valid",
+            "calculated_dimension": [
+                -1.0,
+                1.0,
+                -2.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                -1.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "II.8.7",
+            "status": "valid",
+            "calculated_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "III.10.19",
+            "status": "valid",
+            "calculated_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "III.12.43",
+            "status": "valid",
+            "calculated_dimension": [
+                2.0,
+                1.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                2.0,
+                1.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "III.13.18",
+            "status": "valid",
+            "calculated_dimension": [
+                1.0,
+                0.0,
+                -1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "III.14.14",
+            "status": "valid",
+            "calculated_dimension": [
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "III.15.12",
+            "status": "valid",
+            "calculated_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "III.15.14",
+            "status": "valid",
+            "calculated_dimension": [
+                0.0,
+                1.0,
+                0.0,
+                -0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                0.0,
+                1.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "III.15.27",
+            "status": "valid",
+            "calculated_dimension": [
+                -1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                -1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "III.17.37",
+            "status": "valid",
+            "calculated_dimension": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "III.19.51",
+            "status": "valid",
+            "calculated_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "III.21.20",
+            "status": "valid",
+            "calculated_dimension": [
+                -2.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "expected_dimension": [
+                -2.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "III.4.32",
+            "status": "valid",
+            "calculated_dimension": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "III.4.33",
+            "status": "valid",
+            "calculated_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "III.7.38",
+            "status": "valid",
+            "calculated_dimension": [
+                0.0,
+                0.0,
+                -1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                0.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "III.8.54",
+            "status": "valid",
+            "calculated_dimension": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        {
+            "equation_id": "III.9.52",
+            "status": "valid",
+            "calculated_dimension": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "expected_dimension": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        }
+    ],
+    "invalid_equations": [
+        {
+            "equation_id": "I.43.16",
+            "reason": "Output dimension mismatch",
+            "calculated_dimension": [
+                1.0,
+                2.0,
+                -3.0,
+                0.0,
+                0.0,
+                0,
+                0
+            ],
+            "expected_dimension": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "calculated_readable": "L^1 M^2 T^-3",
+            "expected_readable": "L^1 T^-1"
+        }
+    ],
+    "unsupported_equations": []
+}

@@ -1,0 +1,38 @@
+{
+    "dataset_name": "Nguyen-2",
+    "benchmark": "Nguyen",
+    "benchmark_version": "12-problem suite",
+    "source": "Local NumPy generation",
+    "n_samples": 10000,
+    "n_features": 1,
+    "X_shape": [
+        10000,
+        1
+    ],
+    "y_shape": [
+        10000
+    ],
+    "data_type": "float64",
+    "seed": 42,
+    "original_equation": "x^4 + x^3 + x^2 + x",
+    "input_variables": [
+        "X_0"
+    ],
+    "input_domain": [
+        [
+            -1.0,
+            1.0
+        ]
+    ],
+    "input_ranges": [
+        [
+            -0.9993711607118261,
+            0.9999540408353884
+        ]
+    ],
+    "output_range": [
+        -0.32644671500086964,
+        3.9995404294758465
+    ],
+    "data_file": "data.npz"
+}
