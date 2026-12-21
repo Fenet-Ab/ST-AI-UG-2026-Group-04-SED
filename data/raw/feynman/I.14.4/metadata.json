@@ -1,0 +1,28 @@
+{
+    "dataset_name": "I.14.4",
+    "benchmark": "Feynman",
+    "generation_method": "SRToolkit local sample generation",
+    "package": "symbolic-regression-toolkit",
+    "package_version": "1.6.0",
+    "number_of_samples": 10000,
+    "random_seed": 42,
+    "input_variables": [
+        "X_0",
+        "X_1"
+    ],
+    "number_of_input_variables": 2,
+    "input_shape": [
+        10000,
+        2
+    ],
+    "output_shape": [
+        10000
+    ],
+    "data_type": "float64",
+    "reference_equation": "U = 0.5 * k_spring * x**2",
+    "input_range": [
+        1.0,
+        5.0
+    ],
+    "data_file": "data.npz"
+}
