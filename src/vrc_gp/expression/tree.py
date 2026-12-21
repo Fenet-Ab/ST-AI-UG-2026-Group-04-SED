@@ -90,9 +90,6 @@ class ExpressionTree:
             if node.operator == "square":
                 return f"({format_node(node.children[0])})^2"
 
-            if node.operator in {"sin", "cos", "ln", "sqrt", "exp"}:
-                return f"{node.operator}({format_node(node.children[0])})"
-
             left = format_node(node.children[0])
             right = format_node(node.children[1])
 

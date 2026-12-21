@@ -1,0 +1,79 @@
+# Phase 6 — Experimental Analysis
+
+## 1. Analysis overview
+
+This phase analyzes existing experimental records. No new experiments are run by this script.
+
+## 2. Comparison tables
+
+The complete comparison table is available in `tables/comparison_summary.csv`.
+
+| experiment                    | method                              |   test_r2_mean |   test_r2_std |   test_nrmse_mean |   test_nrmse_std |   runtime_seconds_mean |   runtime_seconds_std |   tree_size_mean |   tree_size_std |   tree_depth_mean |   tree_depth_std |   run_count |   noise_level |   test_r2_clean_mean |   test_r2_clean_std |   test_nrmse_clean_mean |   test_nrmse_clean_std |
+|:------------------------------|:------------------------------------|---------------:|--------------:|------------------:|-----------------:|-----------------------:|----------------------:|-----------------:|----------------:|------------------:|-----------------:|------------:|--------------:|---------------------:|--------------------:|------------------------:|-----------------------:|
+| Historical ablation (pre-Pi)  | Ablation - No Complexity            |       0.936724 |      0.118040 |          0.154889 |         0.203953 |               0.269827 |              0.081254 |         8.333333 |        3.985267 |          2.444444 |         0.783823 |          18 |    nan        |           nan        |          nan        |              nan        |             nan        |
+| Historical ablation (pre-Pi)  | Ablation - No Constant Optimization |       0.819775 |      0.211290 |          0.316781 |         0.290816 |               0.117383 |              0.034177 |         6.555556 |        3.072118 |          2.277778 |         0.751904 |          18 |    nan        |           nan        |          nan        |              nan        |             nan        |
+| Historical ablation (pre-Pi)  | Ablation - No Repair                |       0.943194 |      0.084103 |          0.163136 |         0.178797 |               0.211201 |              0.064930 |         6.388889 |        2.746953 |          2.333333 |         0.766965 |          18 |    nan        |           nan        |          nan        |              nan        |             nan        |
+| Historical ablation (pre-Pi)  | Full VRC-GP                         |       0.946649 |      0.086808 |          0.149185 |         0.181448 |               0.262957 |              0.078019 |         7.000000 |        3.343123 |          2.388889 |         0.777544 |          18 |    nan        |           nan        |          nan        |              nan        |             nan        |
+| Historical ablation (pre-Pi)  | Standard GP                         |       0.740522 |      0.460669 |          0.339039 |         0.391193 |               0.088433 |              0.027499 |         7.277778 |        3.409426 |          2.388889 |         0.777544 |          18 |    nan        |           nan        |          nan        |              nan        |             nan        |
+| Historical noise (pre-Pi)     | Full VRC-GP                         |     nan        |    nan        |        nan        |       nan        |               0.194216 |              0.087988 |         6.888889 |        3.305768 |          2.388889 |         0.777544 |          18 |      0.010000 |             0.946647 |            0.086808 |                0.149210 |               0.181434 |
+| Historical noise (pre-Pi)     | Full VRC-GP                         |     nan        |    nan        |        nan        |       nan        |               0.194522 |              0.085916 |         7.111111 |        3.305768 |          2.388889 |         0.777544 |          18 |      0.050000 |             0.959628 |            0.072103 |                0.128852 |               0.158641 |
+| Historical noise (pre-Pi)     | Full VRC-GP                         |     nan        |    nan        |        nan        |       nan        |               0.193794 |              0.086319 |         6.888889 |        3.305768 |          2.333333 |         0.766965 |          18 |      0.100000 |             0.946781 |            0.086810 |                0.149105 |               0.181133 |
+| Historical noise (pre-Pi)     | Standard GP                         |     nan        |    nan        |        nan        |       nan        |               0.060988 |              0.006780 |         7.777778 |        3.001089 |          2.666667 |         0.594089 |          18 |      0.010000 |             0.773244 |            0.445419 |                0.312719 |               0.369525 |
+| Historical noise (pre-Pi)     | Standard GP                         |     nan        |    nan        |        nan        |       nan        |               0.060352 |              0.008960 |         7.500000 |        3.585100 |          2.388889 |         0.777544 |          18 |      0.050000 |             0.740876 |            0.460801 |                0.338471 |               0.391236 |
+| Historical noise (pre-Pi)     | Standard GP                         |     nan        |    nan        |        nan        |       nan        |               0.059232 |              0.007654 |         7.277778 |        3.409426 |          2.388889 |         0.777544 |          18 |      0.100000 |             0.740522 |            0.460669 |                0.339039 |               0.391193 |
+| Pi-enabled focused experiment | Full VRC-GP                         |     nan        |    nan        |        nan        |       nan        |               0.551093 |              0.037827 |         6.000000 |        1.732051 |          2.666667 |         0.577350 |           3 |      0.010000 |             0.849223 |            0.130578 |                0.317063 |               0.274540 |
+| Pi-enabled focused experiment | Full VRC-GP                         |     nan        |    nan        |        nan        |       nan        |               0.547774 |              0.012540 |         6.000000 |        1.732051 |          2.666667 |         0.577350 |           3 |      0.050000 |             0.849214 |            0.130585 |                0.317217 |               0.274297 |
+| Pi-enabled focused experiment | Full VRC-GP                         |     nan        |    nan        |        nan        |       nan        |               0.551913 |              0.036030 |         5.333333 |        1.527525 |          2.333333 |         0.577350 |           3 |      0.100000 |             0.774077 |            0.000752 |                0.475314 |               0.000791 |
+| Pi-enabled focused experiment | Standard GP                         |     nan        |    nan        |        nan        |       nan        |               0.169168 |              0.025496 |        10.000000 |        3.464102 |          3.000000 |         0.000000 |           3 |      0.010000 |             0.860879 |            0.216991 |                0.278307 |               0.304138 |
+| Pi-enabled focused experiment | Standard GP                         |     nan        |    nan        |        nan        |       nan        |               0.152792 |              0.023775 |        10.000000 |        3.464102 |          3.000000 |         0.000000 |           3 |      0.050000 |             0.860879 |            0.216991 |                0.278307 |               0.304138 |
+| Pi-enabled focused experiment | Standard GP                         |     nan        |    nan        |        nan        |       nan        |               0.153273 |              0.016295 |        10.000000 |        3.464102 |          3.000000 |         0.000000 |           3 |      0.100000 |             0.860879 |            0.216991 |                0.278307 |               0.304138 |
+
+## 3. R² versus tree complexity
+
+Plots are saved in the `plots/` directory. Each point represents an experimental run. The horizontal axis is expression tree size (number of nodes), and the vertical axis is test R². These plots show associations, not causation.
+
+## 4. Statistical analysis
+
+Paired two-sided permutation-based Wilcoxon signed-rank tests compare Full VRC-GP and Standard GP using matched experimental records. The tests use 100,000 permutation resamples, random seed 42, and the Wilcoxon zero_method='wilcox' convention. Negative mean paired differences indicate lower NRMSE for Full VRC-GP.
+
+For historical noise and Pi-enabled experiments, statistical tests are conducted separately at each noise level rather than pooling observations across noise conditions. The permutation p-values are Monte Carlo estimates based on the specified resampling procedure.
+
+| experiment                    |   noise_level |   paired_runs |   mean_full_vrc_gp_nrmse |   mean_standard_gp_nrmse |   mean_paired_difference_full_minus_standard |   median_paired_difference |   wilcoxon_statistic | statistical_test                       | alternative   | zero_method   |   permutation_resamples |   random_seed |   p_value | significance_at_0_05   |
+|:------------------------------|--------------:|--------------:|-------------------------:|-------------------------:|---------------------------------------------:|---------------------------:|---------------------:|:---------------------------------------|:--------------|:--------------|------------------------:|--------------:|----------:|:-----------------------|
+| Historical ablation (pre-Pi)  |    nan        |            18 |                 0.149185 |                 0.339039 |                                    -0.189853 |                   0.000000 |            22.000000 | Permutation-based Wilcoxon signed-rank | two-sided     | wilcox        |                  100000 |            42 |  0.203538 | False                  |
+| Historical noise (pre-Pi)     |      0.010000 |            18 |                 0.149210 |                 0.312719 |                                    -0.163509 |                  -0.000000 |            38.000000 | Permutation-based Wilcoxon signed-rank | two-sided     | wilcox        |                  100000 |            42 |  0.229298 | False                  |
+| Historical noise (pre-Pi)     |      0.050000 |            18 |                 0.128852 |                 0.338471 |                                    -0.209619 |                   0.000000 |            17.000000 | Permutation-based Wilcoxon signed-rank | two-sided     | wilcox        |                  100000 |            42 |  0.092779 | False                  |
+| Historical noise (pre-Pi)     |      0.100000 |            18 |                 0.149105 |                 0.339039 |                                    -0.189934 |                   0.000000 |            22.000000 | Permutation-based Wilcoxon signed-rank | two-sided     | wilcox        |                  100000 |            42 |  0.203538 | False                  |
+| Pi-enabled focused experiment |      0.010000 |             3 |                 0.317063 |                 0.278307 |                                     0.038756 |                  -0.149048 |             3.000000 | Permutation-based Wilcoxon signed-rank | two-sided     | wilcox        |                  100000 |            42 |  1.000000 | False                  |
+| Pi-enabled focused experiment |      0.050000 |             3 |                 0.317217 |                 0.278307 |                                     0.038910 |                  -0.149021 |             3.000000 | Permutation-based Wilcoxon signed-rank | two-sided     | wilcox        |                  100000 |            42 |  1.000000 | False                  |
+| Pi-enabled focused experiment |      0.100000 |             3 |                 0.475314 |                 0.278307 |                                     0.197007 |                   0.315562 |             1.000000 | Permutation-based Wilcoxon signed-rank | two-sided     | wilcox        |                  100000 |            42 |  0.500000 | False                  |
+
+### Interpretation
+
+- Historical ablation: Full VRC-GP has lower mean NRMSE than Standard GP, but the paired comparison does not establish statistical significance.
+- Historical noise: Full VRC-GP has lower mean NRMSE at all three noise levels. None of the separate permutation-based Wilcoxon tests reaches the 0.05 significance threshold.
+- Pi-enabled experiment: Standard GP has lower mean NRMSE at all three noise levels. Each comparison contains only three paired runs, so the results are descriptive and statistically underpowered.
+
+All statistical tests are exploratory. Failure to reach statistical significance does not prove that the methods are equivalent. The results do not establish general superiority of either method.
+
+## 5. P1-P5 evidence assessment
+
+| property   | target                                  | assessment                        | qualification                                                                                                                                                                                                   |
+|:-----------|:----------------------------------------|:----------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| P1         | Derivative-free structure search        | Implemented; integration-tested   | The integrated GP workflow passes its automated test. Mutation and crossover do not yet have separate dedicated unit tests.                                                                                     |
+| P2         | Complexity-aware objective              | Implemented; directly tested      | The automated test verifies that a simpler equivalent expression receives lower fitness. The ablation provides additional experimental evidence.                                                                |
+| P3         | Validity repair                         | Implemented; partially tested     | Automated tests cover division-by-zero and invalid variable repair. Other repair cases are not independently tested. Sample-based denominator checks do not guarantee validity for every possible unseen input. |
+| P4         | Numerical constant optimization         | Implemented; directly tested      | The automated test verifies improvement on a simple linear equation. Fixed mathematical terminals such as Pi are not optimized as free numerical constants.                                                     |
+| P5         | Core algorithm implemented from scratch | Implemented; core workflow tested | NumPy and SciPy provide numerical and optimization support. The core symbolic-expression and genetic programming workflow is custom implemented. Eight passing tests do not establish exhaustive test coverage. |
+
+The P1-P5 assessment is based on inspection of the project source modules and the eight automated tests in tests/test_core.py. The tests provide evidence for selected behaviors, but do not establish exhaustive coverage of every implementation branch. In particular, the integrated GP test verifies that the algorithm produces a valid finite expression under the test conditions; it does not establish successful recovery of the ground-truth equation. Implementation evidence also does not by itself demonstrate predictive improvement.
+
+## 6. Limitations
+
+- Only the selected Feynman equations are analyzed.
+- Historical experiments use the pre-Pi grammar.
+- The Pi-enabled experiment covers one equation and three seeds per noise level.
+- Statistical tests have limited power, particularly for the Pi-enabled experiment.
+- Multiple comparisons have not been adjusted for.
+- R²-complexity plots show association, not causation.
+- Automated tests cover selected behaviors and do not represent exhaustive software verification.

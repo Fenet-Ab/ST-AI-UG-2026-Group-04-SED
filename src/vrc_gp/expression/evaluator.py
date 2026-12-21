@@ -8,27 +8,14 @@ from .nodes import ConstantNode, PiNode, VariableNode, OperatorNode, ExpressionN
 from .tree import ExpressionTree
 
 
-SAFE_EPSILON = 1e-8
-MAX_EXP_INPUT = 700.0
-MIN_EXP_INPUT = -700.0
-MAX_SAFE_VALUE = 1e100
-
-
-def _sanitize(values: np.ndarray) -> np.ndarray:
-    """Replace NaN and infinite values with finite bounds."""
-    return np.nan_to_num(
-        np.asarray(values, dtype=float),
-        nan=0.0,
-        posinf=MAX_SAFE_VALUE,
-        neginf=-MAX_SAFE_VALUE,
-    )
-
-
 def evaluate_node(node: ExpressionNode, X: np.ndarray) -> np.ndarray:
-    """Evaluate one expression node safely so outputs remain finite."""
+    """Evaluate one expression node for every row in X."""
 
     if isinstance(node, ConstantNode):
-        return _sanitize(np.full(X.shape[0], node.value, dtype=float))
+        return np.full(X.shape[0], node.value, dtype=float)
+
+    if isinstance(node, PiNode):
+        return np.full(X.shape[0], np.pi, dtype=float)
 
     if isinstance(node, PiNode):
         return np.full(X.shape[0], np.pi, dtype=float)
@@ -39,42 +26,22 @@ def evaluate_node(node: ExpressionNode, X: np.ndarray) -> np.ndarray:
                 f"Variable X_{node.index} requested, but X has only "
                 f"{X.shape[1]} feature(s)."
             )
-        return _sanitize(X[:, node.index])
+        return X[:, node.index]
 
     if isinstance(node, OperatorNode):
         values = [evaluate_node(child, X) for child in node.children]
 
         with np.errstate(divide="ignore", invalid="ignore", over="ignore"):
             if node.operator == "+":
-                return _sanitize(values[0] + values[1])
+                return values[0] + values[1]
             if node.operator == "-":
-                return _sanitize(values[0] - values[1])
+                return values[0] - values[1]
             if node.operator == "*":
-                return _sanitize(values[0] * values[1])
+                return values[0] * values[1]
             if node.operator == "/":
-                safe_denom = np.where(
-                    np.abs(values[1]) <= SAFE_EPSILON,
-                    np.where(values[1] < 0, -1.0, 1.0),
-                    values[1],
-                )
-                return _sanitize(values[0] / safe_denom)
-            if node.operator == "^":
-                return _sanitize(np.power(values[0], values[1]))
+                return values[0] / values[1]
             if node.operator == "square":
-                return _sanitize(np.square(values[0]))
-            if node.operator == "sin":
-                return _sanitize(np.sin(values[0]))
-            if node.operator == "cos":
-                return _sanitize(np.cos(values[0]))
-            if node.operator == "ln":
-                safe_arg = np.maximum(values[0], SAFE_EPSILON)
-                return _sanitize(np.log(safe_arg))
-            if node.operator == "sqrt":
-                safe_arg = np.maximum(values[0], 0.0)
-                return _sanitize(np.sqrt(safe_arg))
-            if node.operator == "exp":
-                safe_arg = np.clip(values[0], MIN_EXP_INPUT, MAX_EXP_INPUT)
-                return _sanitize(np.exp(safe_arg))
+                return np.square(values[0])
 
     raise TypeError(f"Unsupported expression node: {type(node).__name__}")
 

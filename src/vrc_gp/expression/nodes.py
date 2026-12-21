@@ -1,28 +1,21 @@
-
 """Node definitions for symbolic mathematical expressions."""
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Union
 
 
-DIMENSION_SIZE = 7
-DIMENSIONLESS = (0.0,) * DIMENSION_SIZE
-
-BINARY_OPERATORS = {"+", "-", "*", "/", "^"}
-UNARY_OPERATORS = {"square", "sin", "cos", "ln", "sqrt", "exp"}
+BINARY_OPERATORS = {"+", "-", "*", "/"}
+UNARY_OPERATORS = {"square"}
 SUPPORTED_OPERATORS = BINARY_OPERATORS | UNARY_OPERATORS
 
 
 @dataclass
 class ConstantNode:
-    """A fixed numerical or optimizable dimensionless constant."""
+    """A fixed numerical constant or an optimizable numeric constant."""
 
     value: float
-    dimension: tuple[float, ...] = field(
-        default=DIMENSIONLESS, compare=False
-    )
 
     def __post_init__(self):
         self.value = float(self.value)
@@ -32,19 +25,12 @@ class ConstantNode:
 class PiNode:
     """The fixed mathematical constant pi."""
 
-    dimension: tuple[float, ...] = field(
-        default=DIMENSIONLESS, compare=False
-    )
-
 
 @dataclass
 class VariableNode:
     """A reference to an input variable, such as X_0 or X_1."""
 
     index: int
-    dimension: tuple[float, ...] | None = field(
-        default=None, compare=False
-    )
 
     def __post_init__(self):
         if not isinstance(self.index, int) or self.index < 0:
@@ -57,9 +43,6 @@ class OperatorNode:
 
     operator: str
     children: list["ExpressionNode"]
-    dimension: tuple[float, ...] | None = field(
-        default=None, compare=False
-    )
 
     def __post_init__(self):
         if self.operator not in SUPPORTED_OPERATORS:
@@ -73,6 +56,4 @@ class OperatorNode:
             )
 
 
-ExpressionNode = Union[
-    ConstantNode, PiNode, VariableNode, OperatorNode
-]
+ExpressionNode = Union[ConstantNode, PiNode, VariableNode, OperatorNode]
