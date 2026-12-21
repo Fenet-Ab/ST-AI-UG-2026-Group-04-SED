@@ -1,0 +1,6 @@
+problem,n_variables,total_operations,crossover_operations,mutation_operations,invalid_before_repair,invalid_rate_before_pct,repaired_trees,invalid_after_repair,valid_after_repair,valid_after_repair_pct,repair_success_rate_pct,non_finite_unrepaired_evals,non_finite_repaired_evals
+I.12.1,2,2500,1250,1250,892,35.68,892,0,2500,100.0,100.0,0,0
+I.14.3,3,2500,1250,1250,1042,41.68,1042,0,2500,100.0,100.0,0,0
+I.43.16,4,2500,1250,1250,1033,41.32,1033,0,2500,100.0,100.0,0,0
+II.38.14,2,2500,1250,1250,884,35.36,884,0,2500,100.0,100.0,0,0
+TOTAL,,10000,5000,5000,3851,38.51,3851,0,10000,100.0,100.0,0,0

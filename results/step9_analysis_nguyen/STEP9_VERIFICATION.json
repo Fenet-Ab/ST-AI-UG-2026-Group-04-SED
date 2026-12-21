@@ -1,0 +1,81 @@
+{
+  "pairing": {
+    "passed": true,
+    "duplicate_records": 0,
+    "identical_key_sets_across_all_methods": true,
+    "all_pairwise_counts_match_complete_blocks": true,
+    "pairing_keys": [
+      "benchmark",
+      "equation",
+      "noise_sigma",
+      "seed"
+    ],
+    "methods": [
+      "Full VRC-GP",
+      "Parsimony Pressure GP",
+      "Standard GP",
+      "gplearn",
+      "PySR"
+    ],
+    "total_distinct_blocks": 1080,
+    "complete_paired_blocks": 1080,
+    "excluded_incomplete_blocks": 0,
+    "paired_total_rows": 5400,
+    "expected_paired_rows": 5400
+  },
+  "holm_correction": {
+    "passed": true,
+    "expected_family_size": 10,
+    "per_metric": [
+      {
+        "metric": "node_count",
+        "family_size": 10,
+        "expected_family_size": 10,
+        "max_recompute_diff": 0.0,
+        "monotone": true,
+        "bounded_ge_raw": true,
+        "significant_count": 10,
+        "passed": true
+      },
+      {
+        "metric": "runtime_seconds",
+        "family_size": 10,
+        "expected_family_size": 10,
+        "max_recompute_diff": 0.0,
+        "monotone": true,
+        "bounded_ge_raw": true,
+        "significant_count": 10,
+        "passed": true
+      },
+      {
+        "metric": "test_nmse",
+        "family_size": 10,
+        "expected_family_size": 10,
+        "max_recompute_diff": 0.0,
+        "monotone": true,
+        "bounded_ge_raw": true,
+        "significant_count": 9,
+        "passed": true
+      },
+      {
+        "metric": "test_nrmse",
+        "family_size": 10,
+        "expected_family_size": 10,
+        "max_recompute_diff": 0.0,
+        "monotone": true,
+        "bounded_ge_raw": true,
+        "significant_count": 9,
+        "passed": true
+      }
+    ]
+  },
+  "raw_data_reconciliation": {
+    "passed": true,
+    "main_table_max_abs_diff": 0.0,
+    "wtl_sums_equal_paired_runs": true,
+    "ablation_4row_verified": true,
+    "ablation_max_abs_diff": 0.0,
+    "raw_total_success_rows": 5400
+  },
+  "all_passed": true
+}

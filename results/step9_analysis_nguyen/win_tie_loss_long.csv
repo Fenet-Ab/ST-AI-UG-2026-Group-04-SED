@@ -1,0 +1,41 @@
+metric,method_a,method_b,paired_runs,wins,ties,losses,wtl
+test_nmse,Full VRC-GP,Parsimony Pressure GP,1080,538,152,390,538/152/390
+test_nmse,Full VRC-GP,Standard GP,1080,441,125,514,441/125/514
+test_nmse,Full VRC-GP,gplearn,1080,611,0,469,611/0/469
+test_nmse,Full VRC-GP,PySR,1080,563,56,461,563/56/461
+test_nmse,Parsimony Pressure GP,Standard GP,1080,294,247,539,294/247/539
+test_nmse,Parsimony Pressure GP,gplearn,1080,546,3,531,546/3/531
+test_nmse,Parsimony Pressure GP,PySR,1080,508,63,509,508/63/509
+test_nmse,Standard GP,gplearn,1080,627,6,447,627/6/447
+test_nmse,Standard GP,PySR,1080,594,65,421,594/65/421
+test_nmse,gplearn,PySR,1080,497,2,581,497/2/581
+test_nrmse,Full VRC-GP,Parsimony Pressure GP,1080,538,152,390,538/152/390
+test_nrmse,Full VRC-GP,Standard GP,1080,441,125,514,441/125/514
+test_nrmse,Full VRC-GP,gplearn,1080,611,0,469,611/0/469
+test_nrmse,Full VRC-GP,PySR,1080,563,56,461,563/56/461
+test_nrmse,Parsimony Pressure GP,Standard GP,1080,294,247,539,294/247/539
+test_nrmse,Parsimony Pressure GP,gplearn,1080,546,3,531,546/3/531
+test_nrmse,Parsimony Pressure GP,PySR,1080,508,63,509,508/63/509
+test_nrmse,Standard GP,gplearn,1080,627,6,447,627/6/447
+test_nrmse,Standard GP,PySR,1080,594,65,421,594/65/421
+test_nrmse,gplearn,PySR,1080,497,2,581,497/2/581
+node_count,Full VRC-GP,Parsimony Pressure GP,1080,330,199,551,330/199/551
+node_count,Full VRC-GP,Standard GP,1080,531,178,371,531/178/371
+node_count,Full VRC-GP,gplearn,1080,673,57,350,673/57/350
+node_count,Full VRC-GP,PySR,1080,426,111,543,426/111/543
+node_count,Parsimony Pressure GP,Standard GP,1080,642,265,173,642/265/173
+node_count,Parsimony Pressure GP,gplearn,1080,744,41,295,744/41/295
+node_count,Parsimony Pressure GP,PySR,1080,520,135,425,520/135/425
+node_count,Standard GP,gplearn,1080,645,54,381,645/54/381
+node_count,Standard GP,PySR,1080,361,116,603,361/116/603
+node_count,gplearn,PySR,1080,285,84,711,285/84/711
+runtime_seconds,Full VRC-GP,Parsimony Pressure GP,1080,470,0,610,470/0/610
+runtime_seconds,Full VRC-GP,Standard GP,1080,727,0,353,727/0/353
+runtime_seconds,Full VRC-GP,gplearn,1080,0,0,1080,0/0/1080
+runtime_seconds,Full VRC-GP,PySR,1080,11,0,1069,11/0/1069
+runtime_seconds,Parsimony Pressure GP,Standard GP,1080,843,0,237,843/0/237
+runtime_seconds,Parsimony Pressure GP,gplearn,1080,0,0,1080,0/0/1080
+runtime_seconds,Parsimony Pressure GP,PySR,1080,11,0,1069,11/0/1069
+runtime_seconds,Standard GP,gplearn,1080,0,0,1080,0/0/1080
+runtime_seconds,Standard GP,PySR,1080,11,0,1069,11/0/1069
+runtime_seconds,gplearn,PySR,1080,13,0,1067,13/0/1067

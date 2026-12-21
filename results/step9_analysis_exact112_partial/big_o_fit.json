@@ -1,0 +1,49 @@
+{
+  "status": "ok",
+  "source_files": [
+    "/home/fenet/Documents/symbolic-equation-discovery/results/step8_parallel_test/generation_metrics.csv",
+    "/home/fenet/Documents/symbolic-equation-discovery/results/step7_pilot/generation_metrics.csv",
+    "/home/fenet/Documents/symbolic-equation-discovery/results/step7_pilot_full_training/generation_metrics.csv",
+    "/home/fenet/Documents/symbolic-equation-discovery/results/full_baseline_benchmark_exact112/generation_metrics.csv"
+  ],
+  "total_generation_rows": 172841,
+  "unique_N_values": [
+    500,
+    7000
+  ],
+  "tree_size_range": [
+    1,
+    43
+  ],
+  "linear_NS_fit": {
+    "intercept": 0.04096486065890504,
+    "coefficients": [
+      1.4708810312822408e-06
+    ],
+    "r2": 0.3619508861805413,
+    "rmse": 0.06421139876699017
+  },
+  "linear_NS_binned_fit": {
+    "intercept": 0.06483257499302295,
+    "coefficients": [
+      1.378926409504017e-06
+    ],
+    "r2": 0.7680664570570422,
+    "rmse": 0.07138803365183884
+  },
+  "linear_NS_plus_S_fit": {
+    "intercept": 0.04029694333833514,
+    "coefficients": [
+      1.013496501797528e-06,
+      0.0032678951724947774
+    ],
+    "r2": 0.3633868509592061,
+    "rmse": 0.06413910241725469
+  },
+  "loglog_exponents": {
+    "model": "log(T) = a + alpha*log(N) + beta*log(S)",
+    "alpha_N": 0.2031268468893504,
+    "beta_S": 0.516197417989775,
+    "r2": 0.3261300035887036
+  }
+}

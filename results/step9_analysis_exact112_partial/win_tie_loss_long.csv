@@ -1,0 +1,31 @@
+metric,method_a,method_b,paired_runs,wins,ties,losses,wtl
+test_nmse,Full VRC-GP,Parsimony Pressure GP,1770,621,540,609,621/540/609
+test_nmse,Full VRC-GP,Standard GP,1770,472,489,809,472/489/809
+test_nmse,Full VRC-GP,gplearn,1770,627,284,859,627/284/859
+test_nmse,Parsimony Pressure GP,Standard GP,1770,372,665,733,372/665/733
+test_nmse,Parsimony Pressure GP,gplearn,1770,606,357,807,606/357/807
+test_nmse,Standard GP,gplearn,1770,728,332,710,728/332/710
+test_nrmse,Full VRC-GP,Parsimony Pressure GP,1770,621,540,609,621/540/609
+test_nrmse,Full VRC-GP,Standard GP,1770,472,489,809,472/489/809
+test_nrmse,Full VRC-GP,gplearn,1770,627,284,859,627/284/859
+test_nrmse,Parsimony Pressure GP,Standard GP,1770,372,665,733,372/665/733
+test_nrmse,Parsimony Pressure GP,gplearn,1770,606,357,807,606/357/807
+test_nrmse,Standard GP,gplearn,1770,728,332,710,728/332/710
+node_count,Full VRC-GP,Parsimony Pressure GP,1770,566,700,504,566/700/504
+node_count,Full VRC-GP,Standard GP,1770,923,570,277,923/570/277
+node_count,Full VRC-GP,gplearn,1770,1232,381,157,1232/381/157
+node_count,Parsimony Pressure GP,Standard GP,1770,856,736,178,856/736/178
+node_count,Parsimony Pressure GP,gplearn,1770,1182,386,202,1182/386/202
+node_count,Standard GP,gplearn,1770,1039,348,383,1039/348/383
+tree_depth,Full VRC-GP,Parsimony Pressure GP,1770,555,752,463,555/752/463
+tree_depth,Full VRC-GP,Standard GP,1770,877,693,200,877/693/200
+tree_depth,Full VRC-GP,gplearn,1770,1196,398,176,1196/398/176
+tree_depth,Parsimony Pressure GP,Standard GP,1770,777,854,139,777/854/139
+tree_depth,Parsimony Pressure GP,gplearn,1770,1082,460,228,1082/460/228
+tree_depth,Standard GP,gplearn,1770,969,389,412,969/389/412
+runtime_seconds,Full VRC-GP,Parsimony Pressure GP,1770,835,0,935,835/0/935
+runtime_seconds,Full VRC-GP,Standard GP,1770,1266,0,504,1266/0/504
+runtime_seconds,Full VRC-GP,gplearn,1770,0,0,1770,0/0/1770
+runtime_seconds,Parsimony Pressure GP,Standard GP,1770,1376,0,394,1376/0/394
+runtime_seconds,Parsimony Pressure GP,gplearn,1770,0,0,1770,0/0/1770
+runtime_seconds,Standard GP,gplearn,1770,0,0,1770,0/0/1770

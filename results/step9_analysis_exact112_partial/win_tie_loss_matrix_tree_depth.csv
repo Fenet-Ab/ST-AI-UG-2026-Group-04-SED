@@ -1,0 +1,5 @@
+,Full VRC-GP,Parsimony Pressure GP,Standard GP,gplearn
+Full VRC-GP,-,555/752/463,877/693/200,1196/398/176
+Parsimony Pressure GP,463/752/555,-,777/854/139,1082/460/228
+Standard GP,200/693/877,139/854/777,-,969/389/412
+gplearn,176/398/1196,228/460/1082,412/389/969,-

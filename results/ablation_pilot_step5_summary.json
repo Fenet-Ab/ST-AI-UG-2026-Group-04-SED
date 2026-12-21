@@ -1,0 +1,79 @@
+{
+  "datasets": [
+    "I.12.1",
+    "I.14.3",
+    "II.38.14"
+  ],
+  "seeds": [
+    7,
+    21,
+    42
+  ],
+  "search_subset_size": 500,
+  "gp_config": {
+    "population_size": 30,
+    "generations": 15,
+    "max_depth": 3,
+    "crossover_rate": 0.8,
+    "mutation_rate": 0.2,
+    "tournament_size": 3,
+    "constant_optimization_method": "l-bfgs-b",
+    "constant_optimization_rate": 0.2,
+    "constant_optimization_iterations": 15
+  },
+  "summary_by_variant": {
+    "vanilla": {
+      "label": "(a) Vanilla GP",
+      "runs": 9,
+      "mean_test_rmse": 0.050807756159827015,
+      "mean_test_nrmse": 0.23847619889414468,
+      "mean_test_r2": 0.8136934591399808,
+      "mean_tree_size": 4.111111111111111,
+      "mean_invalid_rate_before_pct": 15.788133333333333,
+      "mean_invalid_rate_after_pct": 15.788133333333333,
+      "mean_repair_success_rate_pct": 0.0,
+      "mean_total_evaluations": 850.5555555555555,
+      "mean_runtime_seconds": 0.36704444444444445
+    },
+    "repair_only": {
+      "label": "(b) Repair Only",
+      "runs": 9,
+      "mean_test_rmse": 0.04774284704976292,
+      "mean_test_nrmse": 0.22409044502961872,
+      "mean_test_r2": 0.8493501953663904,
+      "mean_tree_size": 4.111111111111111,
+      "mean_invalid_rate_before_pct": 9.247377777777778,
+      "mean_invalid_rate_after_pct": 0.0,
+      "mean_repair_success_rate_pct": 100.0,
+      "mean_total_evaluations": 1250.3333333333333,
+      "mean_runtime_seconds": 0.45788888888888896
+    },
+    "complexity_only": {
+      "label": "(c) Complexity Penalty Only (MDL/BIC)",
+      "runs": 9,
+      "mean_test_rmse": 0.03706204488968454,
+      "mean_test_nrmse": 0.17395799886798322,
+      "mean_test_r2": 0.8706861857914926,
+      "mean_tree_size": 4.555555555555555,
+      "mean_invalid_rate_before_pct": 19.148244444444444,
+      "mean_invalid_rate_after_pct": 19.148244444444444,
+      "mean_repair_success_rate_pct": 0.0,
+      "mean_total_evaluations": 859.3333333333334,
+      "mean_runtime_seconds": 0.35223333333333334
+    },
+    "full": {
+      "label": "(d) Full VRC-GP (Repair + MDL/BIC)",
+      "runs": 9,
+      "mean_test_rmse": 0.04774284702856546,
+      "mean_test_nrmse": 0.2240904449301209,
+      "mean_test_r2": 0.8493501955013433,
+      "mean_tree_size": 3.888888888888889,
+      "mean_invalid_rate_before_pct": 8.91061111111111,
+      "mean_invalid_rate_after_pct": 0.0,
+      "mean_repair_success_rate_pct": 100.0,
+      "mean_total_evaluations": 1080.3333333333333,
+      "mean_runtime_seconds": 0.3665333333333333
+    }
+  },
+  "full_lower_invalid_rate_than_vanilla": true
+}
