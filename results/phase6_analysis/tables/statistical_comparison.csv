@@ -1,0 +1,8 @@
+experiment,noise_level,paired_runs,mean_full_vrc_gp_nrmse,mean_standard_gp_nrmse,mean_paired_difference_full_minus_standard,median_paired_difference,wilcoxon_statistic,statistical_test,alternative,zero_method,permutation_resamples,random_seed,p_value,significance_at_0_05
+Historical ablation (pre-Pi),,18,0.1491854198303556,0.3390387223460938,-0.18985330251573815,0.0,22.0,Permutation-based Wilcoxon signed-rank,two-sided,wilcox,100000,42,0.20353796462035378,False
+Historical noise (pre-Pi),0.01,18,0.14920971747654319,0.31271894738515676,-0.16350922990861358,-3.896539044646627e-17,38.0,Permutation-based Wilcoxon signed-rank,two-sided,wilcox,100000,42,0.22929770702292976,False
+Historical noise (pre-Pi),0.05,18,0.12885230923575666,0.33847108610966825,-0.20961877687391148,0.0,17.0,Permutation-based Wilcoxon signed-rank,two-sided,wilcox,100000,42,0.0927790722092779,False
+Historical noise (pre-Pi),0.1,18,0.14910510143195546,0.3390387223460938,-0.18993362091413835,0.0,22.0,Permutation-based Wilcoxon signed-rank,two-sided,wilcox,100000,42,0.20353796462035378,False
+Pi-enabled focused experiment,0.01,3,0.3170628842146498,0.27830660460052015,0.03875627961412964,-0.14904833849937493,3.0,Permutation-based Wilcoxon signed-rank,two-sided,wilcox,100000,42,1.0,False
+Pi-enabled focused experiment,0.05,3,0.31721689318083374,0.27830660460052015,0.03891028858031359,-0.1490206292281318,3.0,Permutation-based Wilcoxon signed-rank,two-sided,wilcox,100000,42,1.0,False
+Pi-enabled focused experiment,0.1,3,0.47531353656652864,0.27830660460052015,0.19700693196600852,0.31556238201513725,1.0,Permutation-based Wilcoxon signed-rank,two-sided,wilcox,100000,42,0.5,False

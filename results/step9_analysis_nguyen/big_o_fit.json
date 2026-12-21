@@ -1,0 +1,45 @@
+{
+  "status": "ok",
+  "source_files": [
+    "/home/fenet/Documents/symbolic-equation-discovery/results/submission_nguyen/generation_metrics.csv"
+  ],
+  "total_generation_rows": 98168,
+  "unique_N_values": [
+    7000
+  ],
+  "tree_size_range": [
+    1,
+    41
+  ],
+  "linear_NS_fit": {
+    "intercept": 0.049095448516854504,
+    "coefficients": [
+      1.609404680452537e-06
+    ],
+    "r2": 0.3476407608544867,
+    "rmse": 0.08876602538488264
+  },
+  "linear_NS_binned_fit": {
+    "intercept": 0.05030016675791539,
+    "coefficients": [
+      1.6402528093094228e-06
+    ],
+    "r2": 0.8020802641785026,
+    "rmse": 0.06674360005576241
+  },
+  "linear_NS_plus_S_fit": {
+    "intercept": 0.04909544851685462,
+    "coefficients": [
+      1.6094046476074541e-06,
+      2.299155746571743e-10
+    ],
+    "r2": 0.3476407608544867,
+    "rmse": 0.08876602538488264
+  },
+  "loglog_exponents": {
+    "model": "log(T) = a + beta*log(S) [N constant]",
+    "alpha_N": null,
+    "beta_S": 0.49538191530451836,
+    "r2": 0.2736054039857224
+  }
+}
