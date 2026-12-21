@@ -1,0 +1,73 @@
+experiment,dataset,method,seed,equation,tree_size,tree_depth,selection_metric,validation_nrmse,runtime_seconds,noise_level
+Historical ablation (pre-Pi),I.12.1,Ablation - No Complexity,7,(X_1 * X_0),3,1,validation_nrmse,0.0,0.253804,
+Historical ablation (pre-Pi),I.12.1,Ablation - No Constant Optimization,7,(X_1 * X_0),3,1,validation_nrmse,0.0,0.132746,
+Historical ablation (pre-Pi),I.12.1,Ablation - No Repair,7,(X_1 * X_0),3,1,validation_nrmse,0.0,0.205781,
+Historical ablation (pre-Pi),I.12.1,Full VRC-GP,7,(X_1 * X_0),3,1,validation_nrmse,0.0,0.279864,
+Historical ablation (pre-Pi),I.12.1,Standard GP,7,(X_1 * X_0),3,1,validation_nrmse,0.0,0.11007,
+Historical ablation (pre-Pi),I.14.3,Ablation - No Complexity,7,((X_0 * X_1) * X_2),5,2,validation_nrmse,0.0,0.265222,
+Historical ablation (pre-Pi),I.14.3,Ablation - No Constant Optimization,7,((X_0 * X_1) * X_2),5,2,validation_nrmse,0.0,0.172978,
+Historical ablation (pre-Pi),I.14.3,Ablation - No Repair,7,((X_0 * X_1) * X_2),5,2,validation_nrmse,0.0,0.250901,
+Historical ablation (pre-Pi),I.14.3,Full VRC-GP,7,((X_0 * X_1) * X_2),5,2,validation_nrmse,0.0,0.290491,
+Historical ablation (pre-Pi),I.14.3,Standard GP,7,((X_0 * X_1) * X_2),5,2,validation_nrmse,0.0,0.118712,
+Historical ablation (pre-Pi),I.14.4,Ablation - No Complexity,42,(((X_1 + X_0) - (X_1 / X_0)) * ((1.2959270983744804 * X_1) - (-0.9979886090875896)^2)),14,3,validation_nrmse,0.1793292223112794,0.328546,
+Historical ablation (pre-Pi),I.14.4,Ablation - No Constant Optimization,7,(((X_1 * X_0) + (X_1)^2) - X_1),8,3,validation_nrmse,0.3237027762730278,0.162637,
+Historical ablation (pre-Pi),I.14.4,Ablation - No Repair,7,(((X_1)^2 / (1.4142153889951254)^2) * X_0),7,3,validation_nrmse,4.040015514987506e-06,0.351217,
+Historical ablation (pre-Pi),I.14.4,Full VRC-GP,7,(((X_1)^2 / (-1.4142156247646318)^2) * X_0),7,3,validation_nrmse,4.561475545850289e-06,0.424683,
+Historical ablation (pre-Pi),I.14.4,Standard GP,42,((X_1 * (X_0 + X_0)) + ((X_0 / 2.1540031775084323) + (X_1 + -4.812352068982095))),13,3,validation_nrmse,0.3085072242116069,0.109393,
+Historical ablation (pre-Pi),I.39.1,Ablation - No Complexity,21,(((X_1 * -0.4999892867763507) * X_0) + (X_0 * (X_1 + X_1))),11,3,validation_nrmse,1.4238389903094876e-05,0.133378,
+Historical ablation (pre-Pi),I.39.1,Ablation - No Constant Optimization,7,(((X_1 + X_0) * (0.32592397492878966 * 1.8199542954899295)))^2,8,3,validation_nrmse,0.1667705575565561,0.076406,
+Historical ablation (pre-Pi),I.39.1,Ablation - No Repair,7,(((X_0 + X_1) * -0.5967261103278612))^2,6,3,validation_nrmse,0.16533194848459257,0.203248,
+Historical ablation (pre-Pi),I.39.1,Full VRC-GP,7,(((X_1 + X_0) * -0.5967261103278612))^2,6,3,validation_nrmse,0.16533194848459257,0.285104,
+Historical ablation (pre-Pi),I.39.1,Standard GP,42,((X_1 * X_0) + (X_1 / (2.188696598907195 / X_0))),9,3,validation_nrmse,0.057291372144701126,0.061753,
+Historical ablation (pre-Pi),II.3.24,Ablation - No Complexity,42,(((X_0 - -0.029656841921088972) / (X_1 + 7.3891366181549465)) / ((X_1 * -8.405243593510669) / (X_1 + -5.599887829354206))),15,3,validation_nrmse,0.15089530790323913,0.360612,
+Historical ablation (pre-Pi),II.3.24,Ablation - No Constant Optimization,7,(((X_0 / 4.397782973330182) / X_1) / ((X_1 + X_1) + X_1)),11,3,validation_nrmse,0.06264315127902566,0.129297,
+Historical ablation (pre-Pi),II.3.24,Ablation - No Repair,21,((X_1 / (56.287230702584225 * X_1)) / ((0.2172108534391082 * X_1) / (X_0 / X_1))),13,3,validation_nrmse,0.03667624093780467,0.185154,
+Historical ablation (pre-Pi),II.3.24,Full VRC-GP,21,((X_1 / (56.287230702584225 * X_1)) / ((0.2172108534391082 * X_1) / (X_0 / X_1))),13,3,validation_nrmse,0.03667624093780467,0.250191,
+Historical ablation (pre-Pi),II.3.24,Standard GP,7,((-0.4997008161327585 / X_1))^2,4,2,validation_nrmse,0.5109477323439171,0.055651,
+Historical ablation (pre-Pi),II.38.14,Ablation - No Complexity,7,(X_0 / ((X_1 + 4.057439595452536) + (-2.0574399103990126 + X_1))),9,3,validation_nrmse,1.1565416580075152e-07,0.277636,
+Historical ablation (pre-Pi),II.38.14,Ablation - No Constant Optimization,42,(X_0 / ((2.5284020301053065 / X_0) - (-3.5198759934165302 * X_1))),9,3,validation_nrmse,0.5270572770509995,0.106705,
+Historical ablation (pre-Pi),II.38.14,Ablation - No Repair,42,((X_0 / -1.0481026737463406) - ((X_0 / X_1) * (-0.22678643196328857 - X_1))),11,3,validation_nrmse,0.08697151796171511,0.242701,
+Historical ablation (pre-Pi),II.38.14,Full VRC-GP,7,(X_0 / ((X_1 + 4.057439595452536) + (-2.0574399103990126 + X_1))),9,3,validation_nrmse,1.1565416580075152e-07,0.284143,
+Historical ablation (pre-Pi),II.38.14,Standard GP,21,(X_0 / ((3.1729620251493778 * X_0) / (X_0 / X_1))),9,3,validation_nrmse,0.3173441758444858,0.070484,
+Historical noise (pre-Pi),I.12.1,Full VRC-GP,7,(X_1 * X_0),3,1,validation_nrmse_clean,0.0,0.12825041399992188,0.01
+Historical noise (pre-Pi),I.12.1,Full VRC-GP,7,(X_1 * X_0),3,1,validation_nrmse_clean,0.0,0.12691512499986857,0.05
+Historical noise (pre-Pi),I.12.1,Full VRC-GP,7,(X_1 * X_0),3,1,validation_nrmse_clean,0.0,0.11651024599996163,0.1
+Historical noise (pre-Pi),I.12.1,Standard GP,42,(X_1 * X_0),3,1,validation_nrmse_clean,0.0,0.06956144300056621,0.01
+Historical noise (pre-Pi),I.12.1,Standard GP,7,(X_1 * X_0),3,1,validation_nrmse_clean,0.0,0.048736779000137176,0.05
+Historical noise (pre-Pi),I.12.1,Standard GP,7,(X_1 * X_0),3,1,validation_nrmse_clean,0.0,0.05792164899958152,0.1
+Historical noise (pre-Pi),I.14.3,Full VRC-GP,42,((X_0 * X_1) * X_2),5,2,validation_nrmse_clean,0.0,0.1292744020001919,0.01
+Historical noise (pre-Pi),I.14.3,Full VRC-GP,21,((X_0 * X_1) * X_2),5,2,validation_nrmse_clean,0.0,0.08338285599984374,0.05
+Historical noise (pre-Pi),I.14.3,Full VRC-GP,7,((X_0 * X_1) * X_2),5,2,validation_nrmse_clean,0.0,0.1448352799998247,0.1
+Historical noise (pre-Pi),I.14.3,Standard GP,42,((X_0 * X_1) * X_2),5,2,validation_nrmse_clean,0.0,0.05726432799929171,0.01
+Historical noise (pre-Pi),I.14.3,Standard GP,21,((X_0 * X_1) * X_2),5,2,validation_nrmse_clean,0.0,0.05455336399973021,0.05
+Historical noise (pre-Pi),I.14.3,Standard GP,7,((X_0 * X_1) * X_2),5,2,validation_nrmse_clean,0.0,0.05343568199987203,0.1
+Historical noise (pre-Pi),I.14.4,Full VRC-GP,7,(((X_1)^2 / (-1.4141754888524)^2) * X_0),7,3,validation_nrmse_clean,8.421234477085332e-05,0.19910919500034652,0.01
+Historical noise (pre-Pi),I.14.4,Full VRC-GP,7,(((X_1)^2 / (-1.41396143065383)^2) * X_0),7,3,validation_nrmse_clean,0.0005578004009451403,0.20111755299967626,0.05
+Historical noise (pre-Pi),I.14.4,Full VRC-GP,7,(((X_1)^2 / (-1.4141754888524)^2) * X_0),7,3,validation_nrmse_clean,8.421234477085332e-05,0.20093965199976083,0.1
+Historical noise (pre-Pi),I.14.4,Standard GP,42,((X_1 * (X_0 + X_0)) + ((X_0 / 2.1540031775084323) + (X_1 + -4.812352068982095))),13,3,validation_nrmse_clean,0.3085072242116069,0.05576243900031841,0.01
+Historical noise (pre-Pi),I.14.4,Standard GP,42,((X_1 * (X_0 + X_0)) + ((X_0 / 2.1540031775084323) + (X_1 + -4.812352068982095))),13,3,validation_nrmse_clean,0.3085072242116069,0.054856071999893175,0.05
+Historical noise (pre-Pi),I.14.4,Standard GP,42,((X_1 * (X_0 + X_0)) + ((X_0 / 2.1540031775084323) + (X_1 + -4.812352068982095))),13,3,validation_nrmse_clean,0.3085072242116069,0.0545900420001999,0.1
+Historical noise (pre-Pi),I.39.1,Full VRC-GP,7,(((X_1 + X_0) * -0.596797693616492))^2,6,3,validation_nrmse_clean,0.16533761386357335,0.2456787240007543,0.01
+Historical noise (pre-Pi),I.39.1,Full VRC-GP,7,(((X_1 + X_0) * -0.596911263755961))^2,6,3,validation_nrmse_clean,0.16534942850008974,0.24184556999989582,0.05
+Historical noise (pre-Pi),I.39.1,Full VRC-GP,7,(((X_1 + X_0) * -0.5963132175945489))^2,6,3,validation_nrmse_clean,0.16532613529300313,0.2572965650006154,0.1
+Historical noise (pre-Pi),I.39.1,Standard GP,42,((X_1 * X_0) + (X_0 / (2.188696598907195 / X_1))),9,3,validation_nrmse_clean,0.05729137214470112,0.06108827299976838,0.01
+Historical noise (pre-Pi),I.39.1,Standard GP,42,((X_1 * X_0) + (X_0 / (2.188696598907195 / X_1))),9,3,validation_nrmse_clean,0.05729137214470112,0.07206287199915096,0.05
+Historical noise (pre-Pi),I.39.1,Standard GP,42,((X_1 * X_0) + (X_0 / (2.188696598907195 / X_1))),9,3,validation_nrmse_clean,0.05729137214470112,0.061456479000298714,0.1
+Historical noise (pre-Pi),II.3.24,Full VRC-GP,21,((X_1 / (56.28789986558458 * X_1)) / ((0.21721343572044338 * X_1) / (X_0 / X_1))),13,3,validation_nrmse_clean,0.0366440273662532,0.25564628499978426,0.01
+Historical noise (pre-Pi),II.3.24,Full VRC-GP,21,((X_1 / (56.225546426366435 * X_1)) / ((0.2169728155378776 * X_1) / (X_0 / X_1))),13,3,validation_nrmse_clean,0.03965066947311853,0.26485963899995113,0.05
+Historical noise (pre-Pi),II.3.24,Full VRC-GP,21,((X_1 / (56.22487798594354 * X_1)) / ((0.21697023604468252 * X_1) / (X_0 / X_1))),13,3,validation_nrmse_clean,0.03968295543780751,0.26954485599981126,0.1
+Historical noise (pre-Pi),II.3.24,Standard GP,7,((-0.4997008161327585 / X_1))^2,4,2,validation_nrmse_clean,0.5109477323439171,0.05721746600011102,0.01
+Historical noise (pre-Pi),II.3.24,Standard GP,7,((-0.4997008161327585 / X_1))^2,4,2,validation_nrmse_clean,0.5109477323439171,0.05904282299979968,0.05
+Historical noise (pre-Pi),II.3.24,Standard GP,7,((-0.4997008161327585 / X_1))^2,4,2,validation_nrmse_clean,0.5109477323439171,0.05706161699981749,0.1
+Historical noise (pre-Pi),II.38.14,Full VRC-GP,7,(X_0 / (X_1 + (1.9992755957136603 + X_1))),7,3,validation_nrmse_clean,0.00026605096362302094,0.24504069900012837,0.01
+Historical noise (pre-Pi),II.38.14,Full VRC-GP,7,(X_0 / (X_1 + (1.9962553504502032 + X_1))),7,3,validation_nrmse_clean,0.0013760760830704502,0.2521022789997005,0.05
+Historical noise (pre-Pi),II.38.14,Full VRC-GP,7,(X_0 / (X_1 + (X_1 + 1.9966386491181254))),7,3,validation_nrmse_clean,0.0012351329417308544,0.2739825810003822,0.1
+Historical noise (pre-Pi),II.38.14,Standard GP,21,(X_0 / ((3.1729620251493778 * X_0) / (X_0 / X_1))),9,3,validation_nrmse_clean,0.3173441758444858,0.06267351700080326,0.01
+Historical noise (pre-Pi),II.38.14,Standard GP,21,(X_0 / ((3.1729620251493778 * X_0) / (X_0 / X_1))),9,3,validation_nrmse_clean,0.3173441758444858,0.06359744800010958,0.05
+Historical noise (pre-Pi),II.38.14,Standard GP,21,(X_0 / ((3.1729620251493778 * X_0) / (X_0 / X_1))),9,3,validation_nrmse_clean,0.3173441758444858,0.06310193799981789,0.1
+Pi-enabled focused experiment,II.3.24,Full VRC-GP,21,(((X_0 / 12.566874831106011) / X_1) / X_1),7,3,validation_nrmse_clean,5.288909160494182e-05,0.5074409990002096,0.01
+Pi-enabled focused experiment,II.3.24,Full VRC-GP,21,(((X_0 / 12.57102959805794) / X_1) / X_1),7,3,validation_nrmse_clean,0.0004885358886746216,0.5342130829994858,0.05
+Pi-enabled focused experiment,II.3.24,Full VRC-GP,42,(0.015099907435903816 * ((X_0 * pi) / X_1)),7,3,validation_nrmse_clean,0.4827625722770931,0.574372547999701,0.1
+Pi-enabled focused experiment,II.3.24,Standard GP,7,(((X_0 / X_1) / (pi + X_0)))^2,8,3,validation_nrmse_clean,0.056640760634084984,0.15077875499991933,0.01
+Pi-enabled focused experiment,II.3.24,Standard GP,7,(((X_0 / X_1) / (pi + X_0)))^2,8,3,validation_nrmse_clean,0.056640760634084984,0.1361776630001259,0.05
+Pi-enabled focused experiment,II.3.24,Standard GP,7,(((X_0 / X_1) / (pi + X_0)))^2,8,3,validation_nrmse_clean,0.056640760634084984,0.14037373999963165,0.1
