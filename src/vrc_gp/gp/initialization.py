@@ -10,8 +10,10 @@ from ..expression import (
     ExpressionTree,
 )
 
-BINARY_OPERATORS = ["+", "-", "*", "/"]
-UNARY_OPERATORS = ["square"]
+BINARY_OPERATORS = ["+", "-", "*", "/", "^"]
+UNARY_OPERATORS = ["square", "sin", "cos", "ln", "sqrt", "exp"]
+INTEGER_POWER_EXPONENTS = [2, 3, 4]
+INTEGER_POWER_PROBABILITY = 0.6
 
 
 def generate_random_tree(
@@ -41,15 +43,22 @@ def generate_random_tree(
 
     operator = random.choice(BINARY_OPERATORS + UNARY_OPERATORS)
 
-    if operator == "square":
+    if operator in UNARY_OPERATORS:
         child = generate_random_tree(
             n_variables, max_depth, current_depth + 1, method
         )
-        return ExpressionTree(OperatorNode("square", [child.root]))
+        return ExpressionTree(OperatorNode(operator, [child.root]))
 
     left = generate_random_tree(
         n_variables, max_depth, current_depth + 1, method
     )
+
+    if operator == "^" and random.random() < INTEGER_POWER_PROBABILITY:
+        exponent = ConstantNode(random.choice(INTEGER_POWER_EXPONENTS))
+        return ExpressionTree(
+            OperatorNode("^", [left.root, exponent])
+        )
+
     right = generate_random_tree(
         n_variables, max_depth, current_depth + 1, method
     )
@@ -131,20 +140,23 @@ def initialize_population(
     if n_variables < 1:
         raise ValueError("At least one input variable is required.")
 
-    if n_variables - 1 > max_depth:
-        raise ValueError("max_depth is too small for all variables.")
+    if max_depth < 0:
+        raise ValueError("max_depth cannot be negative.")
 
-    if n_variables > max_depth:
-        raise ValueError("max_depth is too small for squared-variable trees.")
+    # Exact depth requirements of the structured seed templates:
+    # - generate_squared_variable_tree(n) builds depth n + 1
+    # - generate_variable_product(n) builds depth n - 1
+    can_seed_squared = n_variables >= 2 and max_depth >= n_variables + 1
+    can_seed_product = n_variables >= 2 and max_depth >= n_variables - 1
 
     population = []
 
     for i in range(population_size):
-        if i % 5 == 0 and n_variables >= 2:
+        if i % 5 == 0 and can_seed_squared:
             population.append(
                 generate_squared_variable_tree(n_variables)
             )
-        elif i % 5 == 1:
+        elif i % 5 == 1 and can_seed_product:
             population.append(
                 generate_variable_product(n_variables)
             )
