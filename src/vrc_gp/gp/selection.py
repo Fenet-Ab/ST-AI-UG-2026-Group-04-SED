@@ -21,7 +21,13 @@ def tournament_selection(
         raise ValueError("Population cannot be empty.")
 
     if len(population) != len(fitness_scores):
+<<<<<<< HEAD
+        raise ValueError(
+            "Population and fitness_scores must have equal lengths."
+        )
+=======
         raise ValueError("Population and fitness_scores must have equal lengths.")
+>>>>>>> ee139402ca71ff0a9e4a928710754b496be46eac
 
     if tournament_size < 1:
         raise ValueError("tournament_size must be positive.")
