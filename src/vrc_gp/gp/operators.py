@@ -4,9 +4,10 @@ import random
 
 from ..expression import (
     ConstantNode,
-    VariableNode,
-    OperatorNode,
     ExpressionTree,
+    OperatorNode,
+    PiNode,
+    VariableNode,
 )
 from .initialization import generate_random_tree
 
@@ -50,21 +51,31 @@ def mutate(
     n_variables: int,
     max_depth: int = 3,
 ) -> ExpressionTree:
-    """Randomly replace one subtree while respecting maximum depth."""
+    """Replace one subtree structurally without perturbing constants."""
 
     paths = get_node_paths(tree.root)
     path = random.choice(paths)
-
     remaining_depth = max_depth - len(path)
 
     if remaining_depth < 0:
         return tree.copy()
 
-    new_subtree = generate_random_tree(
-        n_variables=n_variables,
-        max_depth=remaining_depth,
-        method="grow",
-    )
+    target_node = get_subtree(tree.root, path)
+
+    # Never replace a constant with another random constant.
+    if isinstance(target_node, ConstantNode):
+        replacement_leaf = (
+            VariableNode(random.randrange(n_variables))
+            if random.random() < 0.85
+            else PiNode()
+        )
+        new_subtree = ExpressionTree(replacement_leaf)
+    else:
+        new_subtree = generate_random_tree(
+            n_variables=n_variables,
+            max_depth=remaining_depth,
+            method="grow",
+        )
 
     new_root = replace_subtree(
         tree.copy().root,
