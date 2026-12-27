@@ -1,0 +1,38 @@
+\begin{itemize}
+\item \textbf{Number of runs.} The results come from one run per equation and
+method. The tests treat equations as replicates and remain valid, but they do
+not measure variation between runs.
+\item \textbf{Budget.} The share of solved equations depends on the budget: Operon
+reached the solved rate of VRC-GP between 10{,}000 and 100{,}000 evaluations, and
+PySR may gain further beyond that. The ablation, the noise experiment, the problems
+without units and uDSR were run with 10{,}000 evaluations only. An equal number of
+evaluations is also not an equal amount of time: the compiled methods are much
+faster per evaluation, and we did not compare methods at equal time.
+\item \textbf{Work that is not counted.} The least-squares fits of uDSR are not
+included in its budget, and the work of AI Feynman is limited by time instead of
+evaluations. Its comparison with VRC-GP is therefore not at equal effort. With a
+limit longer than five minutes AI Feynman may solve more problems.
+\item \textbf{Configuration of the compared methods.} uDSR was run without its
+pre-trained component. AI Feynman was run without the steps that produce inverse
+trigonometric functions and the tangent. Fewer settings were compared for
+these two methods than for Operon and PySR, and gplearn was not tuned.
+\item \textbf{Tuning on benchmark equations.} The 20 equations used for tuning
+belong to the Feynman benchmark. Table~\ref{tab:untuned} excludes them. The
+benchmark itself was introduced together with AI Feynman, and we developed VRC-GP
+while testing it on the same benchmark, so results on other physical equations may
+be lower for both.
+\item \textbf{Units as input.} VRC-GP needs the units of all inputs and of the
+target. It cannot express an equation with an unknown dimensional constant
+unless that constant is supplied as an input. The Feynman data supply all such
+constants, which favours unit-aware methods.
+\item \textbf{Validity on training data.} Domain checks use the training
+inputs. An expression can still be undefined elsewhere.
+\item \textbf{Validity by construction.} That repaired trees are valid is a
+property of the operator, not an experimental finding. As a check of the
+implementation, all 10{,}000 trees of a stress test on four problems were valid
+after repair, against 40.3\% before. For one of the four, the stress inputs
+contain zeros that rule out the target's unit, and only internal consistency
+was required.
+\item \textbf{Interpretability.} We report expression size and unit correctness.
+We did not measure whether people find the expressions easier to understand.
+\end{itemize}
