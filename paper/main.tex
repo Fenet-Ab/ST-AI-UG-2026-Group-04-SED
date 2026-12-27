@@ -1,0 +1,221 @@
+% Written in the standard article class. For submission, change the class to
+% Springer Nature's sn-jnl; the body needs no changes.
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,booktabs,graphicx,microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\setlength{\belowcaptionskip}{6pt}
+
+\title{Dimension- and Domain-Aware Repair in Genetic Programming\\
+for Interpretable Symbolic Regression}
+\author{Betsinat Amare \and Fenet Abilu \and Sumeya Ibrahim \and
+Dawit Mekonnen \and Habtewold Degfie \and Biruk Seyoum \and
+Beakal Gizachew Assefa\thanks{Corresponding author.}}
+\date{School of Information Technology and Engineering,\\
+Addis Ababa University, Addis Ababa, Ethiopia}
+
+\input{generated/numbers}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+
+\section{Introduction}
+Symbolic regression searches for an equation that fits data without fixing the
+equation's form in advance \citep{schmidt2009}. When the inputs and the target
+are physical quantities, an equation that fits is not enough: adding a mass to
+a speed has no meaning, and a formula for energy must have the unit of energy.
+Genetic programming (GP), which evolves expression trees by crossover and
+mutation, ignores this information by default. Most trees it produces from
+physical variables are dimensionally inconsistent, or apply an operator outside
+its domain, such as the logarithm of a negative number.
+
+There are three common responses. The search can add a penalty for
+inconsistency \citep{keijzer1999}, forbid inconsistent trees through a grammar
+\citep{ratle2001} or a constrained generator \citep{tenachi2023}, or repair
+them \citep{reissmann2025,zhang2026dimension}. Repair keeps the variation
+operators unchanged and does not discard offspring. Its cost is that a careless
+repair deletes structure. If each offending subtree is replaced by a single
+safe variable, repair itself shrinks the trees until the search stalls.
+
+This paper studies a repair operator designed to avoid that loss. It multiplies
+an offending subtree by a product of input variables chosen so that the units
+match, so the subtree survives. The same operation gives the whole tree the
+unit of the target. We embed it in VRC-GP (validity-repair and
+complexity-aware GP), together with a description-length objective and
+budgeted constant fitting. Our contributions are:
+\begin{enumerate}
+\item A bottom-up repair operator that enforces SI units, the target's unit,
+and numerical domains, and that converts operands rather than replacing them.
+\item An ablation of the complete method that changes one component at a time,
+separating the effect of repair from that of rejection, of the target unit, of
+the complexity objective, and of constant fitting.
+\item A comparison on all 100 Feynman equations against Standard GP, parsimony
+pressure GP, gplearn, Operon, PySR with and without units, and uDSR at an equal
+evaluation budget, and against AI Feynman at a fixed time limit. It reports recovery and error outside the training range as
+well as test error and size.
+\item The code, data splits, and every run record needed to regenerate the
+tables.
+\end{enumerate}
+
+\section{Related work}
+\paragraph{Evolutionary symbolic regression.}
+GP remains among the strongest approaches on the SRBench benchmark
+\citep{lacava2021,srbenchpp}. Operon \citep{operon} combines GP with nonlinear
+least-squares fitting of constants, which \citet{kommenda2020} showed to
+improve accuracy markedly. PySR \citep{pysr} evolves several populations and
+returns a front of expressions of increasing complexity. Other work adapts
+gradient descent to GP constants \citep{pietropolli2023}, learns building
+blocks to keep expressions small \citep{virgolin2021}, or changes the fitness
+function during the run \citep{fong2023}. Exhaustive search is feasible for
+short expressions and ranks them by description length \citep{bartlett2024},
+the principle \citep{rissanen1978} that our objective also follows.
+
+\paragraph{Neural approaches.}
+Transformers trained on synthetic equations predict an expression directly from
+data \citep{li2023}. Their predictions can seed or guide a search by planning
+\citep{shojaee2023}, Monte-Carlo tree search \citep{kamienny2023}, genetic
+programming \citep{xu2025}, or reinforcement learning over symbolic networks
+\citep{li2024}. LLM-SR \citep{shojaee2025} asks a large language model to
+propose equation programs. These methods depend on pre-training or on an
+external model, whereas we study what units contribute to a search that starts
+from nothing. uDSR \citep{udsr} combines a recurrent network trained by
+reinforcement learning, GP and least-squares fits of polynomials. We include it
+without its pre-trained component.
+
+\paragraph{Units and other constraints.}
+AI Feynman \citep{udrescu2020} applies dimensional analysis before the search
+to reduce the number of variables. Its second version \citep{aifeynman2}, which
+we include, uses a neural network to find ways of splitting the problem into
+smaller ones. \citet{keijzer1999} introduced
+dimensionally aware GP, with dimensional inconsistency as an additional
+objective. \citet{ratle2001} encoded unit rules in a grammar, so only
+consistent trees are generated. $\Phi$-SO \citep{tenachi2023} masks
+inconsistent symbols while a recurrent network generates an expression. PySR
+accepts units and penalizes violations. Closest to our work,
+\citet{reissmann2025} propagate the required unit from the root to the leaves
+of a gene-expression program and correct subtrees that violate it, and
+\citet{zhang2026dimension} repair dimensional gaps in evolved scheduling rules.
+Variation operators can also be restricted to preserve physical structure
+\citep{gong2025}. Constraints other than units include formal properties
+checked by a solver \citep{bladek2023} and shape constraints such as
+monotonicity \citep{haider2023}.
+
+We do not claim to be first to repair units. Our operator differs in repairing
+units and numerical domains in the same bottom-up pass and in converting
+operands by variable products that are checked for safety on the training data.
+Our experiments differ in isolating the contribution of repair from those of
+rejection and of the target unit.
+
+\section{Method}
+\subsection{Expressions and units}
+Let $X\in\mathbb{R}^{n\times d}$ hold $n$ samples of $d$ input variables
+$X_1,\dots,X_d$, and let $y\in\mathbb{R}^n$ be the target. A candidate is a
+tree $T$ whose leaves are input variables, real constants or $\pi$, and whose
+inner nodes are the operators $+,-,\times,/$, power, square, square root,
+$\exp$, $\ln$, $\sin$ and $\cos$. We write $|T|$ for its number of nodes.
+
+The unit of every node is a vector $u\in\mathbb{R}^7$ of exponents of the SI
+base units (length, mass, time, current, temperature, amount of substance,
+luminous intensity). Speed, for example, is $(1,0,-1,0,0,0,0)$. Units
+propagate upwards: addition and subtraction require equal units,
+multiplication adds the two vectors, division subtracts them, and $\exp$,
+$\ln$, $\sin$ and $\cos$ require a dimensionless argument. A quantity with a
+unit may only be raised to a constant integer or half-integer power. Constants
+are dimensionless. A tree is \emph{valid} if every node obeys these rules, its
+root has the unit $u_y$ of the target, and no operator leaves its numerical
+domain on the training inputs.
+
+\subsection{Repair by unit conversion}
+Repair visits the tree from the leaves to the root, so each operator sees
+children that are already valid. Suppose an operand has unit $u$ where unit $v$
+is required. We look for a \emph{bridge}: exponents $a_1,\dots,a_d$ with
+\begin{equation}
+\sum_{i=1}^{d} a_i\,u_i = v-u ,
+\label{eq:bridge}
+\end{equation}
+where $u_i$ is the unit of $X_i$. Multiplying the operand by
+$\prod_i X_i^{a_i}$ then gives it the required unit. To add a
+speed to a length, for instance, the speed is first multiplied by a time. We
+enumerate bridges of up to three variables with small integer and half-integer
+exponents. For three or four variables with linearly independent units we solve
+Eq.~\eqref{eq:bridge} directly. A variable may appear in a denominator or
+under a root only if its training values permit it. One of the cheapest
+bridges that fit the depth limit is drawn at random.
+
+If no bridge fits, repair reuses the largest subtree of the operand that has
+the required unit, and otherwise inserts a variable product of that unit. After
+units, the numerical domain of the operator is checked on the training inputs.
+An offending denominator, exponent or argument is replaced by a safe constant.
+At the root, the same conversion produces the unit $u_y$. A valid tree is
+returned unchanged.
+
+If Eq.~\eqref{eq:bridge} has no safe solution for the target itself, no
+product of inputs can carry its unit. The implementation then stops with an
+error before the search, rather than returning an invalid expression.
+
+\subsection{Objective}
+A valid tree is scored by
+\begin{equation}
+L(T)=\frac{n}{2}\ln\!\left(\mathrm{MSE}(T)+\varepsilon\right)
++\frac{|T|+d}{2}\ln n ,
+\label{eq:mdl}
+\end{equation}
+where $\mathrm{MSE}(T)$ is the mean squared error on the training data and
+$\varepsilon=10^{-12}$. The first term is the Gaussian log-likelihood and the
+second charges $\tfrac12\ln n$ per node. This is an MDL/BIC-style score rather
+than an exact description length, because it counts nodes instead of encoding
+operators and constants. The term $d$, the number of inputs, is the same for
+every candidate and does not affect their ranking.
+
+\subsection{Constant fitting}
+A random 5\% of candidates have their constants fitted by at most five steps of
+the Levenberg--Marquardt method \citep{marquardt1963}, with derivatives from
+finite differences. No bounds are imposed on the constants. Exponents of quantities that carry a unit are excluded, because
+changing them would change the unit. Every function evaluation and every
+finite-difference evaluation counts towards the same budget as the search.
+
+\subsection{Search}
+The search is generational, with tournament selection of size 3, subtree
+crossover (probability 0.8), subtree mutation (0.2), one elite, and maximum
+depth 8. For a budget of $B$ evaluations the population holds $\sqrt{B}$
+trees. An offspring is repaired, checked, and only then evaluated. If the new
+population already contains the same expression, the offspring is refused and
+another one is created, with at most five refusals per member of the
+population. The error of every evaluated expression is stored, so an expression
+that returns in a later generation is not evaluated again.
+
+\section{Experimental setup}
+\input{setup}
+
+\section{Results}
+\input{results}
+
+\section{Limitations}
+\input{limitations}
+
+\section{Conclusion}
+\input{conclusion}
+
+\section*{Data availability}
+The Feynman and Nguyen data are generated from published equations. The
+training, validation, test and extrapolation splits and all run records are
+part of the code repository.
+\section*{Code availability}
+Source code, configurations and analysis scripts will be archived on Zenodo
+upon submission. \textbf{[Authors: insert repository URL and Zenodo DOI.]}
+\section*{Author contributions}
+\textbf{[Authors: state each person's contribution to the final study.]}
+\section*{Competing interests}
+\textbf{[Authors: confirm, e.g.\ ``The authors declare no competing
+interests.'']}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\end{document}
