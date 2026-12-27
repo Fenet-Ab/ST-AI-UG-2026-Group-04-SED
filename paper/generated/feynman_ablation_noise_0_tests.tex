@@ -1,0 +1,32 @@
+\begin{tabular}{llrrrr}
+\toprule
+Measure & Compared with & Better/tied/worse & $r$ & $p$ & $p_{\mathrm{Holm}}$ \\
+\midrule
+Test error & VRC-GP, no validity handling & 73/16/11 & 0.95 & $<$0.001 & $<$0.001 \\
+ & VRC-GP, reject instead of repair & 71/21/8 & 0.96 & $<$0.001 & $<$0.001 \\
+ & VRC-GP, target unit ignored & 49/34/17 & 0.78 & $<$0.001 & $<$0.001 \\
+ & VRC-GP, linear size penalty & 38/53/9 & 0.77 & $<$0.001 & $<$0.001 \\
+ & VRC-GP, no size penalty & 25/49/26 & 0.06 & 0.715 & 1.000 \\
+ & VRC-GP, L-BFGS-B constants & 42/43/15 & 0.58 & $<$0.001 & $<$0.001 \\
+ & VRC-GP, no constant optimization & 62/24/14 & 0.80 & $<$0.001 & $<$0.001 \\
+ & VRC-GP, copies allowed & 24/51/25 & -0.11 & 0.508 & 1.000 \\
+\midrule
+Error outside & VRC-GP, no validity handling & 77/16/7 & 0.95 & $<$0.001 & $<$0.001 \\
+ & VRC-GP, reject instead of repair & 71/22/7 & 0.95 & $<$0.001 & $<$0.001 \\
+ & VRC-GP, target unit ignored & 57/33/10 & 0.79 & $<$0.001 & $<$0.001 \\
+ & VRC-GP, linear size penalty & 30/52/18 & 0.55 & $<$0.001 & 0.004 \\
+ & VRC-GP, no size penalty & 27/49/24 & 0.11 & 0.512 & 0.942 \\
+ & VRC-GP, L-BFGS-B constants & 38/42/20 & 0.41 & 0.006 & 0.019 \\
+ & VRC-GP, no constant optimization & 56/25/19 & 0.65 & $<$0.001 & $<$0.001 \\
+ & VRC-GP, copies allowed & 24/51/25 & -0.12 & 0.471 & 0.942 \\
+\midrule
+Size & VRC-GP, no validity handling & 46/13/41 & -0.13 & 0.301 & 0.902 \\
+ & VRC-GP, reject instead of repair & 17/29/54 & -0.75 & $<$0.001 & $<$0.001 \\
+ & VRC-GP, target unit ignored & 36/23/41 & -0.18 & 0.174 & 0.697 \\
+ & VRC-GP, linear size penalty & 5/42/53 & -0.92 & $<$0.001 & $<$0.001 \\
+ & VRC-GP, no size penalty & 73/13/14 & 0.77 & $<$0.001 & $<$0.001 \\
+ & VRC-GP, L-BFGS-B constants & 39/34/27 & -0.01 & 0.959 & 1.000 \\
+ & VRC-GP, no constant optimization & 44/18/38 & 0.03 & 0.785 & 1.000 \\
+ & VRC-GP, copies allowed & 19/43/38 & -0.43 & 0.005 & 0.026 \\
+\bottomrule
+\end{tabular}
