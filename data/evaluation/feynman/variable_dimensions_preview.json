@@ -1,0 +1,6352 @@
+{
+    "I.10.7": {
+        "source_equation_id": "I.10.7",
+        "input_variables": [
+            "m_0",
+            "v",
+            "c"
+        ],
+        "input_dimensions": {
+            "m_0": [
+                0.0,
+                1.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "v": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "c": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "m",
+        "output_dimension": [
+            0.0,
+            1.0,
+            0.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.11.19": {
+        "source_equation_id": "I.11.19",
+        "input_variables": [
+            "x1",
+            "x2",
+            "x3",
+            "y1",
+            "y2",
+            "y3"
+        ],
+        "input_dimensions": {
+            "x1": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "x2": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "x3": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "y1": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "y2": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "y3": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "A",
+        "output_dimension": [
+            2.0,
+            0.0,
+            0.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.12.1": {
+        "source_equation_id": "I.12.1",
+        "input_variables": [
+            "mu",
+            "Nn"
+        ],
+        "input_dimensions": {
+            "mu": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "Nn": [
+                1.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "F",
+        "output_dimension": [
+            1.0,
+            1.0,
+            -2.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.12.11": {
+        "source_equation_id": "I.12.11",
+        "input_variables": [
+            "q",
+            "Ef",
+            "B",
+            "v",
+            "theta"
+        ],
+        "input_dimensions": {
+            "q": [
+                0.0,
+                0.0,
+                1.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "Ef": [
+                1.0,
+                1.0,
+                -3.0,
+                -1.0,
+                0.0,
+                0,
+                0
+            ],
+            "B": [
+                0.0,
+                1.0,
+                -2.0,
+                -1.0,
+                0.0,
+                0,
+                0
+            ],
+            "v": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "theta": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "F",
+        "output_dimension": [
+            1.0,
+            1.0,
+            -2.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.12.2": {
+        "source_equation_id": "I.12.2",
+        "input_variables": [
+            "q1",
+            "q2",
+            "epsilon",
+            "r"
+        ],
+        "input_dimensions": {
+            "q1": [
+                0.0,
+                0.0,
+                1.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "q2": [
+                0.0,
+                0.0,
+                1.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "epsilon": [
+                -3.0,
+                -1.0,
+                4.0,
+                2.0,
+                0.0,
+                0,
+                0
+            ],
+            "r": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "F",
+        "output_dimension": [
+            1.0,
+            1.0,
+            -2.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.12.4": {
+        "source_equation_id": "I.12.4",
+        "input_variables": [
+            "q1",
+            "epsilon",
+            "r"
+        ],
+        "input_dimensions": {
+            "q1": [
+                0.0,
+                0.0,
+                1.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "epsilon": [
+                -3.0,
+                -1.0,
+                4.0,
+                2.0,
+                0.0,
+                0,
+                0
+            ],
+            "r": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "Ef",
+        "output_dimension": [
+            1.0,
+            1.0,
+            -3.0,
+            -1.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.12.5": {
+        "source_equation_id": "I.12.5",
+        "input_variables": [
+            "q2",
+            "Ef"
+        ],
+        "input_dimensions": {
+            "q2": [
+                0.0,
+                0.0,
+                1.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "Ef": [
+                1.0,
+                1.0,
+                -3.0,
+                -1.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "F",
+        "output_dimension": [
+            1.0,
+            1.0,
+            -2.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.13.12": {
+        "source_equation_id": "I.13.12",
+        "input_variables": [
+            "m1",
+            "m2",
+            "r1",
+            "r2",
+            "G"
+        ],
+        "input_dimensions": {
+            "m1": [
+                0.0,
+                1.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "m2": [
+                0.0,
+                1.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "r1": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "r2": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "G": [
+                3.0,
+                -1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "U",
+        "output_dimension": [
+            2.0,
+            1.0,
+            -2.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.13.4": {
+        "source_equation_id": "I.13.4",
+        "input_variables": [
+            "m",
+            "v",
+            "u",
+            "w"
+        ],
+        "input_dimensions": {
+            "m": [
+                0.0,
+                1.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "v": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "u": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "w": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "K",
+        "output_dimension": [
+            2.0,
+            1.0,
+            -2.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.14.3": {
+        "source_equation_id": "I.14.3",
+        "input_variables": [
+            "m",
+            "g",
+            "z"
+        ],
+        "input_dimensions": {
+            "m": [
+                0.0,
+                1.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "g": [
+                1.0,
+                0.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "z": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "U",
+        "output_dimension": [
+            2.0,
+            1.0,
+            -2.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.14.4": {
+        "source_equation_id": "I.14.4",
+        "input_variables": [
+            "k_spring",
+            "x"
+        ],
+        "input_dimensions": {
+            "k_spring": [
+                0.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "x": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "U",
+        "output_dimension": [
+            2.0,
+            1.0,
+            -2.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.15.10": {
+        "source_equation_id": "I.15.1",
+        "input_variables": [
+            "m_0",
+            "v",
+            "c"
+        ],
+        "input_dimensions": {
+            "m_0": [
+                0.0,
+                1.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "v": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "c": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "p",
+        "output_dimension": [
+            1.0,
+            1.0,
+            -1.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.15.3t": {
+        "source_equation_id": "I.15.3t",
+        "input_variables": [
+            "x",
+            "c",
+            "u",
+            "t"
+        ],
+        "input_dimensions": {
+            "x": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "c": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "u": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "t": [
+                0.0,
+                0.0,
+                1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "t1",
+        "output_dimension": [
+            0.0,
+            0.0,
+            1.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.15.3x": {
+        "source_equation_id": "I.15.3x",
+        "input_variables": [
+            "x",
+            "u",
+            "c",
+            "t"
+        ],
+        "input_dimensions": {
+            "x": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "u": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "c": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "t": [
+                0.0,
+                0.0,
+                1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "x1",
+        "output_dimension": [
+            1.0,
+            0.0,
+            0.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.16.6": {
+        "source_equation_id": "I.16.6",
+        "input_variables": [
+            "c",
+            "v",
+            "u"
+        ],
+        "input_dimensions": {
+            "c": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "v": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "u": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "v1",
+        "output_dimension": [
+            1.0,
+            0.0,
+            -1.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.18.12": {
+        "source_equation_id": "I.18.12",
+        "input_variables": [
+            "r",
+            "F",
+            "theta"
+        ],
+        "input_dimensions": {
+            "r": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "F": [
+                1.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "theta": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "tau",
+        "output_dimension": [
+            2.0,
+            1.0,
+            -2.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.18.14": {
+        "source_equation_id": "I.18.14",
+        "input_variables": [
+            "m",
+            "r",
+            "v",
+            "theta"
+        ],
+        "input_dimensions": {
+            "m": [
+                0.0,
+                1.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "r": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "v": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "theta": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "L",
+        "output_dimension": [
+            2.0,
+            1.0,
+            -1.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.18.4": {
+        "source_equation_id": "I.18.4",
+        "input_variables": [
+            "m1",
+            "m2",
+            "r1",
+            "r2"
+        ],
+        "input_dimensions": {
+            "m1": [
+                0.0,
+                1.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "m2": [
+                0.0,
+                1.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "r1": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "r2": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "r",
+        "output_dimension": [
+            1.0,
+            0.0,
+            0.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.24.6": {
+        "source_equation_id": "I.24.6",
+        "input_variables": [
+            "m",
+            "omega",
+            "omega_0",
+            "x"
+        ],
+        "input_dimensions": {
+            "m": [
+                0.0,
+                1.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "omega": [
+                0.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "omega_0": [
+                0.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "x": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "E_n",
+        "output_dimension": [
+            2.0,
+            1.0,
+            -2.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.25.13": {
+        "source_equation_id": "I.25.13",
+        "input_variables": [
+            "q",
+            "C"
+        ],
+        "input_dimensions": {
+            "q": [
+                0.0,
+                0.0,
+                1.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "C": [
+                -2.0,
+                -1.0,
+                4.0,
+                2.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "Volt",
+        "output_dimension": [
+            2.0,
+            1.0,
+            -3.0,
+            -1.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.26.2": {
+        "source_equation_id": "I.26.2",
+        "input_variables": [
+            "n",
+            "theta2"
+        ],
+        "input_dimensions": {
+            "n": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "theta2": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "theta1",
+        "output_dimension": [
+            0.0,
+            0.0,
+            0.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.27.6": {
+        "source_equation_id": "I.27.6",
+        "input_variables": [
+            "d1",
+            "d2",
+            "n"
+        ],
+        "input_dimensions": {
+            "d1": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "d2": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "n": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "foc",
+        "output_dimension": [
+            1.0,
+            0.0,
+            0.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.29.16": {
+        "source_equation_id": "I.29.16",
+        "input_variables": [
+            "x1",
+            "x2",
+            "theta1",
+            "theta2"
+        ],
+        "input_dimensions": {
+            "x1": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "x2": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "theta1": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "theta2": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "x",
+        "output_dimension": [
+            1.0,
+            0.0,
+            0.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.29.4": {
+        "source_equation_id": "I.29.4",
+        "input_variables": [
+            "omega",
+            "c"
+        ],
+        "input_dimensions": {
+            "omega": [
+                0.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "c": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "k",
+        "output_dimension": [
+            -1.0,
+            0.0,
+            0.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.30.3": {
+        "source_equation_id": "I.30.3",
+        "input_variables": [
+            "Int_0",
+            "theta",
+            "n"
+        ],
+        "input_dimensions": {
+            "Int_0": [
+                0.0,
+                1.0,
+                -3.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "theta": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "n": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "Int",
+        "output_dimension": [
+            0.0,
+            1.0,
+            -3.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.30.5": {
+        "source_equation_id": "I.30.5",
+        "input_variables": [
+            "lambd",
+            "d",
+            "n"
+        ],
+        "input_dimensions": {
+            "lambd": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "d": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "n": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "theta",
+        "output_dimension": [
+            0.0,
+            0.0,
+            0.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.32.17": {
+        "source_equation_id": "I.32.17",
+        "input_variables": [
+            "epsilon",
+            "c",
+            "Ef",
+            "r",
+            "omega",
+            "omega_0"
+        ],
+        "input_dimensions": {
+            "epsilon": [
+                -3.0,
+                -1.0,
+                4.0,
+                2.0,
+                0.0,
+                0,
+                0
+            ],
+            "c": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "Ef": [
+                1.0,
+                1.0,
+                -3.0,
+                -1.0,
+                0.0,
+                0,
+                0
+            ],
+            "r": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "omega": [
+                0.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "omega_0": [
+                0.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "Pwr",
+        "output_dimension": [
+            2.0,
+            1.0,
+            -3.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.32.5": {
+        "source_equation_id": "I.32.5",
+        "input_variables": [
+            "q",
+            "a",
+            "epsilon",
+            "c"
+        ],
+        "input_dimensions": {
+            "q": [
+                0.0,
+                0.0,
+                1.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "a": [
+                1.0,
+                0.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "epsilon": [
+                -3.0,
+                -1.0,
+                4.0,
+                2.0,
+                0.0,
+                0,
+                0
+            ],
+            "c": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "Pwr",
+        "output_dimension": [
+            2.0,
+            1.0,
+            -3.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.34.1": {
+        "source_equation_id": "I.34.1",
+        "input_variables": [
+            "c",
+            "v",
+            "omega_0"
+        ],
+        "input_dimensions": {
+            "c": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "v": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "omega_0": [
+                0.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "omega",
+        "output_dimension": [
+            0.0,
+            0.0,
+            -1.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.34.14": {
+        "source_equation_id": "I.34.14",
+        "input_variables": [
+            "c",
+            "v",
+            "omega_0"
+        ],
+        "input_dimensions": {
+            "c": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "v": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "omega_0": [
+                0.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "omega",
+        "output_dimension": [
+            0.0,
+            0.0,
+            -1.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.34.27": {
+        "source_equation_id": "I.34.27",
+        "input_variables": [
+            "omega",
+            "h"
+        ],
+        "input_dimensions": {
+            "omega": [
+                0.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "h": [
+                2.0,
+                1.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "E_n",
+        "output_dimension": [
+            2.0,
+            1.0,
+            -2.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.34.8": {
+        "source_equation_id": "I.34.8",
+        "input_variables": [
+            "q",
+            "v",
+            "B",
+            "p"
+        ],
+        "input_dimensions": {
+            "q": [
+                0.0,
+                0.0,
+                1.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "v": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "B": [
+                0.0,
+                1.0,
+                -2.0,
+                -1.0,
+                0.0,
+                0,
+                0
+            ],
+            "p": [
+                1.0,
+                1.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "omega",
+        "output_dimension": [
+            0.0,
+            0.0,
+            -1.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.37.4": {
+        "source_equation_id": "I.37.4",
+        "input_variables": [
+            "I1",
+            "I2",
+            "delta"
+        ],
+        "input_dimensions": {
+            "I1": [
+                0.0,
+                1.0,
+                -3.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "I2": [
+                0.0,
+                1.0,
+                -3.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "delta": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "Int",
+        "output_dimension": [
+            0.0,
+            1.0,
+            -3.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.38.12": {
+        "source_equation_id": "I.38.12",
+        "input_variables": [
+            "m",
+            "q",
+            "h",
+            "epsilon"
+        ],
+        "input_dimensions": {
+            "m": [
+                0.0,
+                1.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "q": [
+                0.0,
+                0.0,
+                1.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "h": [
+                2.0,
+                1.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "epsilon": [
+                -3.0,
+                -1.0,
+                4.0,
+                2.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "r",
+        "output_dimension": [
+            1.0,
+            0.0,
+            0.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.39.1": {
+        "source_equation_id": "I.39.1",
+        "input_variables": [
+            "pr",
+            "V"
+        ],
+        "input_dimensions": {
+            "pr": [
+                -1.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "V": [
+                3.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "E_n",
+        "output_dimension": [
+            2.0,
+            1.0,
+            -2.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.39.11": {
+        "source_equation_id": "I.39.11",
+        "input_variables": [
+            "gamma",
+            "pr",
+            "V"
+        ],
+        "input_dimensions": {
+            "gamma": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "pr": [
+                -1.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "V": [
+                3.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "E_n",
+        "output_dimension": [
+            2.0,
+            1.0,
+            -2.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.39.22": {
+        "source_equation_id": "I.39.22",
+        "input_variables": [
+            "n",
+            "T",
+            "V",
+            "kb"
+        ],
+        "input_dimensions": {
+            "n": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "T": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                1.0,
+                0,
+                0
+            ],
+            "V": [
+                3.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "kb": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                -1.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "pr",
+        "output_dimension": [
+            -1.0,
+            1.0,
+            -2.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.40.1": {
+        "source_equation_id": "I.40.1",
+        "input_variables": [
+            "n_0",
+            "m",
+            "x",
+            "T",
+            "g",
+            "kb"
+        ],
+        "input_dimensions": {
+            "n_0": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "m": [
+                0.0,
+                1.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "x": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "T": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                1.0,
+                0,
+                0
+            ],
+            "g": [
+                1.0,
+                0.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "kb": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                -1.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "n",
+        "output_dimension": [
+            0.0,
+            0.0,
+            0.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.41.16": {
+        "source_equation_id": "I.41.16",
+        "input_variables": [
+            "omega",
+            "T",
+            "h",
+            "kb",
+            "c"
+        ],
+        "input_dimensions": {
+            "omega": [
+                0.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "T": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                1.0,
+                0,
+                0
+            ],
+            "h": [
+                2.0,
+                1.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "kb": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                -1.0,
+                0,
+                0
+            ],
+            "c": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "L_rad",
+        "output_dimension": [
+            0.0,
+            1.0,
+            -2.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.43.16": {
+        "source_equation_id": "I.43.16",
+        "input_variables": [
+            "mu_drift",
+            "q",
+            "Volt",
+            "d"
+        ],
+        "input_dimensions": {
+            "mu_drift": [
+                0.0,
+                -1.0,
+                1.0,
+                0.0,
+                0.0,
+                0,
+                0
+            ],
+            "q": [
+                0.0,
+                0.0,
+                1.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "Volt": [
+                2.0,
+                1.0,
+                -3.0,
+                -1.0,
+                0.0,
+                0,
+                0
+            ],
+            "d": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "v",
+        "output_dimension": [
+            1.0,
+            0.0,
+            -1.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.43.31": {
+        "source_equation_id": "I.43.31",
+        "input_variables": [
+            "mob",
+            "T",
+            "kb"
+        ],
+        "input_dimensions": {
+            "mob": [
+                0.0,
+                -1.0,
+                1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "T": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                1.0,
+                0,
+                0
+            ],
+            "kb": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                -1.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "D",
+        "output_dimension": [
+            2.0,
+            0.0,
+            -1.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.43.43": {
+        "source_equation_id": "I.43.43",
+        "input_variables": [
+            "gamma",
+            "kb",
+            "A",
+            "v"
+        ],
+        "input_dimensions": {
+            "gamma": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "kb": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                -1.0,
+                0,
+                0
+            ],
+            "A": [
+                2.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "v": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "kappa",
+        "output_dimension": [
+            1.0,
+            1.0,
+            -3.0,
+            -0.0,
+            -1.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.44.4": {
+        "source_equation_id": "I.44.4",
+        "input_variables": [
+            "n",
+            "kb",
+            "T",
+            "V1",
+            "V2"
+        ],
+        "input_dimensions": {
+            "n": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "kb": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                -1.0,
+                0,
+                0
+            ],
+            "T": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                1.0,
+                0,
+                0
+            ],
+            "V1": [
+                3.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "V2": [
+                3.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "E_n",
+        "output_dimension": [
+            2.0,
+            1.0,
+            -2.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.47.23": {
+        "source_equation_id": "I.47.23",
+        "input_variables": [
+            "gamma",
+            "pr",
+            "rho"
+        ],
+        "input_dimensions": {
+            "gamma": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "pr": [
+                -1.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "rho": [
+                -3.0,
+                1.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "c",
+        "output_dimension": [
+            1.0,
+            0.0,
+            -1.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.48.20": {
+        "source_equation_id": "I.48.2",
+        "input_variables": [
+            "m",
+            "v",
+            "c"
+        ],
+        "input_dimensions": {
+            "m": [
+                0.0,
+                1.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "v": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "c": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "E_n",
+        "output_dimension": [
+            2.0,
+            1.0,
+            -2.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.50.26": {
+        "source_equation_id": "I.50.26",
+        "input_variables": [
+            "x1",
+            "omega",
+            "t",
+            "alpha"
+        ],
+        "input_dimensions": {
+            "x1": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "omega": [
+                0.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "t": [
+                0.0,
+                0.0,
+                1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "alpha": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "x",
+        "output_dimension": [
+            1.0,
+            0.0,
+            0.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.6.2": {
+        "source_equation_id": "I.6.2",
+        "input_variables": [
+            "sigma",
+            "theta"
+        ],
+        "input_dimensions": {
+            "sigma": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "theta": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "f",
+        "output_dimension": [
+            0.0,
+            0.0,
+            0.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.6.2a": {
+        "source_equation_id": "I.6.2a",
+        "input_variables": [
+            "theta"
+        ],
+        "input_dimensions": {
+            "theta": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "f",
+        "output_dimension": [
+            0.0,
+            0.0,
+            0.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.6.2b": {
+        "source_equation_id": "I.6.2b",
+        "input_variables": [
+            "sigma",
+            "theta",
+            "theta1"
+        ],
+        "input_dimensions": {
+            "sigma": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "theta": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "theta1": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "f",
+        "output_dimension": [
+            0.0,
+            0.0,
+            0.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.8.14": {
+        "source_equation_id": "I.8.14",
+        "input_variables": [
+            "x1",
+            "x2",
+            "y1",
+            "y2"
+        ],
+        "input_dimensions": {
+            "x1": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "x2": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "y1": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "y2": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "d",
+        "output_dimension": [
+            1.0,
+            0.0,
+            0.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "I.9.18": {
+        "source_equation_id": "I.9.18",
+        "input_variables": [
+            "m1",
+            "m2",
+            "G",
+            "x1",
+            "x2",
+            "y1",
+            "y2",
+            "z1",
+            "z2"
+        ],
+        "input_dimensions": {
+            "m1": [
+                0.0,
+                1.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "m2": [
+                0.0,
+                1.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "G": [
+                3.0,
+                -1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "x1": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "x2": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "y1": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "y2": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "z1": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "z2": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "F",
+        "output_dimension": [
+            1.0,
+            1.0,
+            -2.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "II.10.9": {
+        "source_equation_id": "II.10.9",
+        "input_variables": [
+            "sigma_den",
+            "epsilon",
+            "chi"
+        ],
+        "input_dimensions": {
+            "sigma_den": [
+                -2.0,
+                0.0,
+                1.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "epsilon": [
+                -3.0,
+                -1.0,
+                4.0,
+                2.0,
+                0.0,
+                0,
+                0
+            ],
+            "chi": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "Ef",
+        "output_dimension": [
+            1.0,
+            1.0,
+            -3.0,
+            -1.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "II.11.20": {
+        "source_equation_id": "II.11.20",
+        "input_variables": [
+            "n_rho",
+            "p_d",
+            "Ef",
+            "kb",
+            "T"
+        ],
+        "input_dimensions": {
+            "n_rho": [
+                -3.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "p_d": [
+                1.0,
+                0.0,
+                1.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "Ef": [
+                1.0,
+                1.0,
+                -3.0,
+                -1.0,
+                0.0,
+                0,
+                0
+            ],
+            "kb": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                -1.0,
+                0,
+                0
+            ],
+            "T": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                1.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "Pol",
+        "output_dimension": [
+            -2.0,
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "II.11.27": {
+        "source_equation_id": "II.11.27",
+        "input_variables": [
+            "n",
+            "alpha",
+            "epsilon",
+            "Ef"
+        ],
+        "input_dimensions": {
+            "n": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "alpha": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "epsilon": [
+                -3.0,
+                -1.0,
+                4.0,
+                2.0,
+                0.0,
+                0,
+                0
+            ],
+            "Ef": [
+                1.0,
+                1.0,
+                -3.0,
+                -1.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "Pol",
+        "output_dimension": [
+            -2.0,
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "II.11.28": {
+        "source_equation_id": "II.11.28",
+        "input_variables": [
+            "n",
+            "alpha"
+        ],
+        "input_dimensions": {
+            "n": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "alpha": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "theta",
+        "output_dimension": [
+            0.0,
+            0.0,
+            0.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "II.11.3": {
+        "source_equation_id": "II.11.3",
+        "input_variables": [
+            "q",
+            "Ef",
+            "m",
+            "omega_0",
+            "omega"
+        ],
+        "input_dimensions": {
+            "q": [
+                0.0,
+                0.0,
+                1.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "Ef": [
+                1.0,
+                1.0,
+                -3.0,
+                -1.0,
+                0.0,
+                0,
+                0
+            ],
+            "m": [
+                0.0,
+                1.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "omega_0": [
+                0.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "omega": [
+                0.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "x",
+        "output_dimension": [
+            1.0,
+            0.0,
+            0.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "II.11.7": {
+        "source_equation_id": "II.11.17",
+        "input_variables": [
+            "n_0",
+            "kb",
+            "T",
+            "theta",
+            "p_d",
+            "Ef"
+        ],
+        "input_dimensions": {
+            "n_0": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "kb": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                -1.0,
+                0,
+                0
+            ],
+            "T": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                1.0,
+                0,
+                0
+            ],
+            "theta": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "p_d": [
+                1.0,
+                0.0,
+                1.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "Ef": [
+                1.0,
+                1.0,
+                -3.0,
+                -1.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "n",
+        "output_dimension": [
+            0.0,
+            0.0,
+            0.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "II.13.17": {
+        "source_equation_id": "II.13.17",
+        "input_variables": [
+            "epsilon",
+            "c",
+            "I",
+            "r"
+        ],
+        "input_dimensions": {
+            "epsilon": [
+                -3.0,
+                -1.0,
+                4.0,
+                2.0,
+                0.0,
+                0,
+                0
+            ],
+            "c": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "I": [
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "r": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "B",
+        "output_dimension": [
+            0.0,
+            1.0,
+            -2.0,
+            -1.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "II.13.23": {
+        "source_equation_id": "II.13.23",
+        "input_variables": [
+            "rho_c_0",
+            "v",
+            "c"
+        ],
+        "input_dimensions": {
+            "rho_c_0": [
+                -3.0,
+                0.0,
+                1.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "v": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "c": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "rho_c",
+        "output_dimension": [
+            -3.0,
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "II.13.34": {
+        "source_equation_id": "II.13.34",
+        "input_variables": [
+            "rho_c_0",
+            "v",
+            "c"
+        ],
+        "input_dimensions": {
+            "rho_c_0": [
+                -3.0,
+                0.0,
+                1.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "v": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "c": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "j",
+        "output_dimension": [
+            -2.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "II.15.4": {
+        "source_equation_id": "II.15.4",
+        "input_variables": [
+            "mom",
+            "B",
+            "theta"
+        ],
+        "input_dimensions": {
+            "mom": [
+                2.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "B": [
+                0.0,
+                1.0,
+                -2.0,
+                -1.0,
+                0.0,
+                0,
+                0
+            ],
+            "theta": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "E_n",
+        "output_dimension": [
+            2.0,
+            1.0,
+            -2.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "II.15.5": {
+        "source_equation_id": "II.15.5",
+        "input_variables": [
+            "p_d",
+            "Ef",
+            "theta"
+        ],
+        "input_dimensions": {
+            "p_d": [
+                1.0,
+                0.0,
+                1.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "Ef": [
+                1.0,
+                1.0,
+                -3.0,
+                -1.0,
+                0.0,
+                0,
+                0
+            ],
+            "theta": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "E_n",
+        "output_dimension": [
+            2.0,
+            1.0,
+            -2.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "II.2.42": {
+        "source_equation_id": "II.2.42",
+        "input_variables": [
+            "kappa",
+            "T1",
+            "T2",
+            "A",
+            "d"
+        ],
+        "input_dimensions": {
+            "kappa": [
+                1.0,
+                1.0,
+                -3.0,
+                -0.0,
+                -1.0,
+                0,
+                0
+            ],
+            "T1": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                1.0,
+                0,
+                0
+            ],
+            "T2": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                1.0,
+                0,
+                0
+            ],
+            "A": [
+                2.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "d": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "Pwr",
+        "output_dimension": [
+            2.0,
+            1.0,
+            -3.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "II.21.32": {
+        "source_equation_id": "II.21.32",
+        "input_variables": [
+            "q",
+            "epsilon",
+            "r",
+            "v",
+            "c"
+        ],
+        "input_dimensions": {
+            "q": [
+                0.0,
+                0.0,
+                1.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "epsilon": [
+                -3.0,
+                -1.0,
+                4.0,
+                2.0,
+                0.0,
+                0,
+                0
+            ],
+            "r": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "v": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "c": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "Volt",
+        "output_dimension": [
+            2.0,
+            1.0,
+            -3.0,
+            -1.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "II.24.17": {
+        "source_equation_id": "II.24.17",
+        "input_variables": [
+            "omega",
+            "c",
+            "d"
+        ],
+        "input_dimensions": {
+            "omega": [
+                0.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "c": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "d": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "k",
+        "output_dimension": [
+            -1.0,
+            0.0,
+            0.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "II.27.16": {
+        "source_equation_id": "II.27.16",
+        "input_variables": [
+            "epsilon",
+            "c",
+            "Ef"
+        ],
+        "input_dimensions": {
+            "epsilon": [
+                -3.0,
+                -1.0,
+                4.0,
+                2.0,
+                0.0,
+                0,
+                0
+            ],
+            "c": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "Ef": [
+                1.0,
+                1.0,
+                -3.0,
+                -1.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "flux",
+        "output_dimension": [
+            0.0,
+            1.0,
+            -3.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "II.27.18": {
+        "source_equation_id": "II.27.18",
+        "input_variables": [
+            "epsilon",
+            "Ef"
+        ],
+        "input_dimensions": {
+            "epsilon": [
+                -3.0,
+                -1.0,
+                4.0,
+                2.0,
+                0.0,
+                0,
+                0
+            ],
+            "Ef": [
+                1.0,
+                1.0,
+                -3.0,
+                -1.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "E_den",
+        "output_dimension": [
+            -1.0,
+            1.0,
+            -2.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "II.3.24": {
+        "source_equation_id": "II.3.24",
+        "input_variables": [
+            "Pwr",
+            "r"
+        ],
+        "input_dimensions": {
+            "Pwr": [
+                2.0,
+                1.0,
+                -3.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "r": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "flux",
+        "output_dimension": [
+            0.0,
+            1.0,
+            -3.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "II.34.11": {
+        "source_equation_id": "II.34.11",
+        "input_variables": [
+            "g_",
+            "q",
+            "B",
+            "m"
+        ],
+        "input_dimensions": {
+            "g_": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "q": [
+                0.0,
+                0.0,
+                1.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "B": [
+                0.0,
+                1.0,
+                -2.0,
+                -1.0,
+                0.0,
+                0,
+                0
+            ],
+            "m": [
+                0.0,
+                1.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "omega",
+        "output_dimension": [
+            0.0,
+            0.0,
+            -1.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "II.34.2": {
+        "source_equation_id": "II.34.2",
+        "input_variables": [
+            "q",
+            "v",
+            "r"
+        ],
+        "input_dimensions": {
+            "q": [
+                0.0,
+                0.0,
+                1.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "v": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "r": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "mom",
+        "output_dimension": [
+            2.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "II.34.29a": {
+        "source_equation_id": "II.34.29a",
+        "input_variables": [
+            "q",
+            "h",
+            "m"
+        ],
+        "input_dimensions": {
+            "q": [
+                0.0,
+                0.0,
+                1.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "h": [
+                2.0,
+                1.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "m": [
+                0.0,
+                1.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "mom",
+        "output_dimension": [
+            2.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "II.34.29b": {
+        "source_equation_id": "II.34.29b",
+        "input_variables": [
+            "g_",
+            "h",
+            "Jz",
+            "mom",
+            "B"
+        ],
+        "input_dimensions": {
+            "g_": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "h": [
+                2.0,
+                1.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "Jz": [
+                2.0,
+                1.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "mom": [
+                2.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "B": [
+                0.0,
+                1.0,
+                -2.0,
+                -1.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "E_n",
+        "output_dimension": [
+            2.0,
+            1.0,
+            -2.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "II.34.2a": {
+        "source_equation_id": "II.34.2a",
+        "input_variables": [
+            "q",
+            "v",
+            "r"
+        ],
+        "input_dimensions": {
+            "q": [
+                0.0,
+                0.0,
+                1.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "v": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "r": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "I",
+        "output_dimension": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "II.35.18": {
+        "source_equation_id": "II.35.18",
+        "input_variables": [
+            "n_0",
+            "kb",
+            "T",
+            "mom",
+            "B"
+        ],
+        "input_dimensions": {
+            "n_0": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "kb": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                -1.0,
+                0,
+                0
+            ],
+            "T": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                1.0,
+                0,
+                0
+            ],
+            "mom": [
+                2.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "B": [
+                0.0,
+                1.0,
+                -2.0,
+                -1.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "n",
+        "output_dimension": [
+            0.0,
+            0.0,
+            0.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "II.35.21": {
+        "source_equation_id": "II.35.21",
+        "input_variables": [
+            "n_rho",
+            "mom",
+            "B",
+            "kb",
+            "T"
+        ],
+        "input_dimensions": {
+            "n_rho": [
+                -3.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "mom": [
+                2.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "B": [
+                0.0,
+                1.0,
+                -2.0,
+                -1.0,
+                0.0,
+                0,
+                0
+            ],
+            "kb": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                -1.0,
+                0,
+                0
+            ],
+            "T": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                1.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "M",
+        "output_dimension": [
+            -1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "II.36.38": {
+        "source_equation_id": "II.36.38",
+        "input_variables": [
+            "mom",
+            "H",
+            "kb",
+            "T",
+            "alpha",
+            "epsilon",
+            "c",
+            "M"
+        ],
+        "input_dimensions": {
+            "mom": [
+                2.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "H": [
+                0.0,
+                1.0,
+                -2.0,
+                -1.0,
+                0.0,
+                0,
+                0
+            ],
+            "kb": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                -1.0,
+                0,
+                0
+            ],
+            "T": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                1.0,
+                0,
+                0
+            ],
+            "alpha": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "epsilon": [
+                -3.0,
+                -1.0,
+                4.0,
+                2.0,
+                0.0,
+                0,
+                0
+            ],
+            "c": [
+                1.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "M": [
+                -1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "f",
+        "output_dimension": [
+            0.0,
+            0.0,
+            0.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "II.37.1": {
+        "source_equation_id": "II.37.1",
+        "input_variables": [
+            "mom",
+            "B",
+            "chi"
+        ],
+        "input_dimensions": {
+            "mom": [
+                2.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "B": [
+                0.0,
+                1.0,
+                -2.0,
+                -1.0,
+                0.0,
+                0,
+                0
+            ],
+            "chi": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "E_n",
+        "output_dimension": [
+            2.0,
+            1.0,
+            -2.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "II.38.14": {
+        "source_equation_id": "II.38.14",
+        "input_variables": [
+            "Y",
+            "sigma"
+        ],
+        "input_dimensions": {
+            "Y": [
+                -1.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "sigma": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "mu_S",
+        "output_dimension": [
+            -1.0,
+            1.0,
+            -2.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "II.38.3": {
+        "source_equation_id": "II.38.3",
+        "input_variables": [
+            "Y",
+            "A",
+            "d",
+            "x"
+        ],
+        "input_dimensions": {
+            "Y": [
+                -1.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "A": [
+                2.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "d": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "x": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "F",
+        "output_dimension": [
+            1.0,
+            1.0,
+            -2.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "II.4.23": {
+        "source_equation_id": "II.4.23",
+        "input_variables": [
+            "q",
+            "epsilon",
+            "r"
+        ],
+        "input_dimensions": {
+            "q": [
+                0.0,
+                0.0,
+                1.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "epsilon": [
+                -3.0,
+                -1.0,
+                4.0,
+                2.0,
+                0.0,
+                0,
+                0
+            ],
+            "r": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "Volt",
+        "output_dimension": [
+            2.0,
+            1.0,
+            -3.0,
+            -1.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "II.6.11": {
+        "source_equation_id": "II.6.11",
+        "input_variables": [
+            "epsilon",
+            "p_d",
+            "theta",
+            "r"
+        ],
+        "input_dimensions": {
+            "epsilon": [
+                -3.0,
+                -1.0,
+                4.0,
+                2.0,
+                0.0,
+                0,
+                0
+            ],
+            "p_d": [
+                1.0,
+                0.0,
+                1.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "theta": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "r": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "Volt",
+        "output_dimension": [
+            2.0,
+            1.0,
+            -3.0,
+            -1.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "II.6.15a": {
+        "source_equation_id": "II.6.15a",
+        "input_variables": [
+            "epsilon",
+            "p_d",
+            "r",
+            "x",
+            "y",
+            "z"
+        ],
+        "input_dimensions": {
+            "epsilon": [
+                -3.0,
+                -1.0,
+                4.0,
+                2.0,
+                0.0,
+                0,
+                0
+            ],
+            "p_d": [
+                1.0,
+                0.0,
+                1.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "r": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "x": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "y": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "z": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "Ef",
+        "output_dimension": [
+            1.0,
+            1.0,
+            -3.0,
+            -1.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "II.6.15b": {
+        "source_equation_id": "II.6.15b",
+        "input_variables": [
+            "epsilon",
+            "p_d",
+            "theta",
+            "r"
+        ],
+        "input_dimensions": {
+            "epsilon": [
+                -3.0,
+                -1.0,
+                4.0,
+                2.0,
+                0.0,
+                0,
+                0
+            ],
+            "p_d": [
+                1.0,
+                0.0,
+                1.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "theta": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "r": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "Ef",
+        "output_dimension": [
+            1.0,
+            1.0,
+            -3.0,
+            -1.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "II.8.31": {
+        "source_equation_id": "II.8.31",
+        "input_variables": [
+            "epsilon",
+            "Ef"
+        ],
+        "input_dimensions": {
+            "epsilon": [
+                -3.0,
+                -1.0,
+                4.0,
+                2.0,
+                0.0,
+                0,
+                0
+            ],
+            "Ef": [
+                1.0,
+                1.0,
+                -3.0,
+                -1.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "E_den",
+        "output_dimension": [
+            -1.0,
+            1.0,
+            -2.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "II.8.7": {
+        "source_equation_id": "II.8.7",
+        "input_variables": [
+            "q",
+            "epsilon",
+            "d"
+        ],
+        "input_dimensions": {
+            "q": [
+                0.0,
+                0.0,
+                1.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "epsilon": [
+                -3.0,
+                -1.0,
+                4.0,
+                2.0,
+                0.0,
+                0,
+                0
+            ],
+            "d": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "E_n",
+        "output_dimension": [
+            2.0,
+            1.0,
+            -2.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "III.10.19": {
+        "source_equation_id": "III.10.19",
+        "input_variables": [
+            "mom",
+            "Bx",
+            "By",
+            "Bz"
+        ],
+        "input_dimensions": {
+            "mom": [
+                2.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "Bx": [
+                0.0,
+                1.0,
+                -2.0,
+                -1.0,
+                0.0,
+                0,
+                0
+            ],
+            "By": [
+                0.0,
+                1.0,
+                -2.0,
+                -1.0,
+                0.0,
+                0,
+                0
+            ],
+            "Bz": [
+                0.0,
+                1.0,
+                -2.0,
+                -1.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "E_n",
+        "output_dimension": [
+            2.0,
+            1.0,
+            -2.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "III.12.43": {
+        "source_equation_id": "III.12.43",
+        "input_variables": [
+            "n",
+            "h"
+        ],
+        "input_dimensions": {
+            "n": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "h": [
+                2.0,
+                1.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "L",
+        "output_dimension": [
+            2.0,
+            1.0,
+            -1.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "III.13.18": {
+        "source_equation_id": "III.13.18",
+        "input_variables": [
+            "E_n",
+            "d",
+            "k",
+            "h"
+        ],
+        "input_dimensions": {
+            "E_n": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "d": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "k": [
+                -1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "h": [
+                2.0,
+                1.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "v",
+        "output_dimension": [
+            1.0,
+            0.0,
+            -1.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "III.14.14": {
+        "source_equation_id": "III.14.14",
+        "input_variables": [
+            "I_0",
+            "q",
+            "Volt",
+            "kb",
+            "T"
+        ],
+        "input_dimensions": {
+            "I_0": [
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "q": [
+                0.0,
+                0.0,
+                1.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "Volt": [
+                2.0,
+                1.0,
+                -3.0,
+                -1.0,
+                0.0,
+                0,
+                0
+            ],
+            "kb": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                -1.0,
+                0,
+                0
+            ],
+            "T": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                1.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "I",
+        "output_dimension": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "III.15.12": {
+        "source_equation_id": "III.15.12",
+        "input_variables": [
+            "U",
+            "k",
+            "d"
+        ],
+        "input_dimensions": {
+            "U": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "k": [
+                -1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "d": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "E_n",
+        "output_dimension": [
+            2.0,
+            1.0,
+            -2.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "III.15.14": {
+        "source_equation_id": "III.15.14",
+        "input_variables": [
+            "h",
+            "E_n",
+            "d"
+        ],
+        "input_dimensions": {
+            "h": [
+                2.0,
+                1.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "E_n": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "d": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "m",
+        "output_dimension": [
+            0.0,
+            1.0,
+            0.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "III.15.27": {
+        "source_equation_id": "III.15.27",
+        "input_variables": [
+            "alpha",
+            "n",
+            "d"
+        ],
+        "input_dimensions": {
+            "alpha": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "n": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "d": [
+                1.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "k",
+        "output_dimension": [
+            -1.0,
+            0.0,
+            0.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "III.17.37": {
+        "source_equation_id": "III.17.37",
+        "input_variables": [
+            "beta",
+            "alpha",
+            "theta"
+        ],
+        "input_dimensions": {
+            "beta": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "alpha": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "theta": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "f",
+        "output_dimension": [
+            0.0,
+            0.0,
+            0.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "III.19.51": {
+        "source_equation_id": "III.19.51",
+        "input_variables": [
+            "m",
+            "q",
+            "h",
+            "n",
+            "epsilon"
+        ],
+        "input_dimensions": {
+            "m": [
+                0.0,
+                1.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "q": [
+                0.0,
+                0.0,
+                1.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "h": [
+                2.0,
+                1.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "n": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "epsilon": [
+                -3.0,
+                -1.0,
+                4.0,
+                2.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "E_n",
+        "output_dimension": [
+            2.0,
+            1.0,
+            -2.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "III.21.20": {
+        "source_equation_id": "III.21.20",
+        "input_variables": [
+            "rho_c_0",
+            "q",
+            "A_vec",
+            "m"
+        ],
+        "input_dimensions": {
+            "rho_c_0": [
+                -3.0,
+                0.0,
+                1.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "q": [
+                0.0,
+                0.0,
+                1.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "A_vec": [
+                1.0,
+                1.0,
+                -2.0,
+                -1.0,
+                0.0,
+                0,
+                0
+            ],
+            "m": [
+                0.0,
+                1.0,
+                0.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "j",
+        "output_dimension": [
+            -2.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "III.4.32": {
+        "source_equation_id": "III.4.32",
+        "input_variables": [
+            "h",
+            "omega",
+            "kb",
+            "T"
+        ],
+        "input_dimensions": {
+            "h": [
+                2.0,
+                1.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "omega": [
+                0.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "kb": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                -1.0,
+                0,
+                0
+            ],
+            "T": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                1.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "n",
+        "output_dimension": [
+            0.0,
+            0.0,
+            0.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "III.4.33": {
+        "source_equation_id": "III.4.33",
+        "input_variables": [
+            "h",
+            "omega",
+            "kb",
+            "T"
+        ],
+        "input_dimensions": {
+            "h": [
+                2.0,
+                1.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "omega": [
+                0.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "kb": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                -1.0,
+                0,
+                0
+            ],
+            "T": [
+                0.0,
+                0.0,
+                0.0,
+                -0.0,
+                1.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "E_n",
+        "output_dimension": [
+            2.0,
+            1.0,
+            -2.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "III.7.38": {
+        "source_equation_id": "III.7.38",
+        "input_variables": [
+            "mom",
+            "B",
+            "h"
+        ],
+        "input_dimensions": {
+            "mom": [
+                2.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "B": [
+                0.0,
+                1.0,
+                -2.0,
+                -1.0,
+                0.0,
+                0,
+                0
+            ],
+            "h": [
+                2.0,
+                1.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "omega",
+        "output_dimension": [
+            0.0,
+            0.0,
+            -1.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "III.8.54": {
+        "source_equation_id": "III.8.54",
+        "input_variables": [
+            "E_n",
+            "t",
+            "h"
+        ],
+        "input_dimensions": {
+            "E_n": [
+                2.0,
+                1.0,
+                -2.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "t": [
+                0.0,
+                0.0,
+                1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "h": [
+                2.0,
+                1.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "prob",
+        "output_dimension": [
+            0.0,
+            0.0,
+            0.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    },
+    "III.9.52": {
+        "source_equation_id": "III.9.52",
+        "input_variables": [
+            "p_d",
+            "Ef",
+            "t",
+            "h",
+            "omega",
+            "omega_0"
+        ],
+        "input_dimensions": {
+            "p_d": [
+                1.0,
+                0.0,
+                1.0,
+                1.0,
+                0.0,
+                0,
+                0
+            ],
+            "Ef": [
+                1.0,
+                1.0,
+                -3.0,
+                -1.0,
+                0.0,
+                0,
+                0
+            ],
+            "t": [
+                0.0,
+                0.0,
+                1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "h": [
+                2.0,
+                1.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "omega": [
+                0.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ],
+            "omega_0": [
+                0.0,
+                0.0,
+                -1.0,
+                -0.0,
+                0.0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "prob",
+        "output_dimension": [
+            0.0,
+            0.0,
+            0.0,
+            -0.0,
+            0.0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "PhySO Feynman units.csv"
+    }
+}

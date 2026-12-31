@@ -60,7 +60,20 @@ Thumbs.db
 backup/
 backups/
 checkpoints/
+outputs/
 nohup.out
+*.backup
+*.bak
+
+# Data: keep evaluation metadata, ignore raw datasets and splits
+data/*
+!data/evaluation/
+
+# Results: keep revision summaries, ignore bulky logs/raw/historical runs
+results/*
+!results/revision/
+results/revision/**/generation_metrics.csv
+results/revision/**/*.original.csv
 
 # Generated documentation caches
 .cache/

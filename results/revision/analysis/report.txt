@@ -1,0 +1,285 @@
+
+== feynman_comparison_noise_0 ==
+                       solved  recovered  extrapolated  matches_target_unit  single_node  failed    nmse  extrapolation_nmse  node_count  runtime_seconds  runs  equations
+method                                                                                                                                                                    
+Full VRC-GP              64.0       50.0          57.0                100.0          1.0     0.0  0.0000              0.0000        13.5          42.2905   100        100
+Standard GP              18.0       11.0          12.0                 18.0          0.0     0.0  0.0666              2.4304        29.5          24.4760   100        100
+Parsimony Pressure GP    13.0       12.0          11.0                 31.0         11.0     0.0  0.1039              1.5300         9.0          18.1104   100        100
+gplearn                   5.0        4.0           4.0                 17.0          7.0     0.0  0.3175              2.6470        43.0          21.5545   100        100
+Operon                   46.0       31.0          36.0                  6.0          0.0     0.0  0.0027              0.4594        47.0           0.7771   100        100
+PySR                     21.0       17.0          19.0                 15.0          0.0     2.0  0.0660              1.1339        17.0           2.0477   100        100
+PySR (units)             10.0        8.0           9.0                 54.0          3.0     0.0  0.2827              2.2180        14.0           1.9331   100        100
+uDSR                     77.0       37.0          54.0                 23.0          0.0     0.0  0.0000              0.0001       129.5          86.7970   100        100
+AI Feynman               79.0       68.0          81.0                 99.0          1.0     1.0  0.0000              0.0000        10.0           9.1103   100        100
+           metric         compared_with  equations  reference_better  tied  reference_worse  rank_biserial      p  p_holm
+         log_nmse           Standard GP        100                82     8               10         0.9285 0.0000  0.0000
+         log_nmse Parsimony Pressure GP        100                83     9                8         0.9513 0.0000  0.0000
+         log_nmse               gplearn        100                94     4                2         0.9940 0.0000  0.0000
+         log_nmse                Operon        100                51    25               24         0.5130 0.0001  0.0002
+         log_nmse                  PySR        100                78    12               10         0.8713 0.0000  0.0000
+         log_nmse          PySR (units)        100                91     5                4         0.9697 0.0000  0.0000
+         log_nmse                  uDSR        100                21    30               49        -0.1268 0.3567  0.3567
+         log_nmse            AI Feynman        100                 7    50               43        -0.8086 0.0000  0.0000
+log_extrapolation           Standard GP        100                79     8               13         0.9173 0.0000  0.0000
+log_extrapolation Parsimony Pressure GP        100                79     9               12         0.9078 0.0000  0.0000
+log_extrapolation               gplearn        100                91     5                4         0.9846 0.0000  0.0000
+log_extrapolation                Operon        100                67    22               11         0.7897 0.0000  0.0000
+log_extrapolation                  PySR        100                79    12                9         0.8560 0.0000  0.0000
+log_extrapolation          PySR (units)        100                88     6                6         0.9449 0.0000  0.0000
+log_extrapolation                  uDSR        100                39    30               31         0.2716 0.0483  0.0483
+log_extrapolation            AI Feynman        100                12    50               38        -0.7820 0.0000  0.0000
+       node_count           Standard GP        100                63     5               32         0.3807 0.0013  0.0051
+       node_count Parsimony Pressure GP        100                37    11               52        -0.5246 0.0000  0.0001
+       node_count               gplearn        100                63     1               36         0.5329 0.0000  0.0000
+       node_count                Operon        100                88     2               10         0.8802 0.0000  0.0000
+       node_count                  PySR        100                51     5               44        -0.2268 0.0549  0.1098
+       node_count          PySR (units)        100                41     7               52        -0.2889 0.0155  0.0466
+       node_count                  uDSR        100                95     0                5         0.9646 0.0000  0.0000
+       node_count            AI Feynman         99                31    27               41        -0.1819 0.1797  0.1797
+
+== feynman_untuned_noise_0 ==
+                       solved  recovered  extrapolated  matches_target_unit  single_node  failed    nmse  extrapolation_nmse  node_count  runtime_seconds  runs  equations
+method                                                                                                                                                                    
+Full VRC-GP             63.75      48.75         56.25               100.00         1.25    0.00  0.0000              0.0000        12.0          42.1849    80         80
+Standard GP             17.50      11.25         12.50                16.25         0.00    0.00  0.0548              2.0851        30.0          24.2974    80         80
+Parsimony Pressure GP   13.75      12.50         12.50                31.25        11.25    0.00  0.0746              1.4853         9.0          17.9250    80         80
+gplearn                  5.00       3.75          3.75                16.25         7.50    0.00  0.3792              2.3870        33.0          21.7462    80         80
+Operon                  47.50      33.75         37.50                 5.00         0.00    0.00  0.0017              0.2190        46.5           0.8192    80         80
+PySR                    22.50      18.75         21.25                16.25         0.00    2.50  0.0570              1.1134        17.0           2.1454    80         80
+PySR (units)            11.25       8.75         10.00                55.00         3.75    0.00  0.2238              2.4681        13.5           1.9168    80         80
+uDSR                    80.00      38.75         58.75                23.75         0.00    0.00  0.0000              0.0000       129.5          85.4429    80         80
+AI Feynman              80.00      67.50         82.50                98.75         1.25    1.25  0.0000              0.0000        10.0           9.1153    80         80
+           metric         compared_with  equations  reference_better  tied  reference_worse  rank_biserial      p  p_holm
+         log_nmse           Standard GP         80                64     7                9         0.9067 0.0000  0.0000
+         log_nmse Parsimony Pressure GP         80                65     8                7         0.9391 0.0000  0.0000
+         log_nmse               gplearn         80                75     3                2         0.9920 0.0000  0.0000
+         log_nmse                Operon         80                37    21               22         0.3966 0.0081  0.0161
+         log_nmse                  PySR         80                60    11                9         0.8658 0.0000  0.0000
+         log_nmse          PySR (units)         80                72     4                4         0.9597 0.0000  0.0000
+         log_nmse                  uDSR         80                15    25               40        -0.2273 0.1426  0.1426
+         log_nmse            AI Feynman         80                 5    39               36        -0.8258 0.0000  0.0000
+log_extrapolation           Standard GP         80                61     7               12         0.8986 0.0000  0.0000
+log_extrapolation Parsimony Pressure GP         80                60     8               12         0.8813 0.0000  0.0000
+log_extrapolation               gplearn         80                73     4                3         0.9836 0.0000  0.0000
+log_extrapolation                Operon         80                51    19               10         0.7589 0.0000  0.0000
+log_extrapolation                  PySR         80                61    11                8         0.8551 0.0000  0.0000
+log_extrapolation          PySR (units)         80                69     5                6         0.9305 0.0000  0.0000
+log_extrapolation                  uDSR         80                27    25               28         0.1286 0.4068  0.4068
+log_extrapolation            AI Feynman         80                 8    39               33        -0.8211 0.0000  0.0000
+       node_count           Standard GP         80                53     3               24         0.4515 0.0006  0.0029
+       node_count Parsimony Pressure GP         80                32    10               38        -0.4600 0.0008  0.0033
+       node_count               gplearn         80                48     1               31         0.4962 0.0001  0.0008
+       node_count                Operon         80                71     2                7         0.9244 0.0000  0.0000
+       node_count                  PySR         80                43     5               32        -0.1737 0.1911  0.3821
+       node_count          PySR (units)         80                32     6               42        -0.2314 0.0837  0.2511
+       node_count                  uDSR         80                76     0                4         0.9556 0.0000  0.0000
+       node_count            AI Feynman         79                27    22               30        -0.1543 0.3109  0.3821
+
+== feynman_ablation_noise_0 ==
+                                  solved  recovered  extrapolated  matches_target_unit  single_node  failed    nmse  extrapolation_nmse  node_count  runtime_seconds  runs  equations
+method                                                                                                                                                                               
+Full VRC-GP                         64.0       50.0          57.0                100.0          1.0     0.0  0.0000              0.0000        13.5          42.2905   100        100
+VRC-GP, no validity handling        19.0       15.0          18.0                 22.0          1.0     0.0  0.0773              1.2562        19.0          14.6903   100        100
+VRC-GP, reject instead of repair    23.0       18.0          19.0                 71.0          5.0     0.0  0.3435              1.4696         8.0          13.9878   100        100
+VRC-GP, target unit ignored         39.0       27.0          34.0                 66.0          0.0     0.0  0.0263              0.1725        15.0          27.2427   100        100
+VRC-GP, linear size penalty         51.0       46.0          48.0                100.0          3.0     0.0  0.0007              0.0017         8.5          37.3435   100        100
+VRC-GP, no size penalty             62.0       48.0          57.0                100.0          0.0     0.0  0.0000              0.0000        32.5          55.2629   100        100
+VRC-GP, L-BFGS-B constants          58.0       41.0          46.0                100.0          1.0     0.0  0.0004              0.0019        19.0          33.2917   100        100
+VRC-GP, no constant optimization    54.0       44.0          53.0                100.0          1.0     0.0  0.0002              0.0002        17.5          77.9721   100        100
+VRC-GP, copies allowed              64.0       51.0          60.0                100.0          1.0     0.0  0.0000              0.0000        12.0          38.4057   100        100
+           metric                    compared_with  equations  reference_better  tied  reference_worse  rank_biserial      p  p_holm
+         log_nmse     VRC-GP, no validity handling        100                73    16               11         0.9535 0.0000  0.0000
+         log_nmse VRC-GP, reject instead of repair        100                71    21                8         0.9639 0.0000  0.0000
+         log_nmse      VRC-GP, target unit ignored        100                49    34               17         0.7775 0.0000  0.0000
+         log_nmse      VRC-GP, linear size penalty        100                38    53                9         0.7748 0.0000  0.0000
+         log_nmse          VRC-GP, no size penalty        100                25    49               26         0.0588 0.7147  1.0000
+         log_nmse       VRC-GP, L-BFGS-B constants        100                42    43               15         0.5814 0.0001  0.0004
+         log_nmse VRC-GP, no constant optimization        100                62    24               14         0.8011 0.0000  0.0000
+         log_nmse           VRC-GP, copies allowed        100                24    51               25        -0.1086 0.5083  1.0000
+log_extrapolation     VRC-GP, no validity handling        100                77    16                7         0.9496 0.0000  0.0000
+log_extrapolation VRC-GP, reject instead of repair        100                71    22                7         0.9487 0.0000  0.0000
+log_extrapolation      VRC-GP, target unit ignored        100                57    33               10         0.7902 0.0000  0.0000
+log_extrapolation      VRC-GP, linear size penalty        100                30    52               18         0.5493 0.0009  0.0037
+log_extrapolation          VRC-GP, no size penalty        100                27    49               24         0.1056 0.5117  0.9416
+log_extrapolation       VRC-GP, L-BFGS-B constants        100                38    42               20         0.4132 0.0062  0.0186
+log_extrapolation VRC-GP, no constant optimization        100                56    25               19         0.6477 0.0000  0.0000
+log_extrapolation           VRC-GP, copies allowed        100                24    51               25        -0.1184 0.4708  0.9416
+       node_count     VRC-GP, no validity handling        100                46    13               41        -0.1277 0.3007  0.9020
+       node_count VRC-GP, reject instead of repair        100                17    29               54        -0.7547 0.0000  0.0000
+       node_count      VRC-GP, target unit ignored        100                36    23               41        -0.1782 0.1742  0.6970
+       node_count      VRC-GP, linear size penalty        100                 5    42               53        -0.9211 0.0000  0.0000
+       node_count          VRC-GP, no size penalty        100                73    13               14         0.7693 0.0000  0.0000
+       node_count       VRC-GP, L-BFGS-B constants        100                39    34               27        -0.0072 0.9592  1.0000
+       node_count VRC-GP, no constant optimization        100                44    18               38         0.0347 0.7850  1.0000
+       node_count           VRC-GP, copies allowed        100                19    43               38        -0.4259 0.0052  0.0258
+
+== feynman_comparison_noise_0.1 ==
+                       solved  recovered  extrapolated  matches_target_unit  single_node  failed    nmse  extrapolation_nmse  node_count  runtime_seconds  runs  equations
+method                                                                                                                                                                    
+Full VRC-GP              62.0       47.0          54.0                100.0          1.0     0.0  0.0001              0.0004        10.0          44.6903   100        100
+Standard GP              19.0        5.0          13.0                 13.0          1.0     0.0  0.0490              1.8236        32.5          26.9875   100        100
+Parsimony Pressure GP    12.0       12.0          11.0                 32.0         11.0     0.0  0.1318              1.3694         9.0          18.2856   100        100
+gplearn                   7.0        3.0           5.0                 12.0          6.0     0.0  0.3692              5.0598        46.5          20.9980   100        100
+Operon                   44.0        1.0           6.0                  6.0          0.0     0.0  0.0030              0.3363        54.0           0.7568   100        100
+PySR                     12.0        1.0           7.0                  7.0          0.0     1.0  0.1470              3.2347        16.0           1.8903   100        100
+PySR (units)             11.0       10.0          10.0                 58.0          2.0     0.0  0.3359              2.0074        15.0           1.9950   100        100
+uDSR                     50.0        0.0           1.0                  6.0          0.0     0.0  0.0010              0.4382       134.5          96.9158   100        100
+AI Feynman               75.0       41.0          57.0                 99.0          0.0     1.0  0.0001              0.0008        12.0         144.6589   100        100
+           metric         compared_with  equations  reference_better  tied  reference_worse  rank_biserial      p  p_holm
+         log_nmse           Standard GP        100                86     1               13         0.8630 0.0000  0.0000
+         log_nmse Parsimony Pressure GP        100                86    11                3         0.9890 0.0000  0.0000
+         log_nmse               gplearn        100                92     1                7         0.9463 0.0000  0.0000
+         log_nmse                Operon        100                69     0               31         0.6083 0.0000  0.0000
+         log_nmse                  PySR        100                91     0                9         0.9430 0.0000  0.0000
+         log_nmse          PySR (units)        100                88     3                9         0.9466 0.0000  0.0000
+         log_nmse                  uDSR        100                61     0               39         0.4665 0.0001  0.0001
+         log_nmse            AI Feynman        100                50     0               50         0.1580 0.1701  0.1701
+log_extrapolation           Standard GP        100                81     3               16         0.8384 0.0000  0.0000
+log_extrapolation Parsimony Pressure GP        100                73    11               16         0.8831 0.0000  0.0000
+log_extrapolation               gplearn        100                86     4               10         0.9240 0.0000  0.0000
+log_extrapolation                Operon        100                83     0               17         0.8428 0.0000  0.0000
+log_extrapolation                  PySR        100                89     1               10         0.9180 0.0000  0.0000
+log_extrapolation          PySR (units)        100                82     3               15         0.8931 0.0000  0.0000
+log_extrapolation                  uDSR        100                84     0               16         0.8899 0.0000  0.0000
+log_extrapolation            AI Feynman        100                56     1               43         0.1911 0.0988  0.0988
+       node_count           Standard GP        100                87     1               12         0.8739 0.0000  0.0000
+       node_count Parsimony Pressure GP        100                36    14               50        -0.3806 0.0022  0.0086
+       node_count               gplearn        100                68     2               30         0.7196 0.0000  0.0000
+       node_count                Operon        100                95     1                4         0.9875 0.0000  0.0000
+       node_count                  PySR        100                62     4               34         0.3226 0.0060  0.0181
+       node_count          PySR (units)        100                58     9               33         0.2074 0.0857  0.1715
+       node_count                  uDSR        100               100     0                0         1.0000 0.0000  0.0000
+       node_count            AI Feynman         99                47    20               32         0.1772 0.1701  0.1715
+
+== feynman_untuned_noise_0.1 ==
+                       solved  recovered  extrapolated  matches_target_unit  single_node  failed    nmse  extrapolation_nmse  node_count  runtime_seconds  runs  equations
+method                                                                                                                                                                    
+Full VRC-GP             63.75      46.25         53.75               100.00         1.25    0.00  0.0001              0.0005         9.5          43.8296    80         80
+Standard GP             21.25       6.25         15.00                12.50         1.25    0.00  0.0450              1.4324        33.5          26.7625    80         80
+Parsimony Pressure GP   13.75      13.75         12.50                33.75        11.25    0.00  0.1001              1.0946         9.0          18.7227    80         80
+gplearn                  7.50       2.50          5.00                11.25         6.25    0.00  0.3732              4.5239        41.0          20.9980    80         80
+Operon                  45.00       1.25          5.00                 5.00         0.00    0.00  0.0027              0.2435        53.0           0.7682    80         80
+PySR                    12.50       1.25          6.25                 6.25         0.00    1.25  0.1030              2.7455        16.0           1.9184    80         80
+PySR (units)            12.50      10.00         11.25                57.50         2.50    0.00  0.3044              2.0074        15.0           2.0140    80         80
+uDSR                    53.75       0.00          1.25                 5.00         0.00    0.00  0.0008              0.4006       134.0          96.3626    80         80
+AI Feynman              78.75      46.25         57.50                98.75         0.00    1.25  0.0001              0.0007        11.0         144.6589    80         80
+           metric         compared_with  equations  reference_better  tied  reference_worse  rank_biserial      p  p_holm
+         log_nmse           Standard GP         80                67     1               12         0.8456 0.0000  0.0000
+         log_nmse Parsimony Pressure GP         80                67    10                3         0.9863 0.0000  0.0000
+         log_nmse               gplearn         80                73     1                6         0.9348 0.0000  0.0000
+         log_nmse                Operon         80                55     0               25         0.6179 0.0000  0.0000
+         log_nmse                  PySR         80                73     0                7         0.9358 0.0000  0.0000
+         log_nmse          PySR (units)         80                70     2                8         0.9448 0.0000  0.0000
+         log_nmse                  uDSR         80                49     0               31         0.4685 0.0003  0.0005
+         log_nmse            AI Feynman         80                40     0               40         0.1364 0.2892  0.2892
+log_extrapolation           Standard GP         80                63     3               14         0.8002 0.0000  0.0000
+log_extrapolation Parsimony Pressure GP         80                57    10               13         0.8680 0.0000  0.0000
+log_extrapolation               gplearn         80                68     3                9         0.9081 0.0000  0.0000
+log_extrapolation                Operon         80                67     0               13         0.8531 0.0000  0.0000
+log_extrapolation                  PySR         80                71     1                8         0.9063 0.0000  0.0000
+log_extrapolation          PySR (units)         80                65     2               13         0.8812 0.0000  0.0000
+log_extrapolation                  uDSR         80                69     0               11         0.9043 0.0000  0.0000
+log_extrapolation            AI Feynman         80                44     1               35         0.1487 0.2508  0.2508
+       node_count           Standard GP         80                70     1                9         0.8915 0.0000  0.0000
+       node_count Parsimony Pressure GP         80                30    13               37        -0.3108 0.0269  0.0808
+       node_count               gplearn         80                54     2               24         0.6949 0.0000  0.0000
+       node_count                Operon         80                75     1                4         0.9835 0.0000  0.0000
+       node_count                  PySR         80                51     3               26         0.3596 0.0061  0.0243
+       node_count          PySR (units)         80                49     6               25         0.2382 0.0749  0.1498
+       node_count                  uDSR         80                80     0                0         1.0000 0.0000  0.0000
+       node_count            AI Feynman         79                37    17               25         0.2023 0.1652  0.1652
+
+== nguyen_comparison_noise_0 ==
+                        solved  recovered  extrapolated  matches_target_unit  single_node  failed    nmse  extrapolation_nmse  node_count  runtime_seconds  runs  equations
+method                                                                                                                                                                     
+Full VRC-GP            50.0000    25.0000       25.0000                100.0          0.0     0.0  0.0010              1.3121        17.0          19.9520    12         12
+Standard GP            50.0000    25.0000       33.3333                100.0          0.0     0.0  0.0017              7.0258        30.0          35.2950    12         12
+Parsimony Pressure GP  33.3333    33.3333       33.3333                100.0          0.0     0.0  0.0032              0.3372         9.0          26.2558    12         12
+gplearn                25.0000    16.6667       16.6667                100.0          0.0     0.0  0.0338              2.8878        31.5          17.2323    12         12
+Operon                 91.6667    25.0000       25.0000                100.0          0.0     0.0  0.0000              0.1070        39.5           0.7169    12         12
+PySR                   66.6667    16.6667       16.6667                100.0          0.0     0.0  0.0005              1.9467        16.5           2.2346    12         12
+uDSR                   91.6667    50.0000       50.0000                100.0          0.0     0.0  0.0000              0.0076        29.0          80.5234    12         12
+AI Feynman             58.3333    58.3333       58.3333                100.0          0.0     0.0  0.0000              0.0000         8.0          31.7639    12         12
+           metric         compared_with  equations  reference_better  tied  reference_worse  rank_biserial      p  p_holm
+         log_nmse           Standard GP         12                 7     2                3         0.3455 0.3750  1.0000
+         log_nmse Parsimony Pressure GP         12                 8     2                2         0.3818 0.3223  1.0000
+         log_nmse               gplearn         12                 9     2                1         0.8909 0.0098  0.0684
+         log_nmse                Operon         12                 2     1                9        -0.5152 0.1475  0.7373
+         log_nmse                  PySR         12                 3     2                7        -0.1273 0.7695  1.0000
+         log_nmse                  uDSR         12                 1     2                9        -0.6727 0.0645  0.3867
+         log_nmse            AI Feynman         12                 4     2                6        -0.4182 0.2754  1.0000
+log_extrapolation           Standard GP         12                 6     3                3         0.2444 0.5703  1.0000
+log_extrapolation Parsimony Pressure GP         12                 4     3                5        -0.4222 0.3008  1.0000
+log_extrapolation               gplearn         12                 6     2                4         0.2000 0.6250  1.0000
+log_extrapolation                Operon         12                 4     0                8        -0.3077 0.3804  1.0000
+log_extrapolation                  PySR         12                 3     3                6        -0.2444 0.5703  1.0000
+log_extrapolation                  uDSR         12                 3     2                7        -0.4909 0.1875  1.0000
+log_extrapolation            AI Feynman         12                 2     3                7        -0.6000 0.1289  0.9023
+       node_count           Standard GP         12                 8     1                3         0.6970 0.0410  0.1641
+       node_count Parsimony Pressure GP         12                 0     3                9        -1.0000 0.0039  0.0234
+       node_count               gplearn         12                 5     2                5         0.3455 0.3750  0.3750
+       node_count                Operon         12                12     0                0         1.0000 0.0005  0.0034
+       node_count                  PySR         12                 4     1                7        -0.4697 0.1846  0.3691
+       node_count                  uDSR         12                 9     0                3         0.8462 0.0073  0.0366
+       node_count            AI Feynman         12                 2     2                8        -0.6364 0.0820  0.2461
+
+== nguyen_ablation_noise_0 ==
+                                   solved  recovered  extrapolated  matches_target_unit  single_node  failed    nmse  extrapolation_nmse  node_count  runtime_seconds  runs  equations
+method                                                                                                                                                                                
+Full VRC-GP                       50.0000    25.0000       25.0000                100.0          0.0     0.0  0.0010              1.3121        17.0          19.9520    12         12
+VRC-GP, no validity handling      58.3333    16.6667       16.6667                100.0          0.0     0.0  0.0008              1.2559        14.5          19.5994    12         12
+VRC-GP, reject instead of repair  66.6667    25.0000       25.0000                100.0          0.0     0.0  0.0004              0.4364        20.5          17.8338    12         12
+VRC-GP, linear size penalty       16.6667    16.6667       16.6667                100.0          0.0     0.0  0.0044              1.5046         6.5          18.4057    12         12
+VRC-GP, no size penalty           50.0000    16.6667       16.6667                100.0          0.0     0.0  0.0013              1.6885        28.0          25.8394    12         12
+VRC-GP, L-BFGS-B constants        33.3333    25.0000       25.0000                100.0          0.0     0.0  0.0069              2.4079        17.0          16.5718    12         12
+VRC-GP, no constant optimization  66.6667    33.3333       33.3333                100.0          0.0     0.0  0.0004              0.3982        15.0          31.4049    12         12
+VRC-GP, copies allowed            41.6667    16.6667       16.6667                100.0          0.0     0.0  0.0018              0.7295        15.5          17.5695    12         12
+           metric                    compared_with  equations  reference_better  tied  reference_worse  rank_biserial      p  p_holm
+         log_nmse     VRC-GP, no validity handling         12                 8     2                2         0.7455 0.0371  0.1855
+         log_nmse VRC-GP, reject instead of repair         12                 3     2                7        -0.2000 0.6250  1.0000
+         log_nmse      VRC-GP, linear size penalty         12                 9     2                1         0.7818 0.0273  0.1641
+         log_nmse          VRC-GP, no size penalty         12                 7     2                3         0.3455 0.3750  1.0000
+         log_nmse       VRC-GP, L-BFGS-B constants         12                 8     3                1         0.8667 0.0195  0.1367
+         log_nmse VRC-GP, no constant optimization         12                 4     2                6        -0.2000 0.6250  1.0000
+         log_nmse           VRC-GP, copies allowed         12                 5     2                5         0.2727 0.4922  1.0000
+log_extrapolation     VRC-GP, no validity handling         12                 6     2                4        -0.0909 0.8457  1.0000
+log_extrapolation VRC-GP, reject instead of repair         12                 5     2                5        -0.2364 0.5566  1.0000
+log_extrapolation      VRC-GP, linear size penalty         12                 5     2                5        -0.0182 1.0000  1.0000
+log_extrapolation          VRC-GP, no size penalty         12                 5     2                5        -0.2000 0.6250  1.0000
+log_extrapolation       VRC-GP, L-BFGS-B constants         12                 5     4                3         0.0556 0.9453  1.0000
+log_extrapolation VRC-GP, no constant optimization         12                 4     2                6        -0.3273 0.3887  1.0000
+log_extrapolation           VRC-GP, copies allowed         12                 5     2                5        -0.0182 1.0000  1.0000
+       node_count     VRC-GP, no validity handling         12                 3     1                8        -0.3636 0.3096  1.0000
+       node_count VRC-GP, reject instead of repair         12                 5     1                6         0.0152 0.9824  1.0000
+       node_count      VRC-GP, linear size penalty         12                 0     1               11        -1.0000 0.0010  0.0068
+       node_count          VRC-GP, no size penalty         12                 6     3                3         0.5556 0.1602  0.9609
+       node_count       VRC-GP, L-BFGS-B constants         12                 5     2                5        -0.3091 0.4141  1.0000
+       node_count VRC-GP, no constant optimization         12                 4     1                7        -0.3485 0.3320  1.0000
+       node_count           VRC-GP, copies allowed         12                 4     3                5        -0.3556 0.3789  1.0000
+
+== srbench_comparison_noise_0 ==
+                       solved  recovered  extrapolated  matches_target_unit  single_node  failed    nmse  extrapolation_nmse  node_count  runtime_seconds  runs  equations
+method                                                                                                                                                                    
+Full VRC-GP               0.0        NaN           NaN                  NaN      24.1379     0.0  0.4007                 NaN         3.0           6.5670    29         29
+Standard GP               0.0        NaN           NaN                  NaN       3.4483     0.0  0.3263                 NaN        28.0          16.5172    29         29
+Parsimony Pressure GP     0.0        NaN           NaN                  NaN      37.9310     0.0  0.5728                 NaN         3.0          13.5398    29         29
+gplearn                   0.0        NaN           NaN                  NaN      37.9310     0.0  0.5415                 NaN         3.0          11.3086    29         29
+Operon                    0.0        NaN           NaN                  NaN       0.0000     0.0  0.2585                 NaN        66.0           0.2917    29         29
+PySR                      0.0        NaN           NaN                  NaN       0.0000     0.0  0.3185                 NaN        15.0           0.4064    29         29
+uDSR                      0.0        NaN           NaN                  NaN       0.0000     0.0  0.4576                 NaN       222.0          79.8546    29         29
+AI Feynman                0.0        NaN           NaN                  NaN      27.5862     0.0  0.9507                 NaN         5.0         300.7420    29         29
+    metric         compared_with  equations  reference_better  tied  reference_worse  rank_biserial      p  p_holm
+  log_nmse           Standard GP         29                12     1               16        -0.1133 0.6005  0.7157
+  log_nmse Parsimony Pressure GP         29                19     5                5         0.6800 0.0036  0.0214
+  log_nmse               gplearn         29                18     5                6         0.7067 0.0025  0.0172
+  log_nmse                Operon         29                 9     0               20        -0.5724 0.0060  0.0300
+  log_nmse                  PySR         29                11     0               18        -0.3011 0.1622  0.4865
+  log_nmse                  uDSR         29                16     0               13         0.2000 0.3579  0.7157
+  log_nmse            AI Feynman         29                18     0               11         0.4989 0.0179  0.0715
+node_count           Standard GP         29                27     1                1         0.9631 0.0000  0.0000
+node_count Parsimony Pressure GP         29                 6    11               12        -0.2632 0.3266  0.3266
+node_count               gplearn         29                13     8                8         0.4156 0.0950  0.1900
+node_count                Operon         29                29     0                0         1.0000 0.0000  0.0000
+node_count                  PySR         29                26     0                3         0.8782 0.0000  0.0001
+node_count                  uDSR         29                29     0                0         1.0000 0.0000  0.0000
+node_count            AI Feynman         29                16     3               10         0.5499 0.0138  0.0413

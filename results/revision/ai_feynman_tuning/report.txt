@@ -1,0 +1,6 @@
+         score  solved  nodes  evaluations  seconds  runs
+setting                                                  
+0       -8.921    75.0   11.5          NaN     9.10    20
+2       -8.905    75.0   11.5          NaN     9.10    20
+1       -6.115    50.0   20.5          NaN    45.05    20
+{"brute_force_seconds": 10, "time_limit": 300}

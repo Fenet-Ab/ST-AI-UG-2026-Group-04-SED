@@ -1,0 +1,2368 @@
+376 of 1280 runs to do
+
+[840989] signal 15: Terminated
+in expression starting at none:0
+unknown function (ip: 0x7391a02ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7391a02a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7391a02a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7391a02ac7e7) at /usr/lib/x86_64-linux-gnu/libc.so.6
+uv__sem_wait at /workspace/srcdir/libuv/src/unix/thread.c:647 [inlined]
+uv_sem_wait at /workspace/srcdir/libuv/src/unix/thread.c:703
+jl_concurrent_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3784
+unknown function (ip: 0x7391a02a3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7391a033770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7391a02ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7391a02a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7391a02a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3744
+unknown function (ip: 0x7391a02a3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7391a033770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7391a02ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7391a02a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7391a02a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3744
+unknown function (ip: 0x7391a02a3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7391a033770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7391a02ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7391a02a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7391a02a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3744
+unknown function (ip: 0x7391a02a3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7391a033770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7391a02ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7391a02a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7391a02a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7391a02ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7391a02a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7391a02a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7391a02ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7391a02a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7391a02a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7391a02ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7391a02a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7391a02a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7391a02ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7391a02a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7391a02a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7391a02ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7391a02a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7391a02a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7391a02ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7391a02a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7391a02a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7391a02ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7391a02a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7391a02a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+#wait#392 at ./condition.jl:141
+wait at ./condition.jl:136 [inlined]
+_trywait at ./asyncevent.jl:186
+profile_printing_listener at ./Base.jl:335
+#start_profile_listener##0 at ./Base.jl:355
+jfptr_YY.start_profile_listenerYY.YY.0_10816.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+_PyObject_Call_Prepend at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: 0x59e0fe) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+unknown function (ip: 0x599bd2) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+_PyObject_MakeTpCall at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+_PyEval_EvalFrameDefault at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+_PyObject_Call_Prepend at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: 0x59e0fe) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+unknown function (ip: 0x599bd2) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+_PyObject_MakeTpCall at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+_PyEval_EvalFrameDefault at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+_PyObject_Call_Prepend at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: 0x59e0fe) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+unknown function (ip: 0x599bd2) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+_PyObject_MakeTpCall at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+_PyEval_EvalFrameDefault at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: 0x64ff22) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+PyObject_Call at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+_PyEval_EvalFrameDefault at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+_PyObject_Call_Prepend at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: 0x59ed22) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+unknown function (ip: 0x599b96) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+_PyObject_MakeTpCall at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+_PyEval_EvalFrameDefault at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: 0x5a3603) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+unknown function (ip: 0x6797ce) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+unknown function (ip: 0x53bdd4) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+PyNumber_InPlaceMultiply at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+_PyEval_EvalFrameDefault at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+PyObject_Call at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: 0x64ff22) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+PyObject_Call at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+_PyEval_EvalFrameDefault at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+_PyObject_Call_Prepend at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: 0x59ed22) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+unknown function (ip: 0x599b96) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+_PyObject_MakeTpCall at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+_PyEval_EvalFrameDefault at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+PyEval_EvalCode at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+PyRun_StringFlags at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: 0x69c59f) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+_PyEval_EvalFrameDefault at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: 0x54cbb3) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+PyObject_Call at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+_PyEval_EvalFrameDefault at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+PyEval_EvalCode at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+PyRun_StringFlags at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+PyRun_SimpleStringFlags at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+Py_RunMain at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+Py_BytesMain at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: 0x7391a022a600) at /usr/lib/x86_64-linux-gnu/libc.so.6
+__libc_start_main at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+_start at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: (nil)) at (unknown file)
+Allocations: 30750024 (Pool: 30749587; Big: 437); GC: 18
+
+[841640] signal 15: Terminated
+in expression starting at none:0
+unknown function (ip: 0x7d5134cac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d5134ca03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d5134ca07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d5134cac7e7) at /usr/lib/x86_64-linux-gnu/libc.so.6
+uv__sem_wait at /workspace/srcdir/libuv/src/unix/thread.c:647 [inlined]
+uv_sem_wait at /workspace/srcdir/libuv/src/unix/thread.c:703
+jl_concurrent_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3784
+unknown function (ip: 0x7d5134ca3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d5134d3770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7d5134cac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d5134ca03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d5134ca07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3744
+unknown function (ip: 0x7d5134ca3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d5134d3770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7d5134cac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d5134ca03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d5134ca07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3744
+unknown function (ip: 0x7d5134ca3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d5134d3770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7d5134cac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d5134ca03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d5134ca07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3744
+unknown function (ip: 0x7d5134ca3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d5134d3770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7d5134cac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d5134ca03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d5134ca07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7d5134cac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d5134ca03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d5134ca07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7d5134cac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d5134ca03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d5134ca07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7d5134cac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d5134ca03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d5134ca07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7d5134cac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d5134ca03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d5134ca07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7d5134cac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d5134ca03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d5134ca07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7d5134cac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d5134ca03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d5134ca07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7d5134cac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d5134ca03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d5134ca07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+#wait#392 at ./condition.jl:141
+wait at ./condition.jl:136 [inlined]
+_trywait at ./asyncevent.jl:186
+profile_printing_listener at ./Base.jl:335
+#start_profile_listener##0 at ./Base.jl:355
+jfptr_YY.start_profile_listenerYY.YY.0_10816.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+lookup_leafcache at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:1631 [inlined]
+ml_matches at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:4995
+ml_matches at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:4944 [inlined]
+ijl_matching_methods at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:3325 [inlined]
+ijl_matching_methods at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:3312
+_methods_by_ftype at ./runtime_internals.jl:1608 [inlined]
+_findall at ./../usr/share/julia/Compiler/src/methodtable.jl:105 [inlined]
+#findall#5 at ./../usr/share/julia/Compiler/src/methodtable.jl:70 [inlined]
+findall at ./../usr/share/julia/Compiler/src/methodtable.jl:70 [inlined]
+#findall#13 at ./../usr/share/julia/Compiler/src/methodtable.jl:113
+findall at ./../usr/share/julia/Compiler/src/methodtable.jl:110 [inlined]
+find_simple_method_matches at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:409
+#find_method_matches#137 at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:371 [inlined]
+find_method_matches at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:365 [inlined]
+abstract_call_gf_by_type at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:132
+abstract_call_known at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:2971
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3077
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3070 [inlined]
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3230
+abstract_eval_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3248 [inlined]
+abstract_eval_statement_expr at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3604
+abstract_eval_basic_statement at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3998 [inlined]
+abstract_eval_basic_statement at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3955 [inlined]
+typeinf_local at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:4504
+jfptr_typeinf_local_84577.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+typeinf at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:4665
+typeinf_ext at ./../usr/share/julia/Compiler/src/typeinfer.jl:1501
+typeinf_ext_toplevel at ./../usr/share/julia/Compiler/src/typeinfer.jl:1728 [inlined]
+typeinf_ext_toplevel at ./../usr/share/julia/Compiler/src/typeinfer.jl:1737
+jfptr_typeinf_ext_toplevel_88497.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+jl_type_infer at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:480
+jl_compile_method_internal at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:3727
+_jl_invoke at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:4201 [inlined]
+ijl_apply_generic at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:4410
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+ijl_atexit_hook at /cache/build/linux-amdci5-3/julialang/julia-ci/src/init.c:269
+unknown function (ip: 0x7d5134bf4055) at /usr/lib/x86_64-linux-gnu/libffi.so.8
+unknown function (ip: 0x7d5134befd15) at /usr/lib/x86_64-linux-gnu/libffi.so.8
+ffi_call at /usr/lib/x86_64-linux-gnu/libffi.so.8 (unknown line)
+unknown function (ip: 0x7d51320c3cbe) at /usr/lib/python3.12/lib-dynload/_ctypes.cpython-312-x86_64-linux-gnu.so
+unknown function (ip: 0x7d51320b82ae) at /usr/lib/python3.12/lib-dynload/_ctypes.cpython-312-x86_64-linux-gnu.so
+_PyObject_MakeTpCall at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+_PyEval_EvalFrameDefault at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: 0x6e2312) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+Py_FinalizeEx at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+Py_Exit at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: 0x6b542c) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+unknown function (ip: 0x6b529b) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+PyRun_SimpleStringFlags at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+Py_RunMain at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+Py_BytesMain at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: 0x7d5134c2a600) at /usr/lib/x86_64-linux-gnu/libc.so.6
+__libc_start_main at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+_start at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: (nil)) at (unknown file)
+Allocations: 191592010 (Pool: 191589669; Big: 2341); GC: 151
+
+[843150] signal 15: Terminated
+in expression starting at none:0
+unknown function (ip: 0x7af32f2ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7af32f2a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7af32f2a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7af32f2ac7e7) at /usr/lib/x86_64-linux-gnu/libc.so.6
+uv__sem_wait at /workspace/srcdir/libuv/src/unix/thread.c:647 [inlined]
+uv_sem_wait at /workspace/srcdir/libuv/src/unix/thread.c:703
+jl_concurrent_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3784
+unknown function (ip: 0x7af32f2a3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7af32f33770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7af32f2ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7af32f2a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7af32f2a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3744
+unknown function (ip: 0x7af32f2a3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7af32f33770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7af32f2ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7af32f2a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7af32f2a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3744
+unknown function (ip: 0x7af32f2a3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7af32f33770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7af32f2ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7af32f2a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7af32f2a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3744
+unknown function (ip: 0x7af32f2a3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7af32f33770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7af32f2ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7af32f2a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7af32f2a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7af32f2ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7af32f2a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7af32f2a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7af32f2ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7af32f2a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7af32f2a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7af32f2ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7af32f2a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7af32f2a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7af32f2ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7af32f2a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7af32f2a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7af32f2ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7af32f2a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7af32f2a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7af32f2ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7af32f2a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7af32f2a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7af32f2ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7af32f2a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7af32f2a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+#wait#392 at ./condition.jl:141
+wait at ./condition.jl:136 [inlined]
+_trywait at ./asyncevent.jl:186
+profile_printing_listener at ./Base.jl:335
+#start_profile_listener##0 at ./Base.jl:355
+jfptr_YY.start_profile_listenerYY.YY.0_10816.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+lookup_type_setvalue at /cache/build/linux-amdci5-3/julialang/julia-ci/src/jltypes.c:1074 [inlined]
+lookup_typevalue at /cache/build/linux-amdci5-3/julialang/julia-ci/src/jltypes.c:1146
+lookup_arg_type_tuple at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:3271 [inlined]
+jl_lookup_generic_ at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:4336 [inlined]
+ijl_apply_generic at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:4406
+builtin_tfunction at ./../usr/share/julia/Compiler/src/tfuncs.jl:2863
+abstract_call_builtin at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:2137
+abstract_call_known at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:2858
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3077
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3070 [inlined]
+abstract_call at ./../usr/share/julia/Compiler/src/ssair/irinterp.jl:58 [inlined]
+abstract_eval_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3248
+abstract_eval_statement_expr at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3604
+reprocess_instruction! at ./../usr/share/julia/Compiler/src/ssair/irinterp.jl:154
+#232 at ./../usr/share/julia/Compiler/src/ssair/irinterp.jl:377
+scan! at ./../usr/share/julia/Compiler/src/ssair/irinterp.jl:299
+#ir_abstract_constant_propagation#228 at ./../usr/share/julia/Compiler/src/ssair/irinterp.jl:345
+ir_abstract_constant_propagation at ./../usr/share/julia/Compiler/src/ssair/irinterp.jl:331 [inlined]
+semi_concrete_eval_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:1358
+abstract_call_method_with_const_args at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:936
+abstract_call_method_with_const_args at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:910 [inlined]
+handle1 at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:201
+infercalls at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:275
+abstract_call_gf_by_type at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:361
+abstract_call_known at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:2971
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3077
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3070 [inlined]
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3230
+abstract_eval_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3248 [inlined]
+abstract_eval_statement_expr at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3604
+abstract_eval_basic_statement at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3998 [inlined]
+abstract_eval_basic_statement at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3955 [inlined]
+typeinf_local at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:4504
+jfptr_typeinf_local_84577.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+typeinf at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:4665
+const_prop_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:1446
+abstract_call_method_with_const_args at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:942
+abstract_call_method_with_const_args at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:910 [inlined]
+handle1 at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:201
+infercalls at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:275
+abstract_call_gf_by_type at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:361
+abstract_call_known at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:2971
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3077
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3070 [inlined]
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3230
+abstract_eval_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3248 [inlined]
+abstract_eval_statement_expr at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3604
+abstract_eval_basic_statement at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3998 [inlined]
+abstract_eval_basic_statement at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3955 [inlined]
+typeinf_local at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:4504
+jfptr_typeinf_local_84577.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+typeinf at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:4665
+typeinf_ext at ./../usr/share/julia/Compiler/src/typeinfer.jl:1501
+typeinf_ext_toplevel at ./../usr/share/julia/Compiler/src/typeinfer.jl:1728 [inlined]
+typeinf_ext_toplevel at ./../usr/share/julia/Compiler/src/typeinfer.jl:1737
+jfptr_typeinf_ext_toplevel_88497.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+jl_type_infer at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:480
+jl_compile_method_internal at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:3727
+_jl_invoke at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:4201 [inlined]
+ijl_apply_generic at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:4410
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+ijl_atexit_hook at /cache/build/linux-amdci5-3/julialang/julia-ci/src/init.c:269
+unknown function (ip: 0x7af32e631055) at /usr/lib/x86_64-linux-gnu/libffi.so.8
+unknown function (ip: 0x7af32e62cd15) at /usr/lib/x86_64-linux-gnu/libffi.so.8
+ffi_call at /usr/lib/x86_64-linux-gnu/libffi.so.8 (unknown line)
+unknown function (ip: 0x7af32f1eccbe) at /usr/lib/python3.12/lib-dynload/_ctypes.cpython-312-x86_64-linux-gnu.so
+unknown function (ip: 0x7af32f1e12ae) at /usr/lib/python3.12/lib-dynload/_ctypes.cpython-312-x86_64-linux-gnu.so
+_PyObject_MakeTpCall at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+_PyEval_EvalFrameDefault at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: 0x6e2312) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+Py_FinalizeEx at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+Py_Exit at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: 0x6b542c) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+unknown function (ip: 0x6b529b) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+PyRun_SimpleStringFlags at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+Py_RunMain at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+Py_BytesMain at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: 0x7af32f22a600) at /usr/lib/x86_64-linux-gnu/libc.so.6
+__libc_start_main at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+_start at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: (nil)) at (unknown file)
+Allocations: 201861929 (Pool: 201859478; Big: 2451); GC: 213
+
+[846245] signal 15: Terminated
+in expression starting at none:0
+unknown function (ip: 0x7f1d784ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f1d784a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f1d784a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f1d784ac7e7) at /usr/lib/x86_64-linux-gnu/libc.so.6
+uv__sem_wait at /workspace/srcdir/libuv/src/unix/thread.c:647 [inlined]
+uv_sem_wait at /workspace/srcdir/libuv/src/unix/thread.c:703
+jl_concurrent_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3784
+unknown function (ip: 0x7f1d784a3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f1d7853770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7f1d784ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f1d784a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f1d784a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3744
+unknown function (ip: 0x7f1d784a3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f1d7853770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7f1d784ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f1d784a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f1d784a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3744
+unknown function (ip: 0x7f1d784a3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f1d7853770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7f1d784ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f1d784a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f1d784a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3744
+unknown function (ip: 0x7f1d784a3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f1d7853770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7f1d784ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f1d784a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f1d784a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7f1d784ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f1d784a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f1d784a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7f1d784ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f1d784a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f1d784a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7f1d784ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f1d784a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f1d784a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7f1d784ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f1d784a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f1d784a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7f1d784ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f1d784a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f1d784a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7f1d784ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f1d784a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f1d784a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7f1d784ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f1d784a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f1d784a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+#wait#392 at ./condition.jl:141
+wait at ./condition.jl:136 [inlined]
+_trywait at ./asyncevent.jl:186
+profile_printing_listener at ./Base.jl:335
+#start_profile_listener##0 at ./Base.jl:355
+jfptr_YY.start_profile_listenerYY.YY.0_10816.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+jl_svecref at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:1197 [inlined]
+jl_precompute_memoized_dt at /cache/build/linux-amdci5-3/julialang/julia-ci/src/jltypes.c:1852
+inst_datatype_inner at /cache/build/linux-amdci5-3/julialang/julia-ci/src/jltypes.c:2406
+jl_apply_tuple_type_v_ at /cache/build/linux-amdci5-3/julialang/julia-ci/src/jltypes.c:2469 [inlined]
+ijl_apply_tuple_type_v at /cache/build/linux-amdci5-3/julialang/julia-ci/src/jltypes.c:2479
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+jl_f__apply_iterate at /cache/build/linux-amdci5-3/julialang/julia-ci/src/builtins.c:876
+argtypes_to_type at ./../usr/share/julia/Compiler/src/typeutils.jl:55
+find_union_split_method_matches at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:387
+#find_method_matches#137 at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:369 [inlined]
+find_method_matches at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:365 [inlined]
+abstract_call_gf_by_type at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:132
+abstract_call_known at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:2971
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3077
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3070 [inlined]
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3230
+abstract_eval_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3248 [inlined]
+abstract_eval_statement_expr at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3604
+abstract_eval_basic_statement at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3998 [inlined]
+abstract_eval_basic_statement at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3955 [inlined]
+typeinf_local at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:4504
+jfptr_typeinf_local_84577.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+typeinf at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:4665
+typeinf_ext at ./../usr/share/julia/Compiler/src/typeinfer.jl:1501
+typeinf_ext_toplevel at ./../usr/share/julia/Compiler/src/typeinfer.jl:1728 [inlined]
+typeinf_ext_toplevel at ./../usr/share/julia/Compiler/src/typeinfer.jl:1737
+jfptr_typeinf_ext_toplevel_88497.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+jl_type_infer at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:480
+jl_compile_method_internal at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:3727
+_jl_invoke at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:4201 [inlined]
+ijl_apply_generic at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:4410
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+ijl_atexit_hook at /cache/build/linux-amdci5-3/julialang/julia-ci/src/init.c:269
+unknown function (ip: 0x7f1d78699055) at /usr/lib/x86_64-linux-gnu/libffi.so.8
+unknown function (ip: 0x7f1d78694d15) at /usr/lib/x86_64-linux-gnu/libffi.so.8
+ffi_call at /usr/lib/x86_64-linux-gnu/libffi.so.8 (unknown line)
+unknown function (ip: 0x7f1d78645cbe) at /usr/lib/python3.12/lib-dynload/_ctypes.cpython-312-x86_64-linux-gnu.so
+unknown function (ip: 0x7f1d7863a2ae) at /usr/lib/python3.12/lib-dynload/_ctypes.cpython-312-x86_64-linux-gnu.so
+_PyObject_MakeTpCall at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+_PyEval_EvalFrameDefault at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: 0x6e2312) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+Py_FinalizeEx at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+Py_Exit at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: 0x6b542c) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+unknown function (ip: 0x6b529b) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+PyRun_SimpleStringFlags at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+Py_RunMain at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+Py_BytesMain at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: 0x7f1d7842a600) at /usr/lib/x86_64-linux-gnu/libc.so.6
+__libc_start_main at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+_start at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: (nil)) at (unknown file)
+Allocations: 113985516 (Pool: 113983896; Big: 1620); GC: 109
+
+Stage 1, units=False
+                  score  solved  complexity  seconds  runs
+setting rule                                              
+15      accuracy -2.149    20.0        18.0    1.538    20
+        best     -2.106    20.0         8.0    1.538    20
+7       accuracy -2.021    10.0        16.0    1.098    20
+        best     -1.982    10.0         9.5    1.098    20
+19      accuracy -1.971    10.0        20.5    1.465    20
+20      accuracy -1.931    10.0        13.0    0.716    20
+19      best     -1.917    10.0        11.0    1.465    20
+20      best     -1.870    10.0         8.0    0.716    20
+15      score    -1.857    15.0         6.5    1.538    20
+12      accuracy -1.828    10.0        14.0    1.928    20
+9       best     -1.771    10.0         7.0    1.682    20
+12      best     -1.768    10.0         6.5    1.928    20
+9       accuracy -1.755    10.0        12.5    1.682    20
+25      accuracy -1.745    10.0        11.0    1.195    20
+22      best     -1.736    10.0        10.0    3.045    20
+7       score    -1.669    10.0         6.0    1.098    20
+20      score    -1.664    10.0         5.0    0.716    20
+3       accuracy -1.661    10.0        16.0    0.924    20
+22      accuracy -1.656    10.0        13.5    3.045    20
+19      score    -1.651    10.0         5.5    1.465    20
+12      score    -1.621    10.0         5.0    1.928    20
+2       accuracy -1.615    10.0         8.5    2.094    20
+18      accuracy -1.611    10.0         9.5    7.432    20
+3       best     -1.593    10.0         7.0    0.924    20
+22      score    -1.586    10.0         5.0    3.045    20
+25      best     -1.577    10.0         7.0    1.195    20
+18      best     -1.577    10.0         8.0    7.432    20
+9       score    -1.575    10.0         5.0    1.682    20
+2       best     -1.571    10.0         5.0    2.094    20
+        score    -1.561    10.0         5.0    2.094    20
+18      score    -1.557    10.0         6.5    7.432    20
+17      accuracy -1.539    10.0        15.0    3.046    20
+25      score    -1.500    10.0         5.0    1.195    20
+17      best     -1.476    10.0         6.0    3.046    20
+16      accuracy -1.409     5.0        21.0    1.680    20
+3       score    -1.397    10.0         4.5    0.924    20
+17      score    -1.373    10.0         5.0    3.046    20
+16      best     -1.354     5.0         9.5    1.680    20
+24      accuracy -1.256     5.0        18.0    2.452    20
+8       best     -1.226     5.0         8.0    2.290    20
+0       accuracy -1.219     5.0        22.0    1.193    20
+16      score    -1.210     5.0         7.5    1.680    20
+24      best     -1.205     5.0        10.5    2.452    20
+0       best     -1.171     5.0        16.5    1.193    20
+21      accuracy -1.169    10.0         9.0    2.865    20
+8       accuracy -1.162     5.0        14.5    2.290    20
+11      best     -1.150     5.0         8.0    6.236    20
+0       score    -1.122     5.0         6.5    1.193    20
+21      best     -1.121    10.0         5.0    2.865    20
+29      accuracy -1.119     5.0        15.5    3.572    20
+6       best     -1.114     5.0         6.0    3.574    20
+1       accuracy -1.110     5.0        12.0    2.554    20
+11      accuracy -1.110     5.0        23.0    6.236    20
+14      accuracy -1.105     5.0         8.5    1.340    20
+21      score    -1.096    10.0         4.5    2.865    20
+5       accuracy -1.079     5.0        11.0    4.803    20
+27      accuracy -1.075     5.0        10.0   11.314    20
+6       accuracy -1.062     5.0        10.5    3.574    20
+1       best     -1.061     5.0         5.5    2.554    20
+14      best     -1.061     5.0         5.0    1.340    20
+29      best     -1.060     5.0         7.0    3.572    20
+4       accuracy -1.053     5.0         9.5    4.404    20
+5       best     -1.045     5.0         6.0    4.803    20
+10      accuracy -1.041     5.0         8.0    3.852    20
+14      score    -1.035     5.0         5.0    1.340    20
+6       score    -1.034     5.0         5.0    3.574    20
+13      accuracy -1.032     5.0         9.0    4.767    20
+11      score    -1.020     5.0         4.5    6.236    20
+8       score    -1.018     5.0         5.0    2.290    20
+31      accuracy -1.017     5.0        11.0    5.730    20
+24      score    -1.013     5.0         5.0    2.452    20
+10      best     -1.012     5.0         5.0    3.852    20
+4       best     -1.008     5.0         5.0    4.404    20
+27      best     -1.001     5.0         6.0   11.314    20
+1       score    -0.997     5.0         5.0    2.554    20
+13      best     -0.993     5.0         5.0    4.767    20
+26      accuracy -0.971     0.0        22.0    2.158    20
+31      best     -0.967     5.0         6.0    5.730    20
+30      best     -0.967     5.0         7.5    6.421    20
+5       score    -0.967     5.0         5.5    4.803    20
+29      score    -0.965     5.0         5.0    3.572    20
+4       score    -0.950     5.0         5.0    4.404    20
+10      score    -0.925     5.0         3.5    3.852    20
+30      accuracy -0.924     5.0        14.5    6.421    20
+27      score    -0.922     5.0         4.0   11.314    20
+26      best     -0.903     0.0        14.5    2.158    20
+30      score    -0.899     5.0         5.5    6.421    20
+31      score    -0.881     5.0         6.0    5.730    20
+28      accuracy -0.880    10.0        13.5    4.858    20
+13      score    -0.872     5.0         4.0    4.767    20
+28      best     -0.836    10.0         7.0    4.858    20
+26      score    -0.814     0.0         9.5    2.158    20
+23      accuracy -0.645     0.0        14.0    1.686    20
+        best     -0.594     0.0         9.0    1.686    20
+28      score    -0.589     5.0         5.5    4.858    20
+23      score    -0.479     0.0         8.0    1.686    20
+320 of 320 runs to do
+
+[847846] signal 15: Terminated
+in expression starting at none:0
+unknown function (ip: 0x7e971c2ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7e971c2a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7e971c2a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7e971c2ac7e7) at /usr/lib/x86_64-linux-gnu/libc.so.6
+uv__sem_wait at /workspace/srcdir/libuv/src/unix/thread.c:647 [inlined]
+uv_sem_wait at /workspace/srcdir/libuv/src/unix/thread.c:703
+jl_concurrent_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3784
+unknown function (ip: 0x7e971c2a3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7e971c33770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7e971c2ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7e971c2a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7e971c2a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3744
+unknown function (ip: 0x7e971c2a3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7e971c33770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7e971c2ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7e971c2a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7e971c2a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3744
+unknown function (ip: 0x7e971c2a3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7e971c33770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7e971c2ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7e971c2a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7e971c2a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3744
+unknown function (ip: 0x7e971c2a3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7e971c33770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7e971c2ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7e971c2a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7e971c2a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7e971c2ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7e971c2a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7e971c2a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7e971c2ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7e971c2a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7e971c2a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7e971c2ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7e971c2a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7e971c2a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7e971c2ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7e971c2a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7e971c2a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7e971c2ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7e971c2a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7e971c2a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7e971c2ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7e971c2a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7e971c2a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7e971c2ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7e971c2a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7e971c2a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+#wait#392 at ./condition.jl:141
+wait at ./condition.jl:136 [inlined]
+_trywait at ./asyncevent.jl:186
+profile_printing_listener at ./Base.jl:335
+#start_profile_listener##0 at ./Base.jl:355
+jfptr_YY.start_profile_listenerYY.YY.0_10816.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+IRInterpretationState at ./../usr/share/julia/Compiler/src/inferencestate.jl:839
+IRInterpretationState at ./../usr/share/julia/Compiler/src/inferencestate.jl:880
+semi_concrete_eval_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:1355
+abstract_call_method_with_const_args at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:936
+abstract_call_method_with_const_args at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:910 [inlined]
+handle1 at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:201
+infercalls at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:275
+abstract_call_gf_by_type at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:361
+abstract_call_known at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:2971
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3077
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3070 [inlined]
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3230
+abstract_eval_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3248 [inlined]
+abstract_eval_statement_expr at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3604
+abstract_eval_basic_statement at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3998 [inlined]
+abstract_eval_basic_statement at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3955 [inlined]
+typeinf_local at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:4504
+jfptr_typeinf_local_84577.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+typeinf at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:4665
+typeinf_ext at ./../usr/share/julia/Compiler/src/typeinfer.jl:1501
+typeinf_ext_toplevel at ./../usr/share/julia/Compiler/src/typeinfer.jl:1728 [inlined]
+typeinf_ext_toplevel at ./../usr/share/julia/Compiler/src/typeinfer.jl:1737
+jfptr_typeinf_ext_toplevel_88497.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+jl_type_infer at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:480
+jl_compile_method_internal at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:3727
+_jl_invoke at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:4201 [inlined]
+ijl_apply_generic at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:4410
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+ijl_atexit_hook at /cache/build/linux-amdci5-3/julialang/julia-ci/src/init.c:269
+unknown function (ip: 0x7e971b60e055) at /usr/lib/x86_64-linux-gnu/libffi.so.8
+unknown function (ip: 0x7e971b609d15) at /usr/lib/x86_64-linux-gnu/libffi.so.8
+ffi_call at /usr/lib/x86_64-linux-gnu/libffi.so.8 (unknown line)
+unknown function (ip: 0x7e971b8b0cbe) at /usr/lib/python3.12/lib-dynload/_ctypes.cpython-312-x86_64-linux-gnu.so
+unknown function (ip: 0x7e971b8a52ae) at /usr/lib/python3.12/lib-dynload/_ctypes.cpython-312-x86_64-linux-gnu.so
+_PyObject_MakeTpCall at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+_PyEval_EvalFrameDefault at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: 0x6e2312) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+Py_FinalizeEx at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+Py_Exit at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: 0x6b542c) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+unknown function (ip: 0x6b529b) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+PyRun_SimpleStringFlags at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+Py_RunMain at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+Py_BytesMain at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: 0x7e971c22a600) at /usr/lib/x86_64-linux-gnu/libc.so.6
+__libc_start_main at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+_start at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: (nil)) at (unknown file)
+Allocations: 157349927 (Pool: 157347751; Big: 2176); GC: 143
+
+[850023] signal 15: Terminated
+in expression starting at none:0
+unknown function (ip: 0x7f68496ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f68496a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f68496a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f68496ac7e7) at /usr/lib/x86_64-linux-gnu/libc.so.6
+uv__sem_wait at /workspace/srcdir/libuv/src/unix/thread.c:647 [inlined]
+uv_sem_wait at /workspace/srcdir/libuv/src/unix/thread.c:703
+jl_concurrent_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3784
+unknown function (ip: 0x7f68496a3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f684973770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7f68496ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f68496a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f68496a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3744
+unknown function (ip: 0x7f68496a3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f684973770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7f68496ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f68496a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f68496a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3744
+unknown function (ip: 0x7f68496a3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f684973770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7f68496ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f68496a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f68496a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3744
+unknown function (ip: 0x7f68496a3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f684973770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7f68496ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f68496a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f68496a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7f68496ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f68496a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f68496a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7f68496ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f68496a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f68496a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7f68496ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f68496a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f68496a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7f68496ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f68496a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f68496a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7f68496ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f68496a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f68496a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7f68496ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f68496a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f68496a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7f68496ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f68496a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f68496a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+#wait#392 at ./condition.jl:141
+wait at ./condition.jl:136 [inlined]
+_trywait at ./asyncevent.jl:186
+profile_printing_listener at ./Base.jl:335
+#start_profile_listener##0 at ./Base.jl:355
+jfptr_YY.start_profile_listenerYY.YY.0_10816.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+jl_is_layout_opaque at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:1438 [inlined]
+jl_datatype_layout at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:1446 [inlined]
+jl_decode_value_any at /cache/build/linux-amdci5-3/julialang/julia-ci/src/ircode.c:754 [inlined]
+jl_decode_value at /cache/build/linux-amdci5-3/julialang/julia-ci/src/ircode.c:950
+jl_decode_value_expr at /cache/build/linux-amdci5-3/julialang/julia-ci/src/ircode.c:683 [inlined]
+jl_decode_value at /cache/build/linux-amdci5-3/julialang/julia-ci/src/ircode.c:843
+ijl_uncompress_ir at /cache/build/linux-amdci5-3/julialang/julia-ci/src/ircode.c:1164
+retrieve_code_info at ./../usr/share/julia/Compiler/src/utilities.jl:128
+InferenceState at ./../usr/share/julia/Compiler/src/inferencestate.jl:603 [inlined]
+InferenceState at ./../usr/share/julia/Compiler/src/inferencestate.jl:608 [inlined]
+const_prop_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:1440
+abstract_call_method_with_const_args at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:942
+abstract_call_method_with_const_args at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:910 [inlined]
+handle1 at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:201
+infercalls at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:275
+abstract_call_gf_by_type at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:361
+abstract_call_known at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:2971
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3077
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3070 [inlined]
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3230
+abstract_eval_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3248 [inlined]
+abstract_eval_statement_expr at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3604
+abstract_eval_basic_statement at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3998 [inlined]
+abstract_eval_basic_statement at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3955 [inlined]
+typeinf_local at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:4504
+jfptr_typeinf_local_84577.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+typeinf at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:4665
+typeinf_ext at ./../usr/share/julia/Compiler/src/typeinfer.jl:1501
+typeinf_ext_toplevel at ./../usr/share/julia/Compiler/src/typeinfer.jl:1728 [inlined]
+typeinf_ext_toplevel at ./../usr/share/julia/Compiler/src/typeinfer.jl:1737
+jfptr_typeinf_ext_toplevel_88497.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+jl_type_infer at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:480
+jl_compile_method_internal at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:3727
+_jl_invoke at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:4201 [inlined]
+ijl_apply_generic at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:4410
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+ijl_atexit_hook at /cache/build/linux-amdci5-3/julialang/julia-ci/src/init.c:269
+unknown function (ip: 0x7f684982c055) at /usr/lib/x86_64-linux-gnu/libffi.so.8
+unknown function (ip: 0x7f6849827d15) at /usr/lib/x86_64-linux-gnu/libffi.so.8
+ffi_call at /usr/lib/x86_64-linux-gnu/libffi.so.8 (unknown line)
+unknown function (ip: 0x7f68495f1cbe) at /usr/lib/python3.12/lib-dynload/_ctypes.cpython-312-x86_64-linux-gnu.so
+unknown function (ip: 0x7f68495e62ae) at /usr/lib/python3.12/lib-dynload/_ctypes.cpython-312-x86_64-linux-gnu.so
+_PyObject_MakeTpCall at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+_PyEval_EvalFrameDefault at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: 0x6e2312) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+Py_FinalizeEx at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+Py_Exit at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: 0x6b542c) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+unknown function (ip: 0x6b529b) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+PyRun_SimpleStringFlags at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+Py_RunMain at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+Py_BytesMain at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: 0x7f684962a600) at /usr/lib/x86_64-linux-gnu/libc.so.6
+__libc_start_main at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+_start at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: (nil)) at (unknown file)
+Allocations: 681139712 (Pool: 681137440; Big: 2272); GC: 818
+
+[853490] signal 15: Terminated
+in expression starting at none:0
+unknown function (ip: 0x7d62262ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d62262a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d62262a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d62262ac7e7) at /usr/lib/x86_64-linux-gnu/libc.so.6
+uv__sem_wait at /workspace/srcdir/libuv/src/unix/thread.c:647 [inlined]
+uv_sem_wait at /workspace/srcdir/libuv/src/unix/thread.c:703
+jl_concurrent_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3784
+unknown function (ip: 0x7d62262a3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d622633770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7d62262ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d62262a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d62262a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3744
+unknown function (ip: 0x7d62262a3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d622633770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7d62262ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d62262a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d62262a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3744
+unknown function (ip: 0x7d62262a3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d622633770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7d62262ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d62262a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d62262a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3744
+unknown function (ip: 0x7d62262a3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d622633770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7d62262ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d62262a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d62262a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7d62262ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d62262a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d62262a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7d62262ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d62262a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d62262a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7d62262ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d62262a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d62262a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7d62262ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d62262a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d62262a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7d62262ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d62262a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d62262a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7d62262ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d62262a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d62262a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7d62262ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d62262a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7d62262a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+#wait#392 at ./condition.jl:141
+wait at ./condition.jl:136 [inlined]
+_trywait at ./asyncevent.jl:186
+profile_printing_listener at ./Base.jl:335
+#start_profile_listener##0 at ./Base.jl:355
+jfptr_YY.start_profile_listenerYY.YY.0_10816.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+subtype_unionall at /cache/build/linux-amdci5-3/julialang/julia-ci/src/subtype.c:1036
+subtype at /cache/build/linux-amdci5-3/julialang/julia-ci/src/subtype.c:1570
+subtype_unionall at /cache/build/linux-amdci5-3/julialang/julia-ci/src/subtype.c:1021
+subtype at /cache/build/linux-amdci5-3/julialang/julia-ci/src/subtype.c:1570
+exists_subtype at /cache/build/linux-amdci5-3/julialang/julia-ci/src/subtype.c:1869 [inlined]
+forall_exists_subtype at /cache/build/linux-amdci5-3/julialang/julia-ci/src/subtype.c:1898
+ijl_subtype_env at /cache/build/linux-amdci5-3/julialang/julia-ci/src/subtype.c:2357
+jl_f_issubtype at /cache/build/linux-amdci5-3/julialang/julia-ci/src/builtins.c:586
+const_prop_function_heuristic at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:1269
+maybe_get_const_prop_profitable at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:1142
+abstract_call_method_with_const_args at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:928
+abstract_call_method_with_const_args at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:910 [inlined]
+handle1 at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:201
+infercalls at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:275
+abstract_call_gf_by_type at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:361
+abstract_call_known at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:2971
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3077
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3070 [inlined]
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3230
+abstract_eval_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3248 [inlined]
+abstract_eval_statement_expr at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3604
+abstract_eval_basic_statement at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3998 [inlined]
+abstract_eval_basic_statement at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3955 [inlined]
+typeinf_local at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:4504
+jfptr_typeinf_local_84577.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+typeinf at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:4665
+typeinf_ext at ./../usr/share/julia/Compiler/src/typeinfer.jl:1501
+typeinf_ext_toplevel at ./../usr/share/julia/Compiler/src/typeinfer.jl:1728 [inlined]
+typeinf_ext_toplevel at ./../usr/share/julia/Compiler/src/typeinfer.jl:1737
+jfptr_typeinf_ext_toplevel_88497.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+jl_type_infer at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:480
+jl_compile_method_internal at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:3727
+_jl_invoke at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:4201 [inlined]
+ijl_apply_generic at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:4410
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+ijl_atexit_hook at /cache/build/linux-amdci5-3/julialang/julia-ci/src/init.c:269
+unknown function (ip: 0x7d622560e055) at /usr/lib/x86_64-linux-gnu/libffi.so.8
+unknown function (ip: 0x7d6225609d15) at /usr/lib/x86_64-linux-gnu/libffi.so.8
+ffi_call at /usr/lib/x86_64-linux-gnu/libffi.so.8 (unknown line)
+unknown function (ip: 0x7d62258b0cbe) at /usr/lib/python3.12/lib-dynload/_ctypes.cpython-312-x86_64-linux-gnu.so
+unknown function (ip: 0x7d62258a52ae) at /usr/lib/python3.12/lib-dynload/_ctypes.cpython-312-x86_64-linux-gnu.so
+_PyObject_MakeTpCall at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+_PyEval_EvalFrameDefault at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: 0x6e2312) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+Py_FinalizeEx at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+Py_Exit at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: 0x6b542c) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+unknown function (ip: 0x6b529b) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+PyRun_SimpleStringFlags at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+Py_RunMain at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+Py_BytesMain at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: 0x7d622622a600) at /usr/lib/x86_64-linux-gnu/libc.so.6
+__libc_start_main at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+_start at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: (nil)) at (unknown file)
+Allocations: 109663905 (Pool: 109663371; Big: 534); GC: 141
+
+Stage 2, units=False, budget=10000
+                  score  solved  complexity  seconds  runs
+setting rule                                              
+15      accuracy -2.241    15.0        16.0    1.866    40
+        best     -2.194    15.0         9.0    1.866    40
+19      accuracy -1.939    10.0        21.0    1.677    40
+7       accuracy -1.914    12.5        16.0    1.662    40
+19      best     -1.902    10.0        14.0    1.677    40
+15      score    -1.885    12.5         6.0    1.866    40
+7       best     -1.878    12.5         9.0    1.662    40
+        score    -1.754    12.5         7.0    1.662    40
+19      score    -1.556    10.0         6.0    1.677    40
+0       accuracy -1.403     7.5        19.0    3.236    40
+        best     -1.356     7.5         8.0    3.236    40
+        score    -1.247     7.5         5.0    3.236    40
+
+Stage 2, units=False, budget=100000
+                  score  solved  complexity  seconds  runs
+setting rule                                              
+15      accuracy -5.103    45.0        17.0    9.537    40
+        best     -5.065    45.0        13.0    9.537    40
+        score    -4.656    40.0         9.0    9.537    40
+0       best     -3.465    25.0        19.0   11.538    40
+        accuracy -3.435    25.0        25.0   11.538    40
+7       accuracy -3.423    25.0        17.0   12.352    40
+        best     -3.378    25.0        11.5   12.352    40
+19      best     -3.318    22.5        17.5   13.300    40
+        accuracy -3.275    22.5        24.5   13.300    40
+7       score    -3.099    22.5         9.0   12.352    40
+0       score    -2.968    22.5         9.0   11.538    40
+19      score    -2.873    20.0         9.0   13.300    40
+
+Stage 2, units=False, both budgets
+                  score  solved  complexity  seconds  runs
+setting rule                                              
+15      accuracy -3.672   30.00        17.0    4.181    80
+        best     -3.629   30.00        12.0    4.181    80
+        score    -3.271   26.25         7.0    4.181    80
+7       accuracy -2.668   18.75        16.5    4.734    80
+        best     -2.628   18.75        10.5    4.734    80
+19      best     -2.610   16.25        16.0    5.668    80
+        accuracy -2.607   16.25        22.5    5.668    80
+7       score    -2.427   17.50         8.0    4.734    80
+0       accuracy -2.419   16.25        22.0    7.230    80
+        best     -2.411   16.25        13.0    7.230    80
+19      score    -2.215   15.00         7.0    5.668    80
+0       score    -2.108   15.00         7.0    7.230    80
+
+Stage 1, units=True
+                  score  solved  complexity  seconds  runs
+setting rule                                              
+15      accuracy -2.332    20.0        13.5    1.581    20
+        best     -2.236    20.0         5.0    1.581    20
+24      accuracy -2.190    15.0        15.0    2.506    20
+15      score    -2.080    20.0         3.0    1.581    20
+24      best     -2.074    15.0         6.0    2.506    20
+6       accuracy -1.992    15.0         5.0    1.680    20
+24      score    -1.892    15.0         4.5    2.506    20
+7       accuracy -1.702    15.0         8.0    0.700    20
+        best     -1.648    15.0         5.0    0.700    20
+12      accuracy -1.599    10.0        13.0    1.886    20
+27      accuracy -1.563    10.0         9.0   10.821    20
+9       accuracy -1.558    10.0        11.0    1.555    20
+2       accuracy -1.546    10.0         6.5    2.488    20
+26      accuracy -1.525    10.0         7.5    1.078    20
+8       accuracy -1.516    10.0        10.5    1.485    20
+3       accuracy -1.507    10.0        14.0    0.835    20
+16      accuracy -1.490    10.0         8.5    1.142    20
+25      accuracy -1.489    10.0        10.0    1.098    20
+26      best     -1.477    10.0         5.0    1.078    20
+12      best     -1.473    10.0         5.0    1.886    20
+9       best     -1.472    10.0         5.0    1.555    20
+20      accuracy -1.457    10.0         5.5    0.567    20
+8       best     -1.438    10.0         3.5    1.485    20
+16      best     -1.424    10.0         5.0    1.142    20
+2       best     -1.414    10.0         3.0    2.488    20
+25      best     -1.413    10.0         5.0    1.098    20
+12      score    -1.408    10.0         3.0    1.886    20
+20      best     -1.403    10.0         3.5    0.567    20
+2       score    -1.402    10.0         3.0    2.488    20
+3       best     -1.400    10.0         5.0    0.835    20
+6       best     -1.384    10.0         3.5    1.680    20
+9       score    -1.344    10.0         3.0    1.555    20
+6       score    -1.321    10.0         3.0    1.680    20
+25      score    -1.312    10.0         3.0    1.098    20
+7       score    -1.304    10.0         3.0    0.700    20
+20      score    -1.301    10.0         3.0    0.567    20
+26      score    -1.292    10.0         3.0    1.078    20
+8       score    -1.272    10.0         3.0    1.485    20
+16      score    -1.267    10.0         3.0    1.142    20
+3       score    -1.221    10.0         3.0    0.835    20
+17      accuracy -1.117     5.0        11.5    3.752    20
+13      accuracy -1.040    10.0         8.0    3.440    20
+18      accuracy -1.026     5.0        10.5    4.580    20
+19      accuracy -1.026     5.0        17.5    1.388    20
+29      accuracy -1.012     5.0        15.0    2.149    20
+23      accuracy -1.010     5.0        11.5    1.497    20
+14      accuracy -0.986     5.0         7.5    2.197    20
+4       accuracy -0.965     5.0         7.0    3.860    20
+0       accuracy -0.964     5.0        15.5    1.101    20
+22      accuracy -0.930     5.0        12.0    3.009    20
+10      accuracy -0.917     5.0         5.0    3.028    20
+17      best     -0.916     5.0         4.0    3.752    20
+0       best     -0.898     5.0         5.0    1.101    20
+5       accuracy -0.898     5.0         7.5    5.008    20
+19      best     -0.890     5.0         5.0    1.388    20
+27      best     -0.885     5.0         4.5   10.821    20
+29      best     -0.884     5.0         5.0    2.149    20
+14      best     -0.877     5.0         3.5    2.197    20
+18      best     -0.871     5.0         4.0    4.580    20
+5       best     -0.858     5.0         5.0    5.008    20
+10      best     -0.850     5.0         3.5    3.028    20
+27      score    -0.847     5.0         3.5   10.821    20
+13      best     -0.839     5.0         3.0    3.440    20
+29      score    -0.834     5.0         3.5    2.149    20
+10      score    -0.830     5.0         3.0    3.028    20
+22      best     -0.826     5.0         3.0    3.009    20
+14      score    -0.825     5.0         3.0    2.197    20
+17      score    -0.799     5.0         3.0    3.752    20
+5       score    -0.797     5.0         4.0    5.008    20
+23      best     -0.783     5.0         3.5    1.497    20
+1       accuracy -0.782     5.0         7.0    3.407    20
+18      score    -0.782     5.0         3.0    4.580    20
+13      score    -0.779     5.0         3.0    3.440    20
+23      score    -0.765     5.0         3.0    1.497    20
+0       score    -0.760     5.0         3.5    1.101    20
+4       best     -0.746     5.0         3.0    3.860    20
+        score    -0.724     5.0         3.0    3.860    20
+1       best     -0.682     5.0         3.0    3.407    20
+19      score    -0.668     5.0         3.0    1.388    20
+1       score    -0.659     5.0         3.0    3.407    20
+22      score    -0.606     5.0         3.0    3.009    20
+21      accuracy -0.577     5.0         7.0    2.510    20
+11      accuracy -0.487     5.0        18.0    5.304    20
+21      best     -0.476     5.0         3.0    2.510    20
+        score    -0.466     5.0         3.0    2.510    20
+28      accuracy -0.454     0.0        12.5    4.043    20
+30      accuracy -0.441     0.0        21.5    4.738    20
+        best     -0.358     0.0         5.0    4.738    20
+31      accuracy -0.304     0.0        11.0    6.398    20
+28      best     -0.253     0.0         3.0    4.043    20
+        score    -0.230     0.0         3.0    4.043    20
+31      best     -0.218     0.0         3.0    6.398    20
+        score    -0.197     0.0         3.0    6.398    20
+11      best     -0.166     0.0         5.0    5.304    20
+        score    -0.136     0.0         4.5    5.304    20
+30      score    -0.124     0.0         3.0    4.738    20
+320 of 320 runs to do
+
+[853976] signal 15: Terminated
+in expression starting at none:0
+unknown function (ip: 0x7148884ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7148884a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7148884a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7148884ac7e7) at /usr/lib/x86_64-linux-gnu/libc.so.6
+uv__sem_wait at /workspace/srcdir/libuv/src/unix/thread.c:647 [inlined]
+uv_sem_wait at /workspace/srcdir/libuv/src/unix/thread.c:703
+jl_concurrent_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3784
+unknown function (ip: 0x7148884a3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x71488853770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7148884ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7148884a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7148884a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3744
+unknown function (ip: 0x7148884a3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x71488853770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7148884ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7148884a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7148884a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3744
+unknown function (ip: 0x7148884a3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x71488853770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7148884ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7148884a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7148884a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3744
+unknown function (ip: 0x7148884a3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x71488853770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7148884ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7148884a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7148884a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7148884ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7148884a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7148884a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7148884ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7148884a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7148884a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7148884ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7148884a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7148884a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7148884ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7148884a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7148884a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7148884ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7148884a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7148884a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7148884ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7148884a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7148884a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7148884ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7148884a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7148884a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+#wait#392 at ./condition.jl:141
+wait at ./condition.jl:136 [inlined]
+_trywait at ./asyncevent.jl:186
+profile_printing_listener at ./Base.jl:335
+#start_profile_listener##0 at ./Base.jl:355
+jfptr_YY.start_profile_listenerYY.YY.0_10816.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+jl_method_compiled_callptr at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:3382 [inlined]
+_jl_invoke at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:4191 [inlined]
+ijl_apply_generic at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:4410
+const_prop_function_heuristic at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:1290
+maybe_get_const_prop_profitable at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:1142
+abstract_call_method_with_const_args at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:928
+abstract_call_method_with_const_args at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:910 [inlined]
+handle1 at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:201
+infercalls at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:275
+abstract_call_gf_by_type at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:361
+abstract_call_known at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:2971
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3077
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3070 [inlined]
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3230
+abstract_eval_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3248 [inlined]
+abstract_eval_statement_expr at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3604
+abstract_eval_basic_statement at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3998 [inlined]
+abstract_eval_basic_statement at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3955 [inlined]
+typeinf_local at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:4504
+jfptr_typeinf_local_84577.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+typeinf at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:4665
+typeinf_ext at ./../usr/share/julia/Compiler/src/typeinfer.jl:1501
+typeinf_ext_toplevel at ./../usr/share/julia/Compiler/src/typeinfer.jl:1728 [inlined]
+typeinf_ext_toplevel at ./../usr/share/julia/Compiler/src/typeinfer.jl:1737
+jfptr_typeinf_ext_toplevel_88497.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+jl_type_infer at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:480
+jl_compile_method_internal at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:3727
+_jl_invoke at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:4201 [inlined]
+ijl_apply_generic at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:4410
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+ijl_atexit_hook at /cache/build/linux-amdci5-3/julialang/julia-ci/src/init.c:269
+unknown function (ip: 0x71488862f055) at /usr/lib/x86_64-linux-gnu/libffi.so.8
+unknown function (ip: 0x71488862ad15) at /usr/lib/x86_64-linux-gnu/libffi.so.8
+ffi_call at /usr/lib/x86_64-linux-gnu/libffi.so.8 (unknown line)
+unknown function (ip: 0x7148883f1cbe) at /usr/lib/python3.12/lib-dynload/_ctypes.cpython-312-x86_64-linux-gnu.so
+unknown function (ip: 0x7148883e62ae) at /usr/lib/python3.12/lib-dynload/_ctypes.cpython-312-x86_64-linux-gnu.so
+_PyObject_MakeTpCall at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+_PyEval_EvalFrameDefault at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: 0x6e2312) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+Py_FinalizeEx at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+Py_Exit at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: 0x6b542c) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+unknown function (ip: 0x6b529b) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+PyRun_SimpleStringFlags at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+Py_RunMain at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+Py_BytesMain at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: 0x71488842a600) at /usr/lib/x86_64-linux-gnu/libc.so.6
+__libc_start_main at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+_start at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: (nil)) at (unknown file)
+Allocations: 145048930 (Pool: 145047285; Big: 1645); GC: 192
+
+[854624] signal 15: Terminated
+in expression starting at none:0
+unknown function (ip: 0x7fc049cac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7fc049ca03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7fc049ca07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7fc049cac7e7) at /usr/lib/x86_64-linux-gnu/libc.so.6
+uv__sem_wait at /workspace/srcdir/libuv/src/unix/thread.c:647 [inlined]
+uv_sem_wait at /workspace/srcdir/libuv/src/unix/thread.c:703
+jl_concurrent_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3784
+unknown function (ip: 0x7fc049ca3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7fc049d3770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7fc049cac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7fc049ca03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7fc049ca07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3744
+unknown function (ip: 0x7fc049ca3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7fc049d3770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7fc049cac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7fc049ca03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7fc049ca07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3744
+unknown function (ip: 0x7fc049ca3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7fc049d3770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7fc049cac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7fc049ca03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7fc049ca07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3744
+unknown function (ip: 0x7fc049ca3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7fc049d3770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7fc049cac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7fc049ca03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7fc049ca07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7fc049cac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7fc049ca03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7fc049ca07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7fc049cac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7fc049ca03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7fc049ca07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7fc049cac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7fc049ca03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7fc049ca07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7fc049cac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7fc049ca03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7fc049ca07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7fc049cac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7fc049ca03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7fc049ca07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7fc049cac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7fc049ca03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7fc049ca07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7fc049cac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7fc049ca03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7fc049ca07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+#wait#392 at ./condition.jl:141
+wait at ./condition.jl:136 [inlined]
+_trywait at ./asyncevent.jl:186
+profile_printing_listener at ./Base.jl:335
+#start_profile_listener##0 at ./Base.jl:355
+jfptr_YY.start_profile_listenerYY.YY.0_10816.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+scan_specified_partitions at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3842
+scan_leaf_partitions at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3866 [inlined]
+abstract_load_all_consistent_leaf_partitions at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3881 [inlined]
+abstract_eval_globalref_type at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3752 [inlined]
+argextype at ./../usr/share/julia/Compiler/src/optimize.jl:532
+argextype at ./../usr/share/julia/Compiler/src/optimize.jl:497 [inlined]
+argextype at ./../usr/share/julia/Compiler/src/optimize.jl:496 [inlined]
+is_known_call at ./../usr/share/julia/Compiler/src/ssair/passes.jl:5
+sroa_pass! at ./../usr/share/julia/Compiler/src/ssair/passes.jl:1406
+run_passes_ipo_safe at ./../usr/share/julia/Compiler/src/optimize.jl:1049
+run_passes_ipo_safe at ./../usr/share/julia/Compiler/src/optimize.jl:1062 [inlined]
+optimize at ./../usr/share/julia/Compiler/src/optimize.jl:1035
+jfptr_optimize_86338.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+finish_nocycle at ./../usr/share/julia/Compiler/src/typeinfer.jl:233
+jfptr_finish_nocycle_87284.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+typeinf at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:4672
+const_prop_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:1446
+abstract_call_method_with_const_args at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:942
+abstract_call_method_with_const_args at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:910 [inlined]
+handle1 at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:201
+infercalls at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:275
+abstract_call_gf_by_type at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:361
+abstract_call_known at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:2971
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3077
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3070 [inlined]
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3230
+abstract_eval_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3248 [inlined]
+abstract_eval_statement_expr at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3604
+abstract_eval_basic_statement at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3998 [inlined]
+abstract_eval_basic_statement at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3955 [inlined]
+typeinf_local at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:4504
+jfptr_typeinf_local_84577.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+typeinf at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:4665
+typeinf_ext at ./../usr/share/julia/Compiler/src/typeinfer.jl:1501
+typeinf_ext_toplevel at ./../usr/share/julia/Compiler/src/typeinfer.jl:1728 [inlined]
+typeinf_ext_toplevel at ./../usr/share/julia/Compiler/src/typeinfer.jl:1737
+jfptr_typeinf_ext_toplevel_88497.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+jl_type_infer at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:480
+jl_compile_method_internal at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:3727
+_jl_invoke at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:4201 [inlined]
+ijl_apply_generic at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:4410
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+ijl_atexit_hook at /cache/build/linux-amdci5-3/julialang/julia-ci/src/init.c:269
+unknown function (ip: 0x7fc049e78055) at /usr/lib/x86_64-linux-gnu/libffi.so.8
+unknown function (ip: 0x7fc049e73d15) at /usr/lib/x86_64-linux-gnu/libffi.so.8
+ffi_call at /usr/lib/x86_64-linux-gnu/libffi.so.8 (unknown line)
+unknown function (ip: 0x7fc049bf1cbe) at /usr/lib/python3.12/lib-dynload/_ctypes.cpython-312-x86_64-linux-gnu.so
+unknown function (ip: 0x7fc049be62ae) at /usr/lib/python3.12/lib-dynload/_ctypes.cpython-312-x86_64-linux-gnu.so
+_PyObject_MakeTpCall at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+_PyEval_EvalFrameDefault at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: 0x6e2312) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+Py_FinalizeEx at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+Py_Exit at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: 0x6b542c) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+unknown function (ip: 0x6b529b) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+PyRun_SimpleStringFlags at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+Py_RunMain at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+Py_BytesMain at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: 0x7fc049c2a600) at /usr/lib/x86_64-linux-gnu/libc.so.6
+__libc_start_main at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+_start at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: (nil)) at (unknown file)
+Allocations: 1027742363 (Pool: 1027740649; Big: 1714); GC: 762
+
+[858112] signal 15: Terminated
+in expression starting at none:0
+unknown function (ip: 0x7dd0688ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7dd0688a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7dd0688a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7dd0688ac7e7) at /usr/lib/x86_64-linux-gnu/libc.so.6
+uv__sem_wait at /workspace/srcdir/libuv/src/unix/thread.c:647 [inlined]
+uv_sem_wait at /workspace/srcdir/libuv/src/unix/thread.c:703
+jl_concurrent_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3784
+unknown function (ip: 0x7dd0688a3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7dd06893770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7dd0688ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7dd0688a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7dd0688a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3744
+unknown function (ip: 0x7dd0688a3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7dd06893770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7dd0688ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7dd0688a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7dd0688a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3744
+unknown function (ip: 0x7dd0688a3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7dd06893770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7dd0688ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7dd0688a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7dd0688a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gc-stock.c:3744
+unknown function (ip: 0x7dd0688a3ed9) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7dd06893770b) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7dd0688ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7dd0688a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7dd0688a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7dd0688ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7dd0688a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7dd0688a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7dd0688ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7dd0688a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7dd0688a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7dd0688ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7dd0688a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7dd0688a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7dd0688ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7dd0688a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7dd0688a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7dd0688ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7dd0688a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7dd0688a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7dd0688ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7dd0688a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7dd0688a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+wait_forever at ./task.jl:1196
+jfptr_wait_forever_33189.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7dd0688ac8e0) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7dd0688a03eb) at /usr/lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7dd0688a07c6) at /usr/lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/linux-amdci5-3/julialang/julia-ci/src/scheduler.c:630
+wait at ./task.jl:1297
+#wait#392 at ./condition.jl:141
+wait at ./condition.jl:136 [inlined]
+_trywait at ./asyncevent.jl:186
+profile_printing_listener at ./Base.jl:335
+#start_profile_listener##0 at ./Base.jl:355
+jfptr_YY.start_profile_listenerYY.YY.0_10816.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /cache/build/linux-amdci5-3/julialang/julia-ci/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+copy at ./../usr/share/julia/Compiler/src/ssair/ir.jl:447
+retrieve_ir_for_inlining at ./../usr/share/julia/Compiler/src/ssair/inlining.jl:972 [inlined]
+retrieve_ir_for_inlining at ./../usr/share/julia/Compiler/src/ssair/inlining.jl:985
+jfptr_retrieve_ir_for_inlining_87739.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+resolve_todo at ./../usr/share/julia/Compiler/src/ssair/inlining.jl:875
+#handle_const_prop_result!#209 at ./../usr/share/julia/Compiler/src/ssair/inlining.jl:1454
+handle_const_prop_result! at ./../usr/share/julia/Compiler/src/ssair/inlining.jl:1447 [inlined]
+#handle_any_const_result!#203 at ./../usr/share/julia/Compiler/src/ssair/inlining.jl:1330
+handle_any_const_result! at ./../usr/share/julia/Compiler/src/ssair/inlining.jl:1321 [inlined]
+compute_inlining_cases at ./../usr/share/julia/Compiler/src/ssair/inlining.jl:1393
+handle_call! at ./../usr/share/julia/Compiler/src/ssair/inlining.jl:1425 [inlined]
+assemble_inline_todo! at ./../usr/share/julia/Compiler/src/ssair/inlining.jl:1676
+ssa_inlining_pass! at ./../usr/share/julia/Compiler/src/ssair/inlining.jl:76 [inlined]
+run_passes_ipo_safe at ./../usr/share/julia/Compiler/src/optimize.jl:1049
+run_passes_ipo_safe at ./../usr/share/julia/Compiler/src/optimize.jl:1062 [inlined]
+optimize at ./../usr/share/julia/Compiler/src/optimize.jl:1035
+jfptr_optimize_86338.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+finish_nocycle at ./../usr/share/julia/Compiler/src/typeinfer.jl:233
+jfptr_finish_nocycle_87284.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+typeinf at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:4672
+const_prop_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:1446
+abstract_call_method_with_const_args at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:942
+abstract_call_method_with_const_args at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:910 [inlined]
+handle1 at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:201
+infercalls at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:275
+abstract_call_gf_by_type at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:361
+abstract_call_known at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:2971
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3077
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3070 [inlined]
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3230
+abstract_eval_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3248 [inlined]
+abstract_eval_statement_expr at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3604
+abstract_eval_basic_statement at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3998 [inlined]
+abstract_eval_basic_statement at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3955 [inlined]
+typeinf_local at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:4504
+jfptr_typeinf_local_84577.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+typeinf at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:4665
+const_prop_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:1446
+abstract_call_method_with_const_args at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:942
+abstract_call_method_with_const_args at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:910 [inlined]
+handle1 at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:201
+infercalls at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:275
+abstract_call_gf_by_type at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:361
+abstract_call_known at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:2971
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3077
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3070 [inlined]
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3230
+abstract_eval_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3248 [inlined]
+abstract_eval_statement_expr at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3604
+abstract_eval_basic_statement at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3998 [inlined]
+abstract_eval_basic_statement at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3955 [inlined]
+typeinf_local at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:4504
+jfptr_typeinf_local_84577.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+typeinf at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:4665
+const_prop_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:1446
+abstract_call_method_with_const_args at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:942
+abstract_call_method_with_const_args at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:910 [inlined]
+handle1 at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:201
+infercalls at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:275
+abstract_call_gf_by_type at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:361
+abstract_call_known at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:2971
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3077
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3070 [inlined]
+abstract_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3230
+abstract_eval_call at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3248 [inlined]
+abstract_eval_statement_expr at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3604
+abstract_eval_basic_statement at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3998 [inlined]
+abstract_eval_basic_statement at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:3955 [inlined]
+typeinf_local at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:4504
+jfptr_typeinf_local_84577.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+typeinf at ./../usr/share/julia/Compiler/src/abstractinterpretation.jl:4665
+typeinf_ext at ./../usr/share/julia/Compiler/src/typeinfer.jl:1501
+typeinf_ext_toplevel at ./../usr/share/julia/Compiler/src/typeinfer.jl:1728 [inlined]
+typeinf_ext_toplevel at ./../usr/share/julia/Compiler/src/typeinfer.jl:1737
+jfptr_typeinf_ext_toplevel_88497.1 at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/julia_env/pyjuliapkg/install/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+jl_type_infer at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:480
+jl_compile_method_internal at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:3727
+_jl_invoke at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:4201 [inlined]
+ijl_apply_generic at /cache/build/linux-amdci5-3/julialang/julia-ci/src/gf.c:4410
+jl_apply at /cache/build/linux-amdci5-3/julialang/julia-ci/src/julia.h:2319 [inlined]
+ijl_atexit_hook at /cache/build/linux-amdci5-3/julialang/julia-ci/src/init.c:269
+unknown function (ip: 0x7dd068a2c055) at /usr/lib/x86_64-linux-gnu/libffi.so.8
+unknown function (ip: 0x7dd068a27d15) at /usr/lib/x86_64-linux-gnu/libffi.so.8
+ffi_call at /usr/lib/x86_64-linux-gnu/libffi.so.8 (unknown line)
+unknown function (ip: 0x7dd067ef1cbe) at /usr/lib/python3.12/lib-dynload/_ctypes.cpython-312-x86_64-linux-gnu.so
+unknown function (ip: 0x7dd067ee62ae) at /usr/lib/python3.12/lib-dynload/_ctypes.cpython-312-x86_64-linux-gnu.so
+_PyObject_MakeTpCall at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+_PyEval_EvalFrameDefault at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: 0x6e2312) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+Py_FinalizeEx at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+Py_Exit at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: 0x6b542c) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+unknown function (ip: 0x6b529b) at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python
+PyRun_SimpleStringFlags at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+Py_RunMain at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+Py_BytesMain at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: 0x7dd06882a600) at /usr/lib/x86_64-linux-gnu/libc.so.6
+__libc_start_main at /usr/lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+_start at /home/dmk/symbolic-equation-discovery4/symbolic-equation-discovery/.venv/bin/python (unknown line)
+unknown function (ip: (nil)) at (unknown file)
+Allocations: 185221064 (Pool: 185220461; Big: 603); GC: 143
+
+Stage 2, units=True, budget=10000
+                  score  solved  complexity  seconds  runs
+setting rule                                              
+15      accuracy -1.684    10.0        13.0    1.014    40
+        best     -1.552    10.0         5.0    1.014    40
+6       accuracy -1.501    10.0         7.0    1.938    40
+0       accuracy -1.425    10.0        18.0    2.866    40
+15      score    -1.358    10.0         3.0    1.014    40
+0       best     -1.356    10.0         4.0    2.866    40
+24      accuracy -1.297     7.5        14.5    2.313    40
+0       score    -1.273    10.0         4.0    2.866    40
+6       best     -1.144     7.5         4.0    1.938    40
+        score    -1.015     7.5         3.0    1.938    40
+24      best     -0.848     5.0         3.0    2.313    40
+        score    -0.719     5.0         3.0    2.313    40
+
+Stage 2, units=True, budget=100000
+                  score  solved  complexity  seconds  runs
+setting rule                                              
+24      accuracy -3.644    30.0        14.5   10.122    40
+        best     -3.454    27.5         8.0   10.122    40
+15      accuracy -3.207    25.0        17.0    7.218    40
+        best     -3.104    25.0         7.5    7.218    40
+6       accuracy -3.032    20.0        12.5    7.908    40
+24      score    -2.977    25.0         3.0   10.122    40
+6       best     -2.936    20.0         7.0    7.908    40
+15      score    -2.543    20.0         3.0    7.218    40
+6       score    -2.476    20.0         3.0    7.908    40
+0       accuracy -2.164    15.0        18.0   11.732    40
+        best     -2.009    15.0         6.5   11.732    40
+        score    -1.635    12.5         3.0   11.732    40
+
+Stage 2, units=True, both budgets
+                  score  solved  complexity  seconds  runs
+setting rule                                              
+24      accuracy -2.470   18.75        14.5    4.544    80
+15      accuracy -2.446   17.50        13.5    2.934    80
+        best     -2.328   17.50         5.0    2.934    80
+6       accuracy -2.266   15.00        10.0    4.292    80
+24      best     -2.151   16.25         5.0    4.544    80
+6       best     -2.040   13.75         5.0    4.292    80
+15      score    -1.950   15.00         3.0    2.934    80
+24      score    -1.848   15.00         3.0    4.544    80
+0       accuracy -1.794   12.50        18.0    6.371    80
+6       score    -1.746   13.75         3.0    4.292    80
+0       best     -1.682   12.50         5.0    6.371    80
+        score    -1.454   11.25         3.0    6.371    80
+{
+  "PySR": {
+    "setting": 15,
+    "model_selection": "accuracy",
+    "populations": 1,
+    "population_size": 100,
+    "tournament_size": 5,
+    "maxsize": 20,
+    "target_iterations": 20,
+    "optimize_probability": 0.5,
+    "weight_optimize": 0.02,
+    "optimizer_nrestarts": 0,
+    "adaptive_parsimony_scaling": 20.0,
+    "parsimony": 0.0,
+    "precision": 32
+  },
+  "PySR (units)": {
+    "setting": 24,
+    "model_selection": "accuracy",
+    "populations": 4,
+    "population_size": 27,
+    "tournament_size": 15,
+    "maxsize": 30,
+    "target_iterations": 20,
+    "optimize_probability": 0.14,
+    "weight_optimize": 0.0,
+    "optimizer_nrestarts": 2,
+    "adaptive_parsimony_scaling": 1040.0,
+    "parsimony": 0.0,
+    "precision": 32,
+    "constraints": {
+      "^": [
+        -1,
+        1
+      ]
+    }
+  }
+}

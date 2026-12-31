@@ -1,0 +1,22 @@
+metric,compared_with,equations,reference_better,tied,reference_worse,rank_biserial,p,p_holm
+log_nmse,"VRC-GP, no validity handling",12,8,2,2,0.7454545454545455,0.037109375,0.185546875
+log_nmse,"VRC-GP, reject instead of repair",12,3,2,7,-0.2,0.625,1.0
+log_nmse,"VRC-GP, linear size penalty",12,9,2,1,0.7818181818181819,0.02734375,0.1640625
+log_nmse,"VRC-GP, no size penalty",12,7,2,3,0.34545454545454546,0.375,1.0
+log_nmse,"VRC-GP, L-BFGS-B constants",12,8,3,1,0.8666666666666667,0.01953125,0.13671875
+log_nmse,"VRC-GP, no constant optimization",12,4,2,6,-0.2,0.625,1.0
+log_nmse,"VRC-GP, copies allowed",12,5,2,5,0.2727272727272727,0.4921875,1.0
+log_extrapolation,"VRC-GP, no validity handling",12,6,2,4,-0.09090909090909091,0.845703125,1.0
+log_extrapolation,"VRC-GP, reject instead of repair",12,5,2,5,-0.23636363636363636,0.556640625,1.0
+log_extrapolation,"VRC-GP, linear size penalty",12,5,2,5,-0.01818181818181818,1.0,1.0
+log_extrapolation,"VRC-GP, no size penalty",12,5,2,5,-0.2,0.625,1.0
+log_extrapolation,"VRC-GP, L-BFGS-B constants",12,5,4,3,0.05555555555555555,0.9453125,1.0
+log_extrapolation,"VRC-GP, no constant optimization",12,4,2,6,-0.32727272727272727,0.388671875,1.0
+log_extrapolation,"VRC-GP, copies allowed",12,5,2,5,-0.01818181818181818,1.0,1.0
+node_count,"VRC-GP, no validity handling",12,3,1,8,-0.36363636363636365,0.3095703125,1.0
+node_count,"VRC-GP, reject instead of repair",12,5,1,6,0.015151515151515152,0.982421875,1.0
+node_count,"VRC-GP, linear size penalty",12,0,1,11,-1.0,0.0009765625,0.0068359375
+node_count,"VRC-GP, no size penalty",12,6,3,3,0.5555555555555556,0.16015625,0.9609375
+node_count,"VRC-GP, L-BFGS-B constants",12,5,2,5,-0.3090909090909091,0.4140625,1.0
+node_count,"VRC-GP, no constant optimization",12,4,1,7,-0.3484848484848485,0.33203125,1.0
+node_count,"VRC-GP, copies allowed",12,4,3,5,-0.35555555555555557,0.37890625,1.0

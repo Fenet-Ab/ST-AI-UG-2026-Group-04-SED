@@ -1,0 +1,486 @@
+{
+    "Nguyen-1": {
+        "source_equation_id": "Nguyen-1",
+        "input_variables": [
+            "X_0"
+        ],
+        "input_dimensions": {
+            "X_0": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "y",
+        "output_dimension": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "Declared benchmark convention: all mathematical inputs and outputs are dimensionless."
+    },
+    "Nguyen-2": {
+        "source_equation_id": "Nguyen-2",
+        "input_variables": [
+            "X_0"
+        ],
+        "input_dimensions": {
+            "X_0": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "y",
+        "output_dimension": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "Declared benchmark convention: all mathematical inputs and outputs are dimensionless."
+    },
+    "Nguyen-3": {
+        "source_equation_id": "Nguyen-3",
+        "input_variables": [
+            "X_0"
+        ],
+        "input_dimensions": {
+            "X_0": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "y",
+        "output_dimension": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "Declared benchmark convention: all mathematical inputs and outputs are dimensionless."
+    },
+    "Nguyen-4": {
+        "source_equation_id": "Nguyen-4",
+        "input_variables": [
+            "X_0"
+        ],
+        "input_dimensions": {
+            "X_0": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "y",
+        "output_dimension": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "Declared benchmark convention: all mathematical inputs and outputs are dimensionless."
+    },
+    "Nguyen-5": {
+        "source_equation_id": "Nguyen-5",
+        "input_variables": [
+            "X_0"
+        ],
+        "input_dimensions": {
+            "X_0": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "y",
+        "output_dimension": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "Declared benchmark convention: all mathematical inputs and outputs are dimensionless."
+    },
+    "Nguyen-6": {
+        "source_equation_id": "Nguyen-6",
+        "input_variables": [
+            "X_0"
+        ],
+        "input_dimensions": {
+            "X_0": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "y",
+        "output_dimension": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "Declared benchmark convention: all mathematical inputs and outputs are dimensionless."
+    },
+    "Nguyen-7": {
+        "source_equation_id": "Nguyen-7",
+        "input_variables": [
+            "X_0"
+        ],
+        "input_dimensions": {
+            "X_0": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "y",
+        "output_dimension": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "Declared benchmark convention: all mathematical inputs and outputs are dimensionless."
+    },
+    "Nguyen-8": {
+        "source_equation_id": "Nguyen-8",
+        "input_variables": [
+            "X_0"
+        ],
+        "input_dimensions": {
+            "X_0": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "y",
+        "output_dimension": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "Declared benchmark convention: all mathematical inputs and outputs are dimensionless."
+    },
+    "Nguyen-9": {
+        "source_equation_id": "Nguyen-9",
+        "input_variables": [
+            "X_0",
+            "X_1"
+        ],
+        "input_dimensions": {
+            "X_0": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "X_1": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "y",
+        "output_dimension": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "Declared benchmark convention: all mathematical inputs and outputs are dimensionless."
+    },
+    "Nguyen-10": {
+        "source_equation_id": "Nguyen-10",
+        "input_variables": [
+            "X_0",
+            "X_1"
+        ],
+        "input_dimensions": {
+            "X_0": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "X_1": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "y",
+        "output_dimension": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "Declared benchmark convention: all mathematical inputs and outputs are dimensionless."
+    },
+    "Nguyen-11": {
+        "source_equation_id": "Nguyen-11",
+        "input_variables": [
+            "X_0",
+            "X_1"
+        ],
+        "input_dimensions": {
+            "X_0": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "X_1": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "y",
+        "output_dimension": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "Declared benchmark convention: all mathematical inputs and outputs are dimensionless."
+    },
+    "Nguyen-12": {
+        "source_equation_id": "Nguyen-12",
+        "input_variables": [
+            "X_0",
+            "X_1"
+        ],
+        "input_dimensions": {
+            "X_0": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "X_1": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ]
+        },
+        "output_variable": "y",
+        "output_dimension": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+        ],
+        "dimension_order": [
+            "L",
+            "M",
+            "T",
+            "I",
+            "Theta",
+            "N",
+            "J"
+        ],
+        "dimension_source": "Declared benchmark convention: all mathematical inputs and outputs are dimensionless."
+    }
+}
