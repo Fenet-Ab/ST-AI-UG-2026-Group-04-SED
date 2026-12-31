@@ -1,6 +1,7 @@
-"""Shared data loader for Feynman and Nguyen symbolic equation benchmarks."""
+"""Shared data loader for the Feynman, Nguyen and SRBench benchmarks."""
 
 import hashlib
+import json
 from pathlib import Path
 
 import numpy as np
@@ -11,7 +12,14 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DATA_DIRS = {
     "feynman": PROJECT_ROOT / "data" / "splits" / "feynman",
     "nguyen": PROJECT_ROOT / "data" / "splits" / "nguyen",
+    "srbench": PROJECT_ROOT / "data" / "splits" / "srbench",
 }
+
+EVALUATION_DIR = PROJECT_ROOT / "data" / "evaluation"
+
+# Benchmarks with a known generating equation. SRBench black-box problems are
+# measured data sets, so they have neither a ground truth nor units.
+GROUND_TRUTH_BENCHMARKS = ("feynman", "nguyen")
 
 # Backward-compatible constant for existing Feynman code.
 FEYNMAN_DATA_DIR = DATA_DIRS["feynman"]
@@ -24,6 +32,38 @@ def _stable_problem_seed(name, seed):
         byteorder="little",
     )
     return np.random.SeedSequence([int(seed), name_hash])
+
+
+def list_problems(benchmark):
+    """Return the sorted names of all prepared problems of a benchmark."""
+    if benchmark not in DATA_DIRS:
+        raise ValueError(f"Unknown benchmark '{benchmark}'.")
+    return sorted(
+        path.name for path in DATA_DIRS[benchmark].glob("*")
+        if (path / "train.npz").is_file()
+    )
+
+
+def load_units(name, benchmark):
+    """Return (variable_dimensions, target_dimension) for a problem.
+
+    Each dimension is a seven-component SI exponent vector. Returns
+    (None, None) for benchmarks without unit metadata.
+    """
+    if benchmark not in GROUND_TRUTH_BENCHMARKS:
+        return None, None
+
+    path = EVALUATION_DIR / benchmark / "variable_dimensions_preview.json"
+    with path.open(encoding="utf-8") as file:
+        entry = json.load(file)[name]
+
+    return (
+        [
+            tuple(float(v) for v in entry["input_dimensions"][variable])
+            for variable in entry["input_variables"]
+        ],
+        tuple(float(v) for v in entry["output_dimension"]),
+    )
 
 
 def _load_split(path):
@@ -58,11 +98,12 @@ def load_problem(name, sigma, seed, benchmark="feynman"):
         name: Problem name, e.g. "I.12.1" or "Nguyen-1".
         sigma: Relative Gaussian noise level (0.05 = 5%).
         seed: Experiment random seed.
-        benchmark: "feynman" or "nguyen". Defaults to "feynman".
+        benchmark: "feynman", "nguyen" or "srbench".
 
     Returns:
         Dictionary containing clean train, validation and test splits,
-        noisy training targets, and noise information.
+        noisy training targets, and noise information. "extrapolation" holds
+        a split outside the training range, or None when none was created.
 
     Noise is added only to training targets. Original files are unchanged.
     """
@@ -92,6 +133,13 @@ def load_problem(name, sigma, seed, benchmark="feynman"):
     )
     X_test, y_test = _load_split(dataset_dir / "test.npz")
 
+    extrapolation_path = dataset_dir / "extrapolation.npz"
+    extrapolation = (
+        _load_split(extrapolation_path)
+        if extrapolation_path.is_file()
+        else None
+    )
+
     # Keep the existing convention: noise is relative to the full
     # training-target standard deviation.
     noise_std = float(sigma * np.std(y_train))
@@ -105,6 +153,7 @@ def load_problem(name, sigma, seed, benchmark="feynman"):
         "noisy_train_targets": noisy_train_targets,
         "validation": (X_validation, y_validation),
         "test": (X_test, y_test),
+        "extrapolation": extrapolation,
         "noise_std": noise_std,
         "noise_level": float(sigma),
         "seed": int(seed),

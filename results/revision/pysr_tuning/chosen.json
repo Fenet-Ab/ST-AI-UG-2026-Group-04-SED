@@ -1,0 +1,38 @@
+{
+  "PySR": {
+    "setting": 15,
+    "model_selection": "accuracy",
+    "populations": 1,
+    "population_size": 100,
+    "tournament_size": 5,
+    "maxsize": 20,
+    "target_iterations": 20,
+    "optimize_probability": 0.5,
+    "weight_optimize": 0.02,
+    "optimizer_nrestarts": 0,
+    "adaptive_parsimony_scaling": 20.0,
+    "parsimony": 0.0,
+    "precision": 32
+  },
+  "PySR (units)": {
+    "setting": 24,
+    "model_selection": "accuracy",
+    "populations": 4,
+    "population_size": 27,
+    "tournament_size": 15,
+    "maxsize": 30,
+    "target_iterations": 20,
+    "optimize_probability": 0.14,
+    "weight_optimize": 0.0,
+    "optimizer_nrestarts": 2,
+    "adaptive_parsimony_scaling": 1040.0,
+    "parsimony": 0.0,
+    "precision": 32,
+    "constraints": {
+      "^": [
+        -1,
+        1
+      ]
+    }
+  }
+}

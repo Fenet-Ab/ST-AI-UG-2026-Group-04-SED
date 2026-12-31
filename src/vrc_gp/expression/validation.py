@@ -1,253 +1,165 @@
-
 """Validation utilities for symbolic expression trees."""
 
 import numpy as np
 
+from .domains import DOMAIN_EPSILON, domain_violation
+from .evaluator import apply_operator, evaluate_terminal
 from .nodes import (
     ConstantNode,
     PiNode,
     VariableNode,
     OperatorNode,
     SUPPORTED_OPERATORS,
-    BINARY_OPERATORS,
     UNARY_OPERATORS,
 )
-from .units import infer_dimension, DimensionError
+from .units import (
+    DimensionError,
+    dimensions_equal,
+    infer_dimension,
+    normalize_dimension,
+)
+
+
+# Error reported when an operator's operand cannot be evaluated at all.
+UNEVALUABLE_OPERAND = {
+    "/": "invalid_denominator",
+    "^": "invalid_power",
+    "ln": "invalid_ln_argument",
+    "sqrt": "invalid_sqrt_argument",
+    "exp": "invalid_exp_argument",
+    "sin": "invalid_trig_argument",
+    "cos": "invalid_trig_argument",
+}
+
+
+def dimension_problems(
+    root, n_variables, variable_dimensions, target_dimension=None
+):
+    """Return (error_code, message) pairs for unit violations of a tree.
+
+    Two rules are checked: every operator must receive compatible units, and,
+    when target_dimension is supplied, the root must carry the target's units.
+    """
+
+    if len(variable_dimensions) != n_variables:
+        return [(
+            "dimensional_error",
+            "Number of variable dimension vectors does not match the number "
+            "of input variables.",
+        )]
+
+    try:
+        dimensions = [normalize_dimension(d) for d in variable_dimensions]
+        output = infer_dimension(root, dimensions)
+    except (DimensionError, ValueError) as exc:
+        return [("dimensional_error", str(exc))]
+
+    if target_dimension is not None and not dimensions_equal(
+        output, normalize_dimension(target_dimension)
+    ):
+        return [(
+            "wrong_output_dimension",
+            f"Expression has dimension {output}, target has "
+            f"{tuple(target_dimension)}.",
+        )]
+
+    return []
 
 
 def validate_expression(
     tree,
     X,
     max_depth=3,
-    epsilon=1e-8,
+    epsilon=DOMAIN_EPSILON,
     variable_dimensions=None,
+    target_dimension=None,
 ):
-    """
-    Validate an expression numerically and dimensionally.
+    """Validate an expression structurally, numerically and dimensionally.
 
-    If variable_dimensions is supplied, dimensional consistency
-    is checked in addition to numerical safety.
+    Unit rules are checked when variable_dimensions is supplied. The output
+    unit is checked as well when target_dimension is supplied.
 
     Returns:
-        A dictionary containing validity status and detected problems.
+        A dictionary with "is_valid", "errors", "dimension_errors" and
+        "predictions" (the tree's values on X, or None if not evaluable).
     """
 
-    errors = []
-    dimension_errors = []
+    if target_dimension is not None and variable_dimensions is None:
+        raise ValueError(
+            "target_dimension requires variable_dimensions."
+        )
+
+    X = np.asarray(X, dtype=float)
+    errors = set()
     n_variables = X.shape[1]
 
     def inspect(node, depth=0):
-        if depth > max_depth:
-            errors.append("excessive_depth")
-            return
+        """Record the node's errors and return its values (None if unusable)."""
+
+        reportable = depth <= max_depth
+        if not reportable:
+            errors.add("excessive_depth")
+
+        def report(code):
+            if reportable:
+                errors.add(code)
+
+        if isinstance(node, OperatorNode):
+            if node.operator not in SUPPORTED_OPERATORS:
+                report("unsupported_operator")
+                return None
+
+            expected = 1 if node.operator in UNARY_OPERATORS else 2
+            if len(node.children) != expected:
+                report("invalid_operator_structure")
+                return None
+
+            values = [inspect(child, depth + 1) for child in node.children]
+
+            if any(value is None for value in values):
+                if node.operator in UNEVALUABLE_OPERAND:
+                    report(UNEVALUABLE_OPERAND[node.operator])
+                return None
+
+            violation = domain_violation(node.operator, values, epsilon)
+            if violation is not None:
+                report(violation)
+
+            return apply_operator(node.operator, values)
 
         if isinstance(node, ConstantNode):
             if not np.isfinite(node.value):
-                errors.append("non_finite_constant")
-
-        elif isinstance(node, PiNode):
-            pass
+                report("non_finite_constant")
 
         elif isinstance(node, VariableNode):
             if node.index >= n_variables:
-                errors.append("invalid_variable")
+                report("invalid_variable")
+                return None
 
-        elif isinstance(node, OperatorNode):
-            if node.operator not in SUPPORTED_OPERATORS:
-                errors.append("unsupported_operator")
-                return
+        elif not isinstance(node, PiNode):
+            report("unsupported_node")
+            return None
 
-            expected = (
-                1 if node.operator in UNARY_OPERATORS else 2
-            )
+        return evaluate_terminal(node, X)
 
-            if len(node.children) != expected:
-                errors.append("invalid_operator_structure")
-                return
+    predictions = inspect(tree.root)
+    if predictions is None:
+        errors.add("evaluation_error")
 
-            if node.operator == "/":
-                denominator = node.children[1]
-
-                try:
-                    from .tree import ExpressionTree
-                    from .evaluator import evaluate
-
-                    denominator_values = evaluate(
-                        ExpressionTree(denominator), X
-                    )
-
-                    if (
-                        not np.all(np.isfinite(denominator_values))
-                        or np.any(np.abs(denominator_values) <= epsilon)
-                    ):
-                        errors.append("unsafe_division")
-
-                except Exception:
-                    errors.append("invalid_denominator")
-
-            elif node.operator == "^":
-                base = node.children[0]
-                exponent = node.children[1]
-
-                try:
-                    from .tree import ExpressionTree
-                    from .evaluator import evaluate
-
-                    base_values = evaluate(ExpressionTree(base), X)
-                    exponent_values = evaluate(ExpressionTree(exponent), X)
-
-                    if (
-                        not np.all(np.isfinite(base_values))
-                        or not np.all(np.isfinite(exponent_values))
-                    ):
-                        errors.append("unsafe_power")
-                    else:
-                        zero_base_negative_exp = np.any(
-                            (np.abs(base_values) <= epsilon)
-                            & (exponent_values < 0)
-                        )
-                        negative_base_fractional_exp = np.any(
-                            (base_values < 0)
-                            & (exponent_values != np.round(exponent_values))
-                        )
-
-                        with np.errstate(
-                            divide="ignore",
-                            invalid="ignore",
-                            over="ignore",
-                        ):
-                            power_values = np.power(
-                                base_values, exponent_values
-                            )
-
-                        if (
-                            zero_base_negative_exp
-                            or negative_base_fractional_exp
-                            or not np.all(np.isfinite(power_values))
-                        ):
-                            errors.append("unsafe_power")
-
-                except Exception:
-                    errors.append("invalid_power")
-
-            elif node.operator == "ln":
-                argument = node.children[0]
-
-                try:
-                    from .tree import ExpressionTree
-                    from .evaluator import evaluate
-
-                    arg_values = evaluate(ExpressionTree(argument), X)
-
-                    if (
-                        not np.all(np.isfinite(arg_values))
-                        or np.any(arg_values <= epsilon)
-                    ):
-                        errors.append("unsafe_ln")
-
-                except Exception:
-                    errors.append("invalid_ln_argument")
-
-            elif node.operator == "sqrt":
-                argument = node.children[0]
-
-                try:
-                    from .tree import ExpressionTree
-                    from .evaluator import evaluate
-
-                    arg_values = evaluate(ExpressionTree(argument), X)
-
-                    if (
-                        not np.all(np.isfinite(arg_values))
-                        or np.any(arg_values < 0)
-                    ):
-                        errors.append("unsafe_sqrt")
-
-                except Exception:
-                    errors.append("invalid_sqrt_argument")
-
-            elif node.operator == "exp":
-                argument = node.children[0]
-
-                try:
-                    from .tree import ExpressionTree
-                    from .evaluator import evaluate, MAX_EXP_INPUT
-
-                    arg_values = evaluate(ExpressionTree(argument), X)
-
-                    if (
-                        not np.all(np.isfinite(arg_values))
-                        or np.any(np.abs(arg_values) > MAX_EXP_INPUT)
-                    ):
-                        errors.append("unsafe_exp")
-
-                except Exception:
-                    errors.append("invalid_exp_argument")
-
-            elif node.operator in {"sin", "cos"}:
-                argument = node.children[0]
-
-                try:
-                    from .tree import ExpressionTree
-                    from .evaluator import evaluate
-
-                    arg_values = evaluate(ExpressionTree(argument), X)
-
-                    if not np.all(np.isfinite(arg_values)):
-                        errors.append("unsafe_trig")
-
-                except Exception:
-                    errors.append("invalid_trig_argument")
-
-            for child in node.children:
-                inspect(child, depth + 1)
-
-        else:
-            errors.append("unsupported_node")
-
-    try:
-        inspect(tree.root)
-
-        from .evaluator import evaluate
-
-        predictions = evaluate(tree, X)
-
-        if not np.all(np.isfinite(predictions)):
-            errors.append("non_finite_prediction")
-
-    except Exception:
-        errors.append("evaluation_error")
-
-    # Dimensional validation is optional for backward compatibility.
-    if variable_dimensions is not None:
-        try:
-            if len(variable_dimensions) != n_variables:
-                raise DimensionError(
-                    "Number of variable dimension vectors does not "
-                    "match the number of input variables."
-                )
-
-            for dimension in variable_dimensions:
-                if len(dimension) != 7 or not np.all(
-                    np.isfinite(dimension)
-                ):
-                    raise DimensionError(
-                        "Each variable dimension must contain "
-                        "seven finite values."
-                    )
-
-            infer_dimension(tree.root, variable_dimensions)
-
-        except DimensionError as exc:
-            dimension_errors.append(str(exc))
-            errors.append("dimensional_error")
-
-    errors = sorted(set(errors))
+    problems = (
+        []
+        if variable_dimensions is None
+        else dimension_problems(
+            tree.root, n_variables, variable_dimensions, target_dimension
+        )
+    )
+    errors.update(code for code, _ in problems)
 
     return {
         "is_valid": len(errors) == 0,
-        "errors": errors,
-        "dimension_errors": dimension_errors,
+        "errors": sorted(errors),
+        "dimension_errors": [message for _, message in problems],
+        "predictions": predictions,
     }
 
 
@@ -256,13 +168,13 @@ def is_valid(
     X=None,
     variable_dimensions=None,
     max_depth=3,
-    epsilon=1e-8,
+    epsilon=DOMAIN_EPSILON,
+    target_dimension=None,
 ):
-    """
-    Return whether an expression is valid.
+    """Return whether an expression is valid.
 
-    Supply X to check numerical domain safety.
-    Without X, only structural and dimensional checks are possible.
+    Supply X to check numerical domain safety. Without X, only unit rules can
+    be checked.
     """
 
     if X is None:
@@ -272,11 +184,12 @@ def is_valid(
                 "variable_dimensions for dimensional validation."
             )
 
-        try:
-            infer_dimension(tree.root, variable_dimensions)
-            return True
-        except DimensionError:
-            return False
+        return not dimension_problems(
+            tree.root,
+            len(variable_dimensions),
+            variable_dimensions,
+            target_dimension,
+        )
 
     return validate_expression(
         tree,
@@ -284,4 +197,5 @@ def is_valid(
         max_depth=max_depth,
         epsilon=epsilon,
         variable_dimensions=variable_dimensions,
+        target_dimension=target_dimension,
     )["is_valid"]

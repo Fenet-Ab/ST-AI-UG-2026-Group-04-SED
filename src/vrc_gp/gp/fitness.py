@@ -1,3 +1,4 @@
+
 """Fitness evaluation for symbolic expression trees."""
 
 import numpy as np
@@ -11,8 +12,12 @@ def calculate_rmse(
     tree: ExpressionTree,
     X: np.ndarray,
     y: np.ndarray,
+    predictions: np.ndarray | None = None,
 ) -> float:
-    """Calculate prediction RMSE safely for an expression tree."""
+    """Calculate prediction RMSE safely for an expression tree.
+
+    predictions may hold the tree's values on X when they are already known.
+    """
 
     X = np.asarray(X, dtype=float)
     y = np.asarray(y, dtype=float).reshape(-1)
@@ -24,7 +29,8 @@ def calculate_rmse(
         raise ValueError("Training data must contain finite values.")
 
     try:
-        predictions = evaluate(tree, X)
+        if predictions is None:
+            predictions = evaluate(tree, X)
 
         if predictions.shape != y.shape:
             return INVALID_FITNESS
@@ -44,7 +50,7 @@ def calculate_rmse(
             return 0.0
 
         scaled_errors = errors / max_error
-        scaled_rmse = np.sqrt(np.mean(scaled_errors**2))
+        scaled_rmse = np.sqrt(np.mean(scaled_errors ** 2))
 
         rmse = max_error * scaled_rmse
 
@@ -55,7 +61,6 @@ def calculate_rmse(
 
     except (ValueError, TypeError, FloatingPointError, OverflowError):
         return INVALID_FITNESS
-
 
 def calculate_fitness(
     tree: ExpressionTree,
@@ -93,8 +98,6 @@ def calculate_fitness(
     complexity_penalty = complexity_weight * tree.size()
 
     return float(normalized_rmse + complexity_penalty)
-
-
 def calculate_mdl_bic(
     tree: ExpressionTree,
     X: np.ndarray,
@@ -132,11 +135,14 @@ def calculate_mdl_bic(
     if not np.isfinite(rmse) or rmse >= INVALID_FITNESS:
         return INVALID_FITNESS
 
-    mse = rmse**2
+    mse = rmse ** 2
 
     complexity = tree.size() + m
 
-    score = (n / 2) * np.log(mse + epsilon) + (complexity / 2) * np.log(n)
+    score = (
+        (n / 2) * np.log(mse + epsilon)
+        + (complexity / 2) * np.log(n)
+    )
 
     if not np.isfinite(score):
         return INVALID_FITNESS

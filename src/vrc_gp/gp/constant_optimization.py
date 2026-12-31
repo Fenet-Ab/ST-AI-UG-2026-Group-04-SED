@@ -3,11 +3,13 @@
 import numpy as np
 from scipy.optimize import minimize
 
-from ..expression import ConstantNode, evaluate
+from ..expression import ConstantNode, OperatorNode, evaluate
+from ..expression.units import DimensionError, infer_dimension, is_dimensionless
+
 
 INVALID_OBJECTIVE = 1e12
 LBFGS_MAX_ITERATIONS = 15
-SUPPORTED_METHODS = {"nelder-mead", "l-bfgs-b"}
+SUPPORTED_METHODS = {"nelder-mead", "l-bfgs-b", "levenberg-marquardt"}
 
 
 class _EvaluationBudgetExceeded(Exception):
@@ -29,6 +31,101 @@ def _empty_stats(method, initial_rmse=None):
     }
 
 
+def eligible_constants(tree, variable_dimensions=None):
+    """Return the constants whose value may be tuned continuously.
+
+    Every ConstantNode is eligible except the exponent of a base that carries
+    a physical unit: changing that exponent changes the unit of the result.
+    """
+    frozen = set()
+
+    if variable_dimensions is not None:
+        for node in tree.traverse():
+            if not isinstance(node, OperatorNode) or node.operator != "^":
+                continue
+            base, exponent = node.children
+            try:
+                has_unit = not is_dimensionless(
+                    infer_dimension(base, variable_dimensions)
+                )
+            except DimensionError:
+                # The base mixes units already (search without repair), so its
+                # exponent cannot make the expression any less consistent.
+                has_unit = False
+            if has_unit:
+                frozen.add(id(exponent))
+
+    return [
+        node for node in tree.traverse()
+        if isinstance(node, ConstantNode) and id(node) not in frozen
+    ]
+
+
+def _levenberg_marquardt(
+    start, residuals, count_evaluation, update_best, stats, max_iterations
+):
+    """Minimize the sum of squared residuals over the constants.
+
+    A step d solves (J'J + mu diag(J'J)) d = -J'r, where r holds the residuals
+    and J their derivatives with respect to the constants. The damping mu
+    shrinks after a successful step and grows after a failed one.
+    """
+    values = np.array(start, dtype=float)
+    # The caller has already evaluated and counted the starting point.
+    errors = residuals(values)
+    if errors is None:
+        return
+    cost = float(np.mean(errors ** 2))
+    damping = 1e-3
+
+    for _ in range(max_iterations):
+        stats["gradient_calls"] += 1
+        jacobian = np.empty((len(errors), len(values)))
+        for i in range(len(values)):
+            # Square root of the machine precision, relative to the constant.
+            step = 1.5e-8 * max(1.0, abs(values[i]))
+            shifted = values.copy()
+            shifted[i] += step
+            count_evaluation(is_gradient=True)
+            moved = residuals(shifted)
+            if moved is None:
+                return
+            jacobian[:, i] = (moved - errors) / step
+
+        with np.errstate(all="ignore"):
+            normal = jacobian.T @ jacobian
+            slope = jacobian.T @ errors
+        if not (np.all(np.isfinite(normal)) and np.all(np.isfinite(slope))):
+            return
+        # A constant without effect has a zero diagonal entry.
+        scale = np.maximum(np.diag(normal), 1e-30)
+
+        improved = False
+        for _ in range(4):
+            step = np.linalg.lstsq(
+                normal + damping * np.diag(scale), -slope, rcond=None
+            )[0]
+            trial = values + step
+            count_evaluation(is_gradient=False)
+            trial_errors = residuals(trial)
+            if trial_errors is not None:
+                trial_cost = float(np.mean(trial_errors ** 2))
+                if trial_cost < cost:
+                    improved = True
+                    break
+            damping *= 10.0
+        if not improved:
+            return
+
+        stats["iterations"] += 1
+        gain = (cost - trial_cost) / cost
+        values, errors, cost = trial, trial_errors, trial_cost
+        update_best(values, float(np.sqrt(cost)))
+        damping = max(damping / 10.0, 1e-12)
+        if gain < 1e-6 or cost == 0.0:
+            return
+
+
 def optimize_constants(
     tree,
     X,
@@ -37,14 +134,21 @@ def optimize_constants(
     method="nelder-mead",
     max_evaluations=None,
     return_stats=False,
+    variable_dimensions=None,
 ):
     """Optimize numerical constants while preserving tree structure.
 
     Supported methods:
         - "nelder-mead" (default): preserves existing derivative-free behavior.
+        - "levenberg-marquardt": damped least squares on the residuals. Each
+          column of the finite-difference Jacobian costs one evaluation.
         - "l-bfgs-b": quasi-Newton optimization capped at 15 iterations,
           counting both function and finite-difference gradient evaluations
-          against max_evaluations when provided.
+          against max_evaluations when provided. No bounds are imposed on
+          the constants.
+
+    variable_dimensions, when given, keeps exponents of dimensional bases
+    fixed (see eligible_constants).
 
     Note:
         Caller must pass ONLY the training split (X, y). Validation and test
@@ -81,9 +185,7 @@ def optimize_constants(
     optimized_tree = tree.copy()
     stats = _empty_stats(normalized_method)
 
-    constants = [
-        node for node in optimized_tree.traverse() if isinstance(node, ConstantNode)
-    ]
+    constants = eligible_constants(optimized_tree, variable_dimensions)
 
     if not constants:
         return (optimized_tree, stats) if return_stats else optimized_tree
@@ -103,6 +205,17 @@ def optimize_constants(
     def set_values(values):
         for node, value in zip(constants, values):
             node.value = float(value)
+
+    def residuals(values):
+        """Prediction errors for the given constants, None if not finite."""
+        if not np.all(np.isfinite(values)):
+            return None
+        set_values(values)
+        with np.errstate(all="ignore"):
+            errors = evaluate(optimized_tree, X) - y
+        if errors.shape != y.shape or not np.all(np.isfinite(errors)):
+            return None
+        return errors if np.max(np.abs(errors)) < 1e150 else None
 
     def eval_mse_rmse(values):
         if not np.all(np.isfinite(values)):
@@ -147,7 +260,7 @@ def optimize_constants(
             stats["budget_exhausted"] = True
             raise _EvaluationBudgetExceeded()
 
-    def counted_eval(values, is_gradient=False):
+    def count_evaluation(is_gradient):
         check_budget()
         if is_gradient:
             stats["gradient_evaluations"] += 1
@@ -156,6 +269,9 @@ def optimize_constants(
         stats["total_evaluations"] = (
             stats["function_evaluations"] + stats["gradient_evaluations"]
         )
+
+    def counted_eval(values, is_gradient=False):
+        count_evaluation(is_gradient)
         return eval_mse_rmse(values)
 
     best_state = {
@@ -179,7 +295,6 @@ def optimize_constants(
     update_best(initial_values, initial_rmse)
 
     if normalized_method == "nelder-mead":
-
         def nelder_mead_objective(values):
             _, rmse = counted_eval(values, is_gradient=False)
             update_best(values, rmse)
@@ -199,6 +314,15 @@ def optimize_constants(
                 and np.isfinite(result.fun)
             ):
                 update_best(result.x, float(result.fun))
+        except _EvaluationBudgetExceeded:
+            pass
+
+    elif normalized_method == "levenberg-marquardt":
+        try:
+            _levenberg_marquardt(
+                initial_values, residuals, count_evaluation, update_best,
+                stats, max_iterations,
+            )
         except _EvaluationBudgetExceeded:
             pass
 

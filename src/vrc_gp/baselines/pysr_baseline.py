@@ -3,14 +3,28 @@
 import inspect
 import tempfile
 import time
-
 import numpy as np
 
 from .base import SymbolicRegressionBaseline
+from .operator_set import PYSR_BINARY, PYSR_UNARY
 
-PYSR_BUDGET_MARGIN = 50
-PYSR_BUDGET_POPULATION_SIZE = 6
-PYSR_BUDGET_OPTIMIZER_ITERATIONS = 1
+
+# SymbolicRegression.jl checks max_evals between cycles, so a run can exceed
+# its limit slightly. The limit passed to it is reduced by this fraction.
+PYSR_BUDGET_MARGIN = 0.05
+
+SI_UNITS = ("m", "kg", "s", "A", "K", "mol", "cd")
+
+
+def unit_string(dimension):
+    """Write a seven-component SI vector as a PySR unit string."""
+    parts = [
+        f"{unit}^({float(power):g})" if float(power) % 1 else
+        f"{unit}^{int(power)}"
+        for unit, power in zip(SI_UNITS, dimension)
+        if float(power) != 0.0
+    ]
+    return " * ".join(parts)
 
 
 def is_pysr_available() -> bool:
@@ -18,7 +32,6 @@ def is_pysr_available() -> bool:
     try:
         # pyrefly: ignore[missing-import]
         import pysr  # noqa: F401
-
         return True
     except ImportError:
         return False
@@ -28,7 +41,6 @@ def _make_eval_counter_plugin():
     """Create a SymbolicRegression.jl plugin capturing exact search_state.num_evals."""
     # pyrefly: ignore[missing-import]
     from pysr import jl
-
     # pyrefly: ignore[missing-import]
     from pysr.plugins import AbstractPlugin
 
@@ -61,50 +73,57 @@ def _make_eval_counter_plugin():
 
 
 class PySRBaseline(SymbolicRegressionBaseline):
-    """Adapter for pysr.PySRRegressor implementing the shared baseline interface.
+    """Adapter for pysr.PySRRegressor implementing the shared interface.
 
-    Budget rule:
-        SymbolicRegression.jl checks `max_evals` at the end of each cycle.
-        To stay within a few percent of the shared evaluation budget, this
-        adapter runs PySR serially with a single small population
-        (`populations=1`, `ncycles_per_iteration=1`) when `max_evaluations`
-        is specified, and records the exact `sum(sum, search_state.num_evals)`
-        via the official `on_search_end!` plugin hook.
+    The amount of work between migrations is scaled to the evaluation budget:
+    with P populations of size S and tournament size K, one cycle costs about
+    P * S / K evaluations, and ncycles_per_iteration is chosen so that the
+    budget covers about target_iterations iterations. search_options are
+    passed to PySRRegressor unchanged; every option not given keeps PySR's own
+    default. The exact evaluation count is read from search_state.num_evals
+    through the on_search_end! plugin hook.
+
+    When variable_dimensions and target_dimension are supplied, PySR's own
+    dimensional analysis is enabled, with dimensionless constants as in
+    VRC-GP.
     """
 
     def __init__(
         self,
-        populations=8,
-        population_size=20,
-        niterations=40,
-        ncycles_per_iteration=50,
-        optimizer_iterations=2,
-        maxsize=20,
-        binary_operators=("+", "-", "*", "/"),
-        unary_operators=("sin", "cos", "exp", "log", "sqrt"),
+        populations=4,
+        population_size=27,
+        tournament_size=15,
+        maxsize=30,
+        target_iterations=20,
+        search_options=None,
         random_seed=42,
-        max_evaluations=None,
+        max_evaluations=10_000,
+        variable_dimensions=None,
+        target_dimension=None,
     ):
         super().__init__()
 
-        if max_evaluations is not None:
-            if (
-                not isinstance(max_evaluations, (int, np.integer))
-                or max_evaluations < 1
-            ):
-                raise ValueError("max_evaluations must be a positive integer or None.")
-            max_evaluations = int(max_evaluations)
+        if (
+            not isinstance(max_evaluations, (int, np.integer))
+            or max_evaluations < 1
+        ):
+            raise ValueError("max_evaluations must be a positive integer.")
+
+        if (variable_dimensions is None) != (target_dimension is None):
+            raise ValueError(
+                "variable_dimensions and target_dimension go together."
+            )
 
         self.populations = populations
         self.population_size = population_size
-        self.niterations = niterations
-        self.ncycles_per_iteration = ncycles_per_iteration
-        self.optimizer_iterations = optimizer_iterations
+        self.tournament_size = tournament_size
         self.maxsize = maxsize
-        self.binary_operators = list(binary_operators)
-        self.unary_operators = list(unary_operators)
+        self.target_iterations = target_iterations
+        self.search_options = dict(search_options or {})
         self.random_seed = random_seed
-        self.max_evaluations = max_evaluations
+        self.max_evaluations = int(max_evaluations)
+        self.variable_dimensions = variable_dimensions
+        self.target_dimension = target_dimension
 
         self.best_rmse = None
         self.function_evaluations = None
@@ -112,7 +131,6 @@ class PySRBaseline(SymbolicRegressionBaseline):
         self.total_evaluations = None
         self.budget_exhausted = None
         self.depth = None
-        self.peak_memory_mb = None
         self.generation_log = []
 
     def fit(self, X, y):
@@ -136,50 +154,42 @@ class PySRBaseline(SymbolicRegressionBaseline):
 
         sig_params = inspect.signature(PySRRegressor.__init__).parameters
 
+        evaluations_per_cycle = self.populations * max(
+            1, round(self.population_size / self.tournament_size)
+        )
+        cycles = max(1, round(
+            self.max_evaluations
+            / (self.target_iterations * evaluations_per_cycle)
+        ))
+
         kwargs = {
             "populations": self.populations,
             "population_size": self.population_size,
-            "niterations": self.niterations,
-            "ncycles_per_iteration": self.ncycles_per_iteration,
-            "optimizer_iterations": self.optimizer_iterations,
+            "tournament_selection_n": self.tournament_size,
+            "ncycles_per_iteration": cycles,
+            # The evaluation budget is the only stopping rule.
+            "niterations": self.max_evaluations,
+            "max_evals": max(
+                1, int(self.max_evaluations * (1.0 - PYSR_BUDGET_MARGIN))
+            ),
             "maxsize": self.maxsize,
-            "binary_operators": self.binary_operators,
-            "unary_operators": self.unary_operators,
+            "binary_operators": list(PYSR_BINARY),
+            "unary_operators": list(PYSR_UNARY),
             "random_state": self.random_seed,
             "deterministic": True,
             "parallelism": "serial",
             "verbosity": 0,
             "progress": False,
+            **self.search_options,
         }
 
-        if self.max_evaluations is not None:
-            # Keep per-cycle evaluation overshoot tiny so check_max_evals stops
-            # strictly at or below the shared budget while staying within 5%.
-            kwargs["populations"] = 1
-            kwargs["population_size"] = min(
-                PYSR_BUDGET_POPULATION_SIZE,
-                self.population_size,
-                self.max_evaluations,
-            )
-            kwargs["tournament_selection_n"] = max(
-                1, min(3, kwargs["population_size"] - 1)
-            )
-            kwargs["ncycles_per_iteration"] = 1
-            kwargs["optimizer_iterations"] = min(
-                PYSR_BUDGET_OPTIMIZER_ITERATIONS,
-                self.optimizer_iterations,
-            )
-            kwargs["niterations"] = max(self.niterations, self.max_evaluations)
-            if "max_evals" in sig_params:
-                effective_max_evals = max(1, self.max_evaluations - PYSR_BUDGET_MARGIN)
-                kwargs["max_evals"] = effective_max_evals
-            else:
-                evals_per_iter = max(
-                    1, kwargs["populations"] * kwargs["population_size"]
-                )
-                kwargs["niterations"] = max(
-                    1, min(self.niterations, self.max_evaluations // evals_per_iter)
-                )
+        fit_kwargs = {}
+        if self.variable_dimensions is not None:
+            kwargs["dimensionless_constants_only"] = True
+            fit_kwargs = {
+                "X_units": [unit_string(d) for d in self.variable_dimensions],
+                "y_units": unit_string(self.target_dimension),
+            }
 
         read_evals = None
         if "plugins" in sig_params:
@@ -191,7 +201,8 @@ class PySRBaseline(SymbolicRegressionBaseline):
 
         # Drop kwargs not supported by older PySR versions (or fake test stubs).
         accepts_var_kw = any(
-            p.kind == inspect.Parameter.VAR_KEYWORD for p in sig_params.values()
+            p.kind == inspect.Parameter.VAR_KEYWORD
+            for p in sig_params.values()
         )
         if not accepts_var_kw:
             kwargs = {k: v for k, v in kwargs.items() if k in sig_params}
@@ -204,13 +215,15 @@ class PySRBaseline(SymbolicRegressionBaseline):
                 kwargs["output_directory"] = tmpdir
 
             self.model = PySRRegressor(**kwargs)
-            self.model.fit(X, y)
+            self.model.fit(X, y, **fit_kwargs)
 
         self.runtime = time.perf_counter() - start_time
 
         best = self.model.get_best()
         self.expression = str(best["equation"]) if "equation" in best else str(best)
-        self.complexity = int(best["complexity"]) if "complexity" in best else None
+        self.complexity = (
+            int(best["complexity"]) if "complexity" in best else None
+        )
 
         preds = self.predict(X)
         self.best_rmse = float(np.sqrt(np.mean((preds - y) ** 2)))
@@ -272,7 +285,6 @@ class PySRBaseline(SymbolicRegressionBaseline):
             "depth": self.depth,
             "runtime_seconds": self.runtime,
             "mean_generation_time_seconds": None,
-            "peak_memory_mb": self.peak_memory_mb,
             "train_rmse": self.best_rmse,
             "function_evaluations": self.function_evaluations,
             "gradient_evaluations": self.gradient_evaluations,

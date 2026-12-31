@@ -1,0 +1,13 @@
+{
+  "setting": 0,
+  "population_size": 100,
+  "optimizer_iterations": 3,
+  "tournament_size": 5,
+  "max_length": 50,
+  "max_depth": 10,
+  "mutation_probability": 0.25,
+  "local_search_probability": 1.0,
+  "objectives": [
+    "r2"
+  ]
+}

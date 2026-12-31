@@ -8,14 +8,69 @@ from .nodes import ConstantNode, PiNode, VariableNode, OperatorNode, ExpressionN
 from .tree import ExpressionTree
 
 
-def evaluate_node(node: ExpressionNode, X: np.ndarray) -> np.ndarray:
-    """Evaluate one expression node for every row in X."""
+SAFE_EPSILON = 1e-8
+MAX_EXP_INPUT = 700.0
+MIN_EXP_INPUT = -700.0
+MAX_SAFE_VALUE = 1e100
+
+
+def _sanitize(values: np.ndarray) -> np.ndarray:
+    """Replace NaN and infinite values with finite bounds."""
+    values = np.asarray(values, dtype=float)
+
+    if np.isfinite(values).all():
+        return values
+
+    return np.nan_to_num(
+        values,
+        nan=0.0,
+        posinf=MAX_SAFE_VALUE,
+        neginf=-MAX_SAFE_VALUE,
+    )
+
+
+def apply_operator(operator: str, values: list[np.ndarray]) -> np.ndarray:
+    """Apply one operator to its children's values, keeping outputs finite."""
+
+    with np.errstate(divide="ignore", invalid="ignore", over="ignore"):
+        if operator == "+":
+            return _sanitize(values[0] + values[1])
+        if operator == "-":
+            return _sanitize(values[0] - values[1])
+        if operator == "*":
+            return _sanitize(values[0] * values[1])
+        if operator == "/":
+            safe_denom = np.where(
+                np.abs(values[1]) <= SAFE_EPSILON,
+                np.where(values[1] < 0, -1.0, 1.0),
+                values[1],
+            )
+            return _sanitize(values[0] / safe_denom)
+        if operator == "^":
+            return _sanitize(np.power(values[0], values[1]))
+        if operator == "square":
+            return _sanitize(np.square(values[0]))
+        if operator == "sin":
+            return _sanitize(np.sin(values[0]))
+        if operator == "cos":
+            return _sanitize(np.cos(values[0]))
+        if operator == "ln":
+            return _sanitize(np.log(np.maximum(values[0], SAFE_EPSILON)))
+        if operator == "sqrt":
+            return _sanitize(np.sqrt(np.maximum(values[0], 0.0)))
+        if operator == "exp":
+            return _sanitize(
+                np.exp(np.clip(values[0], MIN_EXP_INPUT, MAX_EXP_INPUT))
+            )
+
+    raise TypeError(f"Unsupported operator: {operator}")
+
+
+def evaluate_terminal(node: ExpressionNode, X: np.ndarray) -> np.ndarray:
+    """Evaluate a constant, pi, or variable node."""
 
     if isinstance(node, ConstantNode):
-        return np.full(X.shape[0], node.value, dtype=float)
-
-    if isinstance(node, PiNode):
-        return np.full(X.shape[0], np.pi, dtype=float)
+        return _sanitize(np.full(X.shape[0], node.value, dtype=float))
 
     if isinstance(node, PiNode):
         return np.full(X.shape[0], np.pi, dtype=float)
@@ -26,24 +81,21 @@ def evaluate_node(node: ExpressionNode, X: np.ndarray) -> np.ndarray:
                 f"Variable X_{node.index} requested, but X has only "
                 f"{X.shape[1]} feature(s)."
             )
-        return X[:, node.index]
-
-    if isinstance(node, OperatorNode):
-        values = [evaluate_node(child, X) for child in node.children]
-
-        with np.errstate(divide="ignore", invalid="ignore", over="ignore"):
-            if node.operator == "+":
-                return values[0] + values[1]
-            if node.operator == "-":
-                return values[0] - values[1]
-            if node.operator == "*":
-                return values[0] * values[1]
-            if node.operator == "/":
-                return values[0] / values[1]
-            if node.operator == "square":
-                return np.square(values[0])
+        return _sanitize(X[:, node.index])
 
     raise TypeError(f"Unsupported expression node: {type(node).__name__}")
+
+
+def evaluate_node(node: ExpressionNode, X: np.ndarray) -> np.ndarray:
+    """Evaluate one expression node safely so outputs remain finite."""
+
+    if isinstance(node, OperatorNode):
+        return apply_operator(
+            node.operator,
+            [evaluate_node(child, X) for child in node.children],
+        )
+
+    return evaluate_terminal(node, X)
 
 
 def evaluate(tree: ExpressionTree, X: np.ndarray) -> np.ndarray:

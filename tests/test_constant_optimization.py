@@ -4,13 +4,14 @@ training-split isolation, known-tree recovery, and reproducibility."""
 import random
 
 import numpy as np
-from src.vrc_gp.data_loader import load_problem
+import pytest
 
+from src.vrc_gp.data_loader import load_problem
 from src.vrc_gp.expression import (
     ConstantNode,
-    ExpressionTree,
     OperatorNode,
     VariableNode,
+    ExpressionTree,
     evaluate,
 )
 from src.vrc_gp.gp.algorithm import genetic_programming
@@ -36,6 +37,7 @@ class TestStructuralMutationWithoutConstantPerturbation:
                 tree,
                 n_variables=2,
                 max_depth=3,
+     
             )
             # Must never replace a bare ConstantNode with another bare ConstantNode.
             assert not isinstance(mutated.root, ConstantNode)
@@ -60,6 +62,7 @@ class TestStructuralMutationWithoutConstantPerturbation:
                 tree,
                 n_variables=2,
                 max_depth=3,
+
             )
             assert mutated.depth() <= 3
             if mutated.to_string() != original:
@@ -170,11 +173,7 @@ class TestLBFGSKnownTreeRecovery:
                             ConstantNode(0.5),
                             OperatorNode(
                                 "sin",
-                                [
-                                    OperatorNode(
-                                        "*", [ConstantNode(0.8), VariableNode(0)]
-                                    )
-                                ],
+                                [OperatorNode("*", [ConstantNode(0.8), VariableNode(0)])],
                             ),
                         ],
                     ),
@@ -184,11 +183,7 @@ class TestLBFGSKnownTreeRecovery:
                             ConstantNode(1.2),
                             OperatorNode(
                                 "cos",
-                                [
-                                    OperatorNode(
-                                        "*", [ConstantNode(1.1), VariableNode(0)]
-                                    )
-                                ],
+                                [OperatorNode("*", [ConstantNode(1.1), VariableNode(0)])],
                             ),
                         ],
                     ),
@@ -266,7 +261,8 @@ class TestEvaluationBudgetAccounting:
         assert diagnostics["function_evaluations"] > 0
         assert diagnostics["gradient_evaluations"] > 0
         assert diagnostics["total_evaluations"] == (
-            diagnostics["function_evaluations"] + diagnostics["gradient_evaluations"]
+            diagnostics["function_evaluations"]
+            + diagnostics["gradient_evaluations"]
         )
         assert diagnostics["total_evaluations"] <= budget
         assert diagnostics["budget_exhausted"] is True
@@ -373,7 +369,9 @@ class TestFixedSeedReproducibilityAndCompatibility:
         X = rng.uniform(-3.0, 3.0, size=(80, 1))
         y = 2.5 * X[:, 0]
 
-        tree = ExpressionTree(OperatorNode("*", [ConstantNode(1.0), VariableNode(0)]))
+        tree = ExpressionTree(
+            OperatorNode("*", [ConstantNode(1.0), VariableNode(0)])
+        )
         optimized = optimize_constants(tree, X, y, max_iterations=100)
         assert isinstance(optimized, ExpressionTree)
 
@@ -381,3 +379,25 @@ class TestFixedSeedReproducibilityAndCompatibility:
             X, y, population_size=10, generations=3, random_seed=42
         )
         assert len(result) == 3
+
+
+def test_levenberg_marquardt_recovers_constants_within_budget():
+    from src.vrc_gp.expression.parser import parse_expression
+
+    X = np.random.default_rng(0).uniform(1, 3, size=(200, 2))
+    y = 2.5 * X[:, 0] * np.exp(-0.7 * X[:, 1])
+    start = parse_expression("1.5 * x0 * exp(x1 * -0.2)")
+    fitted, stats = optimize_constants(
+        start, X, y, method="levenberg-marquardt", max_iterations=20,
+        max_evaluations=80, return_stats=True,
+    )
+    assert stats["final_rmse"] < 1e-8
+    assert stats["total_evaluations"] <= 80
+    assert str(start) == str(parse_expression("1.5 * x0 * exp(x1 * -0.2)"))
+
+    limited, stats = optimize_constants(
+        start, X, y, method="levenberg-marquardt", max_iterations=20,
+        max_evaluations=4, return_stats=True,
+    )
+    assert stats["total_evaluations"] == 4 and stats["budget_exhausted"]
+    assert stats["final_rmse"] <= stats["initial_rmse"]

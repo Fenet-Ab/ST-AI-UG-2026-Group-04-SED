@@ -6,19 +6,19 @@ import types
 import numpy as np
 import pytest
 
+from src.vrc_gp.baselines.pysr_baseline import PYSR_BUDGET_MARGIN
 from src.vrc_gp.baselines import (
-    RESULT_FIELDS,
+    SymbolicRegressionBaseline,
+    StandardGPBaseline,
+    ParsimonyPressureGPBaseline,
     FullVRCGPBaseline,
     GPLearnBaseline,
-    ParsimonyPressureGPBaseline,
     PySRBaseline,
-    StandardGPBaseline,
-    SymbolicRegressionBaseline,
-    evaluate_baseline,
+    RESULT_FIELDS,
     is_gplearn_available,
+    evaluate_baseline,
     run_benchmark,
 )
-from src.vrc_gp.baselines.pysr_baseline import PYSR_BUDGET_MARGIN
 
 
 def _make_dataset(n=120, seed=42):
@@ -52,13 +52,13 @@ def test_custom_gp_adapters_share_result_format_and_respect_budget():
 
     methods = {
         "Standard GP": StandardGPBaseline(
-            population_size=20, generations=15, max_depth=3, random_seed=42
+            population_size=20, generations=budget, max_depth=3, random_seed=42
         ),
         "Parsimony Pressure GP": ParsimonyPressureGPBaseline(
-            population_size=20, generations=15, max_depth=3, random_seed=42
+            population_size=20, generations=budget, max_depth=3, random_seed=42
         ),
         "Full VRC-GP": FullVRCGPBaseline(
-            population_size=20, generations=15, max_depth=3, random_seed=42
+            population_size=20, generations=budget, max_depth=3, random_seed=42
         ),
     }
 
@@ -175,13 +175,13 @@ def test_pysr_baseline_forwards_budget_and_matches_schema(monkeypatch):
     )
 
     assert list(row.keys()) == RESULT_FIELDS
-    assert captured["max_evals"] == max(1, budget - PYSR_BUDGET_MARGIN)
+    assert captured["max_evals"] == int(budget * (1 - PYSR_BUDGET_MARGIN))
     assert captured["deterministic"] is True
     assert captured["parallelism"] == "serial"
     assert row["status"] == "success"
     assert row["expression"] == "0.5 * x0 * x1^2"
     assert row["complexity"] == 6
-    assert row["total_evaluations"] == max(1, budget - PYSR_BUDGET_MARGIN)
+    assert row["total_evaluations"] == int(budget * (1 - PYSR_BUDGET_MARGIN))
     assert row["within_budget"] is True
     assert row["test_rmse"] < 1e-12
 

@@ -1,3 +1,4 @@
+
 """Common benchmark runner for comparing symbolic regression baselines fairly."""
 
 import csv
@@ -8,6 +9,10 @@ import numpy as np
 
 from .base import SymbolicRegressionBaseline
 from .resource_monitor import ProcessMemoryMonitor
+from ..expression.parser import parse_expression
+from ..expression.units import normalize_dimension
+from ..expression.validation import dimension_problems
+
 
 RESULT_FIELDS = [
     "method",
@@ -25,6 +30,11 @@ RESULT_FIELDS = [
     "test_nrmse",
     "test_mae",
     "test_r2",
+    "extrapolation_nrmse",
+    "extrapolation_r2",
+    "recovered",
+    "unit_consistent",
+    "matches_target_unit",
     "function_evaluations",
     "gradient_evaluations",
     "total_evaluations",
@@ -35,7 +45,6 @@ RESULT_FIELDS = [
     "invalid_rate_after_pct",
     "mean_generation_time_seconds",
     "n_generations_logged",
-    "peak_python_memory_mb",
     "peak_rss_memory_mb",
     "error",
 ]
@@ -56,14 +65,18 @@ def _compute_metrics(model: SymbolicRegressionBaseline, X, y):
 
     errors = preds - y
 
-    rmse = float(np.sqrt(np.mean(errors**2)))
+    rmse = float(np.sqrt(np.mean(errors ** 2)))
     mae = float(np.mean(np.abs(errors)))
     nrmse = rmse / max(float(np.std(y)), 1e-12)
 
-    ss_res = float(np.sum(errors**2))
+    ss_res = float(np.sum(errors ** 2))
     ss_tot = float(np.sum((y - np.mean(y)) ** 2))
 
-    r2 = float(1.0 - ss_res / ss_tot) if ss_tot > 0 else float("nan")
+    r2 = (
+        float(1.0 - ss_res / ss_tot)
+        if ss_tot > 0
+        else float("nan")
+    )
 
     return {
         "rmse": rmse,
@@ -71,6 +84,88 @@ def _compute_metrics(model: SymbolicRegressionBaseline, X, y):
         "mae": mae,
         "r2": r2,
     }
+
+
+RECOVERY_TOLERANCE = 1e-3
+
+
+def _equals_up_to_constant(predictions, truth):
+    """Whether predictions equal truth, or differ by one constant.
+
+    SRBench accepts a formula that differs from the true one by an additive or
+    a multiplicative constant. Both cases are measured as a residual relative
+    to the standard deviation of the truth.
+    """
+    if not np.all(np.isfinite(predictions)):
+        return False
+    scale = max(float(np.std(truth)), 1e-12)
+    shifted = predictions - np.mean(predictions - truth)
+    energy = float(np.dot(predictions, predictions))
+    scaled = (
+        predictions * (float(np.dot(predictions, truth)) / energy)
+        if energy > 0 else predictions
+    )
+    return any(
+        float(np.sqrt(np.mean((candidate - truth) ** 2))) / scale
+        <= RECOVERY_TOLERANCE
+        for candidate in (predictions, shifted, scaled)
+    )
+
+
+def _is_recovered(model, splits):
+    """Whether the formula matches the true equation on every given split.
+
+    One split lies outside the training range, where an approximation that is
+    accurate only on the training range fails.
+    """
+    try:
+        return all(
+            _equals_up_to_constant(
+                np.asarray(model.predict(X), dtype=float).reshape(-1), y
+            )
+            for X, y in splits
+        )
+    except (ValueError, OverflowError, FloatingPointError):
+        return False
+
+
+def _extrapolation_metrics(model, X, y):
+    """Metrics outside the training range; undefined predictions score worst."""
+    try:
+        metrics = _compute_metrics(model, X, y)
+    except (ValueError, OverflowError, FloatingPointError):
+        return {"nrmse": float("inf"), "r2": float("-inf")}
+    return metrics
+
+
+def _structure_metrics(expression, variable_dimensions, target_dimension):
+    """Measure an expression with the same tree type for every method.
+
+    unit_consistent: every operator receives compatible units.
+    matches_target_unit: additionally, the output has the target's unit.
+    Both are None when the problem has no unit metadata.
+    """
+    tree = parse_expression(expression)
+    metrics = {
+        "node_count": tree.size(),
+        "tree_depth": tree.depth(),
+        "unit_consistent": None,
+        "matches_target_unit": None,
+    }
+
+    if variable_dimensions is not None and target_dimension is not None:
+        codes = {
+            code for code, _ in dimension_problems(
+                tree.root,
+                len(variable_dimensions),
+                variable_dimensions,
+                normalize_dimension(target_dimension),
+            )
+        }
+        metrics["unit_consistent"] = "dimensional_error" not in codes
+        metrics["matches_target_unit"] = not codes
+
+    return metrics
 
 
 def _extract_model_result(name, model, max_evaluations):
@@ -83,7 +178,11 @@ def _extract_model_result(name, model, max_evaluations):
             "method": name,
             "expression": model.get_expression(),
             "complexity": model.get_complexity(),
-            "depth": (model.get_depth() if hasattr(model, "get_depth") else None),
+            "depth": (
+                model.get_depth()
+                if hasattr(model, "get_depth")
+                else None
+            ),
             "runtime_seconds": model.get_runtime(),
             "function_evaluations": None,
             "gradient_evaluations": None,
@@ -94,7 +193,6 @@ def _extract_model_result(name, model, max_evaluations):
             "invalid_rate_after_pct": None,
             "mean_generation_time_seconds": None,
             "n_generations_logged": None,
-            "peak_memory_mb": None,
             "status": "success",
             "error": "",
         }
@@ -115,12 +213,21 @@ def evaluate_baseline(
     X_test=None,
     y_test=None,
     max_evaluations=None,
+    X_extrapolation=None,
+    y_extrapolation=None,
+    variable_dimensions=None,
+    target_dimension=None,
 ):
-    """Fit one baseline and collect metrics and resource information."""
+    """Fit one baseline and collect metrics and resource information.
+
+    The unit metadata is used here only to judge the returned expression.
+    Methods that search with units receive them through their constructor.
+    """
 
     if not isinstance(model, SymbolicRegressionBaseline):
         raise TypeError(
-            f"Baseline '{name}' must inherit from SymbolicRegressionBaseline."
+            f"Baseline '{name}' must inherit from "
+            "SymbolicRegressionBaseline."
         )
 
     X_train = np.asarray(X_train, dtype=float)
@@ -129,21 +236,22 @@ def evaluate_baseline(
     # Initialize exactly the fields declared in RESULT_FIELDS.
     row = {field: None for field in RESULT_FIELDS}
 
-    row.update(
-        {
-            "method": name,
-            "status": "failed",
-            "evaluation_budget": max_evaluations,
-            "error": "",
-        }
-    )
+    row.update({
+        "method": name,
+        "status": "failed",
+        "evaluation_budget": max_evaluations,
+        "error": "",
+    })
 
     # Monitor process and child-process RSS memory.
     memory_monitor = ProcessMemoryMonitor().start()
 
     try:
         # Apply the shared evaluation budget where supported.
-        if max_evaluations is not None and hasattr(model, "max_evaluations"):
+        if (
+            max_evaluations is not None
+            and hasattr(model, "max_evaluations")
+        ):
             model.max_evaluations = int(max_evaluations)
 
         # Only training data is passed to fit().
@@ -162,29 +270,27 @@ def evaluate_baseline(
             if field in result:
                 row[field] = result[field]
 
-        # Standardized structural metrics.
+        # "complexity" is the tool's own measure. Node count, depth and unit
+        # checks are recomputed from the expression, identically for all.
         row["complexity"] = result.get("complexity")
-        row["node_count"] = result.get(
-            "node_count",
-            result.get("complexity"),
-        )
-        row["tree_depth"] = result.get(
-            "tree_depth",
-            result.get("depth"),
-        )
+        row.update(_structure_metrics(
+            result["expression"], variable_dimensions, target_dimension
+        ))
 
         # Validity diagnostics.
-        row["invalid_rate_before_pct"] = result.get("invalid_rate_before_pct")
-        row["invalid_rate_after_pct"] = result.get("invalid_rate_after_pct")
+        row["invalid_rate_before_pct"] = result.get(
+            "invalid_rate_before_pct"
+        )
+        row["invalid_rate_after_pct"] = result.get(
+            "invalid_rate_after_pct"
+        )
 
         # Generation-level diagnostics.
-        row["mean_generation_time_seconds"] = result.get("mean_generation_time_seconds")
-        row["n_generations_logged"] = result.get("n_generations_logged")
-
-        # Python memory measured using tracemalloc.
-        row["peak_python_memory_mb"] = result.get(
-            "peak_python_memory_mb",
-            result.get("peak_memory_mb"),
+        row["mean_generation_time_seconds"] = result.get(
+            "mean_generation_time_seconds"
+        )
+        row["n_generations_logged"] = result.get(
+            "n_generations_logged"
         )
 
         # Training metrics.
@@ -221,11 +327,27 @@ def evaluate_baseline(
             row["test_mae"] = test_m["mae"]
             row["test_r2"] = test_m["r2"]
 
+        if X_extrapolation is not None and y_extrapolation is not None:
+            outside = _extrapolation_metrics(
+                model, X_extrapolation, y_extrapolation
+            )
+            row["extrapolation_nrmse"] = outside["nrmse"]
+            row["extrapolation_r2"] = outside["r2"]
+            row["recovered"] = _is_recovered(
+                model,
+                [(X_test, y_test), (X_extrapolation, y_extrapolation)],
+            )
+
         # Evaluation budget check.
         total_evals = row["total_evaluations"]
 
-        if max_evaluations is not None and total_evals is not None:
-            row["within_budget"] = bool(total_evals <= max_evaluations)
+        if (
+            max_evaluations is not None
+            and total_evals is not None
+        ):
+            row["within_budget"] = bool(
+                total_evals <= max_evaluations
+            )
         else:
             row["within_budget"] = None
 
@@ -245,7 +367,10 @@ def evaluate_baseline(
         row["peak_rss_memory_mb"] = memory_monitor.stop()
 
     # Final schema guarantee: preserve exact field names and order.
-    return {field: row.get(field) for field in RESULT_FIELDS}
+    return {
+        field: row.get(field)
+        for field in RESULT_FIELDS
+    }
 
 
 def run_benchmark(
@@ -275,16 +400,28 @@ def run_benchmark(
         copy=True,
     ).reshape(-1)
 
-    X_val_fixed = None if X_val is None else np.array(X_val, dtype=float, copy=True)
-
-    y_val_fixed = (
-        None if y_val is None else np.array(y_val, dtype=float, copy=True).reshape(-1)
+    X_val_fixed = (
+        None
+        if X_val is None
+        else np.array(X_val, dtype=float, copy=True)
     )
 
-    X_test_fixed = None if X_test is None else np.array(X_test, dtype=float, copy=True)
+    y_val_fixed = (
+        None
+        if y_val is None
+        else np.array(y_val, dtype=float, copy=True).reshape(-1)
+    )
+
+    X_test_fixed = (
+        None
+        if X_test is None
+        else np.array(X_test, dtype=float, copy=True)
+    )
 
     y_test_fixed = (
-        None if y_test is None else np.array(y_test, dtype=float, copy=True).reshape(-1)
+        None
+        if y_test is None
+        else np.array(y_test, dtype=float, copy=True).reshape(-1)
     )
 
     results = []
@@ -340,7 +477,7 @@ def run_benchmark(
             json.dump(
                 {
                     "evaluation_budget": max_evaluations,
-                    "training_samples": len(y_train_fixed),
+                    "training_samples": int(len(y_train_fixed)),
                     "n_features": int(X_train_fixed.shape[1]),
                     "results": results,
                 },

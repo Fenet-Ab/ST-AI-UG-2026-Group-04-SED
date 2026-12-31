@@ -1,6 +1,5 @@
 """Compare all baseline adapters on one equation under a shared evaluation budget."""
 
-import json
 import sys
 from pathlib import Path
 
@@ -10,28 +9,21 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from src.vrc_gp.data_loader import load_problem
-
 from src.vrc_gp.baselines import (
+    StandardGPBaseline,
+    ParsimonyPressureGPBaseline,
     FullVRCGPBaseline,
     GPLearnBaseline,
-    ParsimonyPressureGPBaseline,
     PySRBaseline,
-    StandardGPBaseline,
     run_benchmark,
 )
+from src.vrc_gp.data_loader import load_problem, load_units
+
 
 DATASET = "I.14.4"
 SEED = 42
 SUBSET_SIZE = 500
 MAX_EVALUATIONS = 1000
-DIMENSIONS_PATH = (
-    PROJECT_ROOT
-    / "data"
-    / "evaluation"
-    / "feynman"
-    / "variable_dimensions_preview.json"
-)
 OUTPUT_CSV = PROJECT_ROOT / "results" / "baseline_comparison_I_14_4.csv"
 OUTPUT_JSON = PROJECT_ROOT / "results" / "baseline_comparison_I_14_4.json"
 
@@ -47,12 +39,7 @@ def main():
     X_search = X_train[indices]
     y_search = y_train[indices]
 
-    with open(DIMENSIONS_PATH, encoding="utf-8") as f:
-        dim_entry = json.load(f)[DATASET]
-    var_dims = [
-        tuple(dim_entry["input_dimensions"][name])
-        for name in dim_entry["input_variables"]
-    ]
+    var_dims, target_dim = load_units(DATASET, "feynman")
 
     methods = {
         "Standard GP": StandardGPBaseline(
@@ -61,6 +48,7 @@ def main():
             max_depth=3,
             random_seed=SEED,
             variable_dimensions=var_dims,
+            target_dimension=target_dim,
         ),
         "Parsimony Pressure GP": ParsimonyPressureGPBaseline(
             population_size=40,
@@ -68,6 +56,7 @@ def main():
             max_depth=3,
             random_seed=SEED,
             variable_dimensions=var_dims,
+            target_dimension=target_dim,
         ),
         "Full VRC-GP": FullVRCGPBaseline(
             population_size=40,
@@ -75,6 +64,7 @@ def main():
             max_depth=3,
             random_seed=SEED,
             variable_dimensions=var_dims,
+            target_dimension=target_dim,
         ),
         "gplearn": GPLearnBaseline(
             population_size=40,
@@ -114,21 +104,13 @@ def main():
         t_rmse = f"{row['test_rmse']:.6f}" if row["test_rmse"] is not None else "-"
         t_nrmse = f"{row['test_nrmse']:.6f}" if row["test_nrmse"] is not None else "-"
         size = str(row["complexity"]) if row["complexity"] is not None else "-"
-        evals = (
-            str(row["total_evaluations"])
-            if row["total_evaluations"] is not None
-            else "-"
-        )
+        evals = str(row["total_evaluations"]) if row["total_evaluations"] is not None else "-"
         if row["total_evaluations"] is not None:
             dev = f"{(row['total_evaluations'] - MAX_EVALUATIONS) / MAX_EVALUATIONS * 100:+.1f}%"
         else:
             dev = "-"
         in_b = str(row["within_budget"]) if row["within_budget"] is not None else "-"
-        rt = (
-            f"{row['runtime_seconds']:.3f}"
-            if row["runtime_seconds"] is not None
-            else "-"
-        )
+        rt = f"{row['runtime_seconds']:.3f}" if row["runtime_seconds"] is not None else "-"
         print(
             f"{row['method']:24s} | {row['status']:11s} | {t_rmse:>10s} | "
             f"{t_nrmse:>10s} | {size:>4s} | {evals:>6s} | {dev:>6s} | {in_b:>8s} | {rt:>7s}"

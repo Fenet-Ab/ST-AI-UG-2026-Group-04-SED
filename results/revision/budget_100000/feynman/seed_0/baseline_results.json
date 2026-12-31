@@ -1,0 +1,216 @@
+{
+  "schema_version": "2.0-incremental",
+  "configuration": {
+    "benchmarks": [
+      "feynman"
+    ],
+    "equations": null,
+    "seeds": [
+      0
+    ],
+    "sigmas": [
+      0.0
+    ],
+    "pilot_equations": null,
+    "training_subset_size": 1000,
+    "evaluation_budget_per_method": 100000,
+    "methods": [
+      "Full VRC-GP",
+      "Operon",
+      "PySR",
+      "PySR (units)"
+    ],
+    "timeout_seconds": 1800,
+    "training_noise_only": true,
+    "validation_and_test_noise": 0.0
+  },
+  "last_updated_utc": "2026-12-23T22:22:10.549977+00:00",
+  "expected_total_runs": 400,
+  "completed_runs": 400,
+  "remaining_runs": 0,
+  "unique_recorded_runs": 400,
+  "total_csv_rows": 402,
+  "generation_records_written": 20456,
+  "successful_runs": 400,
+  "within_budget_runs": 400,
+  "within_5pct_budget_runs": 400,
+  "failed_runs": 0,
+  "timed_out_runs": 0,
+  "unavailable_runs": 0,
+  "evaluation_budget": 100000,
+  "per_method_summary": {
+    "Full VRC-GP": {
+      "runs": 100,
+      "success": 100,
+      "failed": 0,
+      "timeout": 0,
+      "unavailable": 0,
+      "within_budget": 100,
+      "within_5pct_budget": 100,
+      "mean_test_nrmse": 0.104537,
+      "mean_total_evaluations": 100000.0,
+      "mean_runtime_seconds": 184.8688,
+      "max_rss_mb": 129.36
+    },
+    "Standard GP": {
+      "runs": 0,
+      "success": 0,
+      "failed": 0,
+      "timeout": 0,
+      "unavailable": 0,
+      "within_budget": 0,
+      "within_5pct_budget": 0,
+      "mean_test_nrmse": null,
+      "mean_total_evaluations": null,
+      "mean_runtime_seconds": null,
+      "max_rss_mb": 0.0
+    },
+    "Parsimony Pressure GP": {
+      "runs": 0,
+      "success": 0,
+      "failed": 0,
+      "timeout": 0,
+      "unavailable": 0,
+      "within_budget": 0,
+      "within_5pct_budget": 0,
+      "mean_test_nrmse": null,
+      "mean_total_evaluations": null,
+      "mean_runtime_seconds": null,
+      "max_rss_mb": 0.0
+    },
+    "gplearn": {
+      "runs": 0,
+      "success": 0,
+      "failed": 0,
+      "timeout": 0,
+      "unavailable": 0,
+      "within_budget": 0,
+      "within_5pct_budget": 0,
+      "mean_test_nrmse": null,
+      "mean_total_evaluations": null,
+      "mean_runtime_seconds": null,
+      "max_rss_mb": 0.0
+    },
+    "Operon": {
+      "runs": 100,
+      "success": 100,
+      "failed": 0,
+      "timeout": 0,
+      "unavailable": 0,
+      "within_budget": 100,
+      "within_5pct_budget": 100,
+      "mean_test_nrmse": 0.076065,
+      "mean_total_evaluations": 99994.72,
+      "mean_runtime_seconds": 15.0194,
+      "max_rss_mb": 128.65
+    },
+    "PySR": {
+      "runs": 100,
+      "success": 100,
+      "failed": 0,
+      "timeout": 0,
+      "unavailable": 0,
+      "within_budget": 100,
+      "within_5pct_budget": 100,
+      "mean_test_nrmse": 0.220501,
+      "mean_total_evaluations": 95855.01,
+      "mean_runtime_seconds": 7.8562,
+      "max_rss_mb": 892.74
+    },
+    "PySR (units)": {
+      "runs": 100,
+      "success": 100,
+      "failed": 0,
+      "timeout": 0,
+      "unavailable": 0,
+      "within_budget": 100,
+      "within_5pct_budget": 100,
+      "mean_test_nrmse": 0.543277,
+      "mean_total_evaluations": 95826.85,
+      "mean_runtime_seconds": 7.0601,
+      "max_rss_mb": 910.26
+    },
+    "VRC-GP, no validity handling": {
+      "runs": 0,
+      "success": 0,
+      "failed": 0,
+      "timeout": 0,
+      "unavailable": 0,
+      "within_budget": 0,
+      "within_5pct_budget": 0,
+      "mean_test_nrmse": null,
+      "mean_total_evaluations": null,
+      "mean_runtime_seconds": null,
+      "max_rss_mb": 0.0
+    },
+    "VRC-GP, reject instead of repair": {
+      "runs": 0,
+      "success": 0,
+      "failed": 0,
+      "timeout": 0,
+      "unavailable": 0,
+      "within_budget": 0,
+      "within_5pct_budget": 0,
+      "mean_test_nrmse": null,
+      "mean_total_evaluations": null,
+      "mean_runtime_seconds": null,
+      "max_rss_mb": 0.0
+    },
+    "VRC-GP, target unit ignored": {
+      "runs": 0,
+      "success": 0,
+      "failed": 0,
+      "timeout": 0,
+      "unavailable": 0,
+      "within_budget": 0,
+      "within_5pct_budget": 0,
+      "mean_test_nrmse": null,
+      "mean_total_evaluations": null,
+      "mean_runtime_seconds": null,
+      "max_rss_mb": 0.0
+    },
+    "VRC-GP, linear size penalty": {
+      "runs": 0,
+      "success": 0,
+      "failed": 0,
+      "timeout": 0,
+      "unavailable": 0,
+      "within_budget": 0,
+      "within_5pct_budget": 0,
+      "mean_test_nrmse": null,
+      "mean_total_evaluations": null,
+      "mean_runtime_seconds": null,
+      "max_rss_mb": 0.0
+    },
+    "VRC-GP, no size penalty": {
+      "runs": 0,
+      "success": 0,
+      "failed": 0,
+      "timeout": 0,
+      "unavailable": 0,
+      "within_budget": 0,
+      "within_5pct_budget": 0,
+      "mean_test_nrmse": null,
+      "mean_total_evaluations": null,
+      "mean_runtime_seconds": null,
+      "max_rss_mb": 0.0
+    },
+    "VRC-GP, no constant optimization": {
+      "runs": 0,
+      "success": 0,
+      "failed": 0,
+      "timeout": 0,
+      "unavailable": 0,
+      "within_budget": 0,
+      "within_5pct_budget": 0,
+      "mean_test_nrmse": null,
+      "mean_total_evaluations": null,
+      "mean_runtime_seconds": null,
+      "max_rss_mb": 0.0
+    }
+  },
+  "files": {
+    "baseline_results_csv": "results/revision/budget_100000/feynman/seed_0/baseline_results.csv",
+    "generation_metrics_csv": "results/revision/budget_100000/feynman/seed_0/generation_metrics.csv"
+  }
+}

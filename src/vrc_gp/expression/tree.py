@@ -90,8 +90,20 @@ class ExpressionTree:
             if node.operator == "square":
                 return f"({format_node(node.children[0])})^2"
 
+            if node.operator in {"sin", "cos", "ln", "sqrt", "exp"}:
+                return f"{node.operator}({format_node(node.children[0])})"
+
             left = format_node(node.children[0])
             right = format_node(node.children[1])
+
+            # A power binds tighter than a sign and associates to the right,
+            # so a square or a negative constant as its base needs brackets.
+            base = node.children[0]
+            if node.operator == "^" and (
+                (isinstance(base, OperatorNode) and base.operator == "square")
+                or (isinstance(base, ConstantNode) and base.value < 0)
+            ):
+                left = f"({left})"
 
             return f"({left} {node.operator} {right})"
 

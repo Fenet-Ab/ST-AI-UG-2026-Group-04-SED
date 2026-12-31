@@ -37,9 +37,7 @@ def test_ablation_variant_flags_match_specification():
     assert ABLATION_VARIANTS["full"]["complexity_metric"] == "mdl_bic"
 
 
-@pytest.mark.parametrize(
-    "variant", ["vanilla", "repair_only", "complexity_only", "full"]
-)
+@pytest.mark.parametrize("variant", ["vanilla", "repair_only", "complexity_only", "full"])
 def test_all_four_variants_run_and_record_flags(variant):
     X, y, var_dims = _make_i12_1_data()
     expected = ABLATION_VARIANTS[variant]
@@ -92,6 +90,4 @@ def test_full_variant_has_lower_invalid_rate_than_vanilla():
 def test_unknown_variant_raises_value_error():
     X, y, _ = _make_i12_1_data(n=30)
     with pytest.raises(ValueError, match="Unknown variant"):
-        genetic_programming(
-            X, y, variant="nonexistent", population_size=6, generations=1
-        )
+        genetic_programming(X, y, variant="nonexistent", population_size=6, generations=1)

@@ -1,3 +1,4 @@
+
 """Stage 5: Statistical comparison of the four Stage 4 GP methods.
 
 Uses existing experiment records only. No experiments are rerun.
@@ -18,6 +19,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy.stats import PermutationMethod, rankdata, wilcoxon
+
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
@@ -78,12 +80,15 @@ def load_data():
 
     if len(df) != EXPECTED_RECORDS:
         raise ValueError(
-            f"Expected {EXPECTED_RECORDS} successful records, but found {len(df)}."
+            f"Expected {EXPECTED_RECORDS} successful records, "
+            f"but found {len(df)}."
         )
 
     # Validate methods.
     if set(df["method"].unique()) != set(METHODS):
-        raise ValueError("Unexpected or missing methods in Stage 4 data.")
+        raise ValueError(
+            "Unexpected or missing methods in Stage 4 data."
+        )
 
     # Validate datasets.
     if df["dataset"].nunique() != EXPECTED_DATASETS:
@@ -97,20 +102,28 @@ def load_data():
         df[metric] = pd.to_numeric(df[metric], errors="coerce")
 
         if df[metric].isna().any():
-            raise ValueError(f"Missing or invalid values in {metric}.")
+            raise ValueError(
+                f"Missing or invalid values in {metric}."
+            )
 
         if not np.isfinite(df[metric].to_numpy(dtype=float)).all():
-            raise ValueError(f"Non-finite values found in {metric}.")
+            raise ValueError(
+                f"Non-finite values found in {metric}."
+            )
 
     # Validate unique dataset-seed-method combinations.
     if df.duplicated(PAIRING_KEYS + ["method"]).any():
-        raise ValueError("Duplicate dataset-seed-method records found.")
+        raise ValueError(
+            "Duplicate dataset-seed-method records found."
+        )
 
     # Validate the number of records per dataset and method.
     counts = df.groupby(["dataset", "method"]).size()
 
     if not (counts == len(EXPECTED_SEEDS)).all():
-        raise ValueError("Expected exactly 30 seeds for every dataset and method.")
+        raise ValueError(
+            "Expected exactly 30 seeds for every dataset and method."
+        )
 
     # Validate that every method uses exactly the same seeds
     # for every dataset.
@@ -118,14 +131,16 @@ def load_data():
         for method in METHODS:
             actual_seeds = set(
                 df.loc[
-                    (df["dataset"] == dataset) & (df["method"] == method),
+                    (df["dataset"] == dataset)
+                    & (df["method"] == method),
                     "seed",
                 ].astype(int)
             )
 
             if actual_seeds != EXPECTED_SEEDS:
                 raise ValueError(
-                    f"Unexpected seeds for {dataset}, {method}: {sorted(actual_seeds)}"
+                    f"Unexpected seeds for {dataset}, {method}: "
+                    f"{sorted(actual_seeds)}"
                 )
 
     print("Stage 4 data validation passed.")
@@ -168,13 +183,13 @@ def holm_correction(p_values):
 def compare_pair(df, metric, method_a, method_b):
     """Perform one paired Wilcoxon comparison."""
 
-    a = df[df["method"] == method_a][PAIRING_KEYS + [metric]].rename(
-        columns={metric: "value_a"}
-    )
+    a = df[df["method"] == method_a][
+        PAIRING_KEYS + [metric]
+    ].rename(columns={metric: "value_a"})
 
-    b = df[df["method"] == method_b][PAIRING_KEYS + [metric]].rename(
-        columns={metric: "value_b"}
-    )
+    b = df[df["method"] == method_b][
+        PAIRING_KEYS + [metric]
+    ].rename(columns={metric: "value_b"})
 
     paired = a.merge(
         b,
@@ -189,8 +204,9 @@ def compare_pair(df, metric, method_a, method_b):
             f"{method_a} vs {method_b}; found {len(paired)}."
         )
 
-    differences = paired["value_a"].to_numpy(dtype=float) - paired["value_b"].to_numpy(
-        dtype=float
+    differences = (
+        paired["value_a"].to_numpy(dtype=float)
+        - paired["value_b"].to_numpy(dtype=float)
     )
 
     # Lower metric values indicate better performance.
@@ -260,9 +276,15 @@ def compare_pair(df, metric, method_a, method_b):
 def generate_method_summary(df):
     """Generate descriptive statistics for each method."""
 
-    summary = df.groupby("method")[METRICS].agg(["mean", "std", "median"])
+    summary = (
+        df.groupby("method")[METRICS]
+        .agg(["mean", "std", "median"])
+    )
 
-    summary.columns = [f"{metric}_{stat}" for metric, stat in summary.columns]
+    summary.columns = [
+        f"{metric}_{stat}"
+        for metric, stat in summary.columns
+    ]
 
     summary = summary.reset_index()
 
@@ -296,11 +318,15 @@ def generate_pairwise_tests(df):
             metric_results.append(result)
 
         # Correct the six comparisons separately for each metric.
-        adjusted = holm_correction([result["p_value"] for result in metric_results])
+        adjusted = holm_correction(
+            [result["p_value"] for result in metric_results]
+        )
 
         for result, adjusted_p in zip(metric_results, adjusted):
             result["holm_adjusted_p"] = float(adjusted_p)
-            result["significant_at_0_05"] = bool(adjusted_p < SIGNIFICANCE_LEVEL)
+            result["significant_at_0_05"] = bool(
+                adjusted_p < SIGNIFICANCE_LEVEL
+            )
 
             results.append(result)
 
@@ -320,6 +346,7 @@ def generate_report(summary, tests):
     report_path = OUTPUT_DIR / "STAGE5_STATISTICAL_REPORT.md"
 
     with open(report_path, "w", encoding="utf-8") as f:
+
         f.write("# Stage 5 — Statistical Comparison\n\n")
 
         f.write(
@@ -395,9 +422,13 @@ def generate_report(summary, tests):
 
         f.write("## 5. Main findings\n\n")
 
-        accuracy_tests = tests[tests["metric"].isin(["test_nrmse", "test_nmse"])]
+        accuracy_tests = tests[
+            tests["metric"].isin(["test_nrmse", "test_nmse"])
+        ]
 
-        structure_tests = tests[tests["metric"].isin(["tree_size", "tree_depth"])]
+        structure_tests = tests[
+            tests["metric"].isin(["tree_size", "tree_depth"])
+        ]
 
         if accuracy_tests["significant_at_0_05"].any():
             f.write(
@@ -427,9 +458,14 @@ def generate_report(summary, tests):
         }
 
         def structural_comparisons(metric):
-            subset = structure_tests[structure_tests["metric"] == metric]
+            subset = structure_tests[
+                structure_tests["metric"] == metric
+            ]
 
-            return {(row.method_a, row.method_b): row for row in subset.itertuples()}
+            return {
+                (row.method_a, row.method_b): row
+                for row in subset.itertuples()
+            }
 
         size_results = structural_comparisons("tree_size")
         depth_results = structural_comparisons("tree_depth")

@@ -4,6 +4,11 @@ import time
 import numpy as np
 
 from .base import SymbolicRegressionBaseline
+from .operator_set import GPLEARN_BUILTIN
+
+
+MAX_EXPONENT_INPUT = 700.0
+MAX_VALUE = 1e100
 
 
 def is_gplearn_available() -> bool:
@@ -11,17 +16,43 @@ def is_gplearn_available() -> bool:
     try:
         # pyrefly: ignore[missing-import]
         import gplearn.genetic  # noqa: F401
-
         # pyrefly: ignore[missing-import]
         import gplearn.fitness  # noqa: F401
-
         return True
     except ImportError:
         return False
 
 
-class _BudgetReached(Exception):
-    """Internal stop signal when gplearn hits max_evaluations."""
+def _bounded(values):
+    return np.clip(np.nan_to_num(values, nan=0.0), -MAX_VALUE, MAX_VALUE)
+
+
+def _protected_exp(x):
+    return np.exp(np.clip(x, -MAX_EXPONENT_INPUT, MAX_EXPONENT_INPUT))
+
+
+def _protected_square(x):
+    with np.errstate(over="ignore", invalid="ignore"):
+        return _bounded(np.square(x))
+
+
+def _protected_pow(base, exponent):
+    with np.errstate(all="ignore"):
+        return _bounded(np.power(base, exponent))
+
+
+def shared_function_set():
+    """Return gplearn functions covering the operator set of all methods."""
+    # pyrefly: ignore[missing-import]
+    from gplearn.functions import make_function
+
+    return GPLEARN_BUILTIN + (
+        make_function(function=_protected_exp, name="exp", arity=1, wrap=False),
+        make_function(
+            function=_protected_square, name="square", arity=1, wrap=False
+        ),
+        make_function(function=_protected_pow, name="pow", arity=2, wrap=False),
+    )
 
 
 class GPLearnBaseline(SymbolicRegressionBaseline):
@@ -38,17 +69,13 @@ class GPLearnBaseline(SymbolicRegressionBaseline):
         generations=20,
         tournament_size=3,
         parsimony_coefficient=0.001,
-        function_set=("add", "sub", "mul", "div"),
         random_seed=42,
         max_evaluations=None,
     ):
         super().__init__()
 
         if max_evaluations is not None:
-            if (
-                not isinstance(max_evaluations, (int, np.integer))
-                or max_evaluations < 1
-            ):
+            if not isinstance(max_evaluations, (int, np.integer)) or max_evaluations < 1:
                 raise ValueError("max_evaluations must be a positive integer or None.")
             max_evaluations = int(max_evaluations)
 
@@ -56,7 +83,6 @@ class GPLearnBaseline(SymbolicRegressionBaseline):
         self.generations = generations
         self.tournament_size = tournament_size
         self.parsimony_coefficient = parsimony_coefficient
-        self.function_set = tuple(function_set)
         self.random_seed = random_seed
         self.max_evaluations = max_evaluations
 
@@ -66,14 +92,12 @@ class GPLearnBaseline(SymbolicRegressionBaseline):
         self.total_evaluations = 0
         self.budget_exhausted = False
         self.depth = None
-        self.peak_memory_mb = None
         self.generation_log = []
 
     def fit(self, X, y):
         try:
             # pyrefly: ignore[missing-import]
             from gplearn.fitness import make_fitness
-
             # pyrefly: ignore[missing-import]
             from gplearn.genetic import SymbolicRegressor
         except ImportError as exc:
@@ -96,7 +120,6 @@ class GPLearnBaseline(SymbolicRegressionBaseline):
         self.total_evaluations = 0
         self.budget_exhausted = False
         self.depth = None
-        self.peak_memory_mb = None
         self.generation_log = []
 
         # Compute a conservative generation count so gplearn usually finishes
@@ -151,7 +174,7 @@ class GPLearnBaseline(SymbolicRegressionBaseline):
             generations=effective_generations,
             tournament_size=min(self.tournament_size, effective_population),
             parsimony_coefficient=self.parsimony_coefficient,
-            function_set=self.function_set,
+            function_set=shared_function_set(),
             metric=metric,
             random_state=self.random_seed,
             n_jobs=1,
@@ -166,7 +189,9 @@ class GPLearnBaseline(SymbolicRegressionBaseline):
         self.complexity = (
             int(getattr(program, "length_", 0)) if program is not None else None
         )
-        self.depth = int(getattr(program, "depth_", 0)) if program is not None else None
+        self.depth = (
+            int(getattr(program, "depth_", 0)) if program is not None else None
+        )
 
         preds = self.predict(X)
         self.best_rmse = float(np.sqrt(np.mean((preds - y) ** 2)))
@@ -209,7 +234,6 @@ class GPLearnBaseline(SymbolicRegressionBaseline):
             "depth": self.depth,
             "runtime_seconds": self.runtime,
             "mean_generation_time_seconds": None,
-            "peak_memory_mb": self.peak_memory_mb,
             "train_rmse": self.best_rmse,
             "function_evaluations": self.function_evaluations,
             "gradient_evaluations": self.gradient_evaluations,

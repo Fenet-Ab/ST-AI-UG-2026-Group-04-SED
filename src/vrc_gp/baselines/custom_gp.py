@@ -35,11 +35,16 @@ class CustomGPBaseline(SymbolicRegressionBaseline):
         constant_optimization_rate=0.0,
         constant_optimization_iterations=15,
         variable_dimensions=None,
+        target_dimension=None,
+        reject_invalid=False,
+        unique_population=False,
     ):
         super().__init__()
 
         if method not in ("standard", "parsimony", "full"):
-            raise ValueError("method must be 'standard', 'parsimony', or 'full'.")
+            raise ValueError(
+                "method must be 'standard', 'parsimony', or 'full'."
+            )
 
         self.method = method
         self.population_size = population_size
@@ -59,6 +64,9 @@ class CustomGPBaseline(SymbolicRegressionBaseline):
         self.constant_optimization_rate = constant_optimization_rate
         self.constant_optimization_iterations = constant_optimization_iterations
         self.variable_dimensions = variable_dimensions
+        self.target_dimension = target_dimension
+        self.reject_invalid = reject_invalid
+        self.unique_population = unique_population
 
         self.best_rmse = None
         self.history = None
@@ -71,7 +79,6 @@ class CustomGPBaseline(SymbolicRegressionBaseline):
         self.invalid_rate_before_pct = None
         self.invalid_rate_after_pct = None
         self.repair_success_rate = None
-        self.peak_memory_mb = None
         self.mean_generation_time_seconds = None
         self.generation_log = []
 
@@ -96,23 +103,15 @@ class CustomGPBaseline(SymbolicRegressionBaseline):
             default_variant = "full"
 
         return {
-            "use_repair": default_repair
-            if self.use_repair is None
-            else self.use_repair,
+            "use_repair": default_repair if self.use_repair is None else self.use_repair,
             "complexity_weight": (
-                default_weight
-                if self.complexity_weight is None
-                else self.complexity_weight
+                default_weight if self.complexity_weight is None else self.complexity_weight
             ),
             "complexity_metric": (
-                default_metric
-                if self.complexity_metric is None
-                else self.complexity_metric
+                default_metric if self.complexity_metric is None else self.complexity_metric
             ),
             "use_complexity": (
-                default_use_complexity
-                if self.use_complexity is None
-                else self.use_complexity
+                default_use_complexity if self.use_complexity is None else self.use_complexity
             ),
             "variant": default_variant if self.variant is None else self.variant,
         }
@@ -146,6 +145,9 @@ class CustomGPBaseline(SymbolicRegressionBaseline):
             constant_optimization_method=self.constant_optimization_method,
             max_evaluations=self.max_evaluations,
             variable_dimensions=self.variable_dimensions,
+            target_dimension=self.target_dimension,
+            reject_invalid=self.reject_invalid,
+            unique_population=self.unique_population,
             variant=resolved["variant"],
             use_complexity=resolved["use_complexity"],
             complexity_metric=resolved["complexity_metric"],
@@ -164,9 +166,10 @@ class CustomGPBaseline(SymbolicRegressionBaseline):
         self.invalid_rate_before_pct = float(
             self.diagnostics["invalid_rate_before_pct"]
         )
-        self.invalid_rate_after_pct = float(self.diagnostics["invalid_rate_after_pct"])
+        self.invalid_rate_after_pct = float(
+            self.diagnostics["invalid_rate_after_pct"]
+        )
         self.repair_success_rate = self.diagnostics["repair_success_rate"]
-        self.peak_memory_mb = float(self.diagnostics.get("peak_memory_mb", 0.0))
         self.mean_generation_time_seconds = float(
             self.diagnostics.get("mean_generation_time_seconds", 0.0)
         )
@@ -212,7 +215,6 @@ class CustomGPBaseline(SymbolicRegressionBaseline):
             "depth": self.depth,
             "runtime_seconds": self.runtime,
             "mean_generation_time_seconds": self.mean_generation_time_seconds,
-            "peak_memory_mb": self.peak_memory_mb,
             "train_rmse": self.best_rmse,
             "function_evaluations": self.function_evaluations,
             "gradient_evaluations": self.gradient_evaluations,
@@ -243,13 +245,14 @@ class ParsimonyPressureGPBaseline(CustomGPBaseline):
 
 
 class FullVRCGPBaseline(CustomGPBaseline):
-    """Full VRC-GP with repair, MDL/BIC complexity, and budgeted L-BFGS-B."""
+    """Repair, MDL/BIC objective, constant fitting, no copies of expressions."""
 
     def __init__(
         self,
-        constant_optimization_method="l-bfgs-b",
+        constant_optimization_method="levenberg-marquardt",
         constant_optimization_rate=0.05,
         constant_optimization_iterations=5,
+        unique_population=True,
         **kwargs,
     ):
         super().__init__(
@@ -257,5 +260,6 @@ class FullVRCGPBaseline(CustomGPBaseline):
             constant_optimization_method=constant_optimization_method,
             constant_optimization_rate=constant_optimization_rate,
             constant_optimization_iterations=constant_optimization_iterations,
+            unique_population=unique_population,
             **kwargs,
         )

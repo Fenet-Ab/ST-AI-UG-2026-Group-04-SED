@@ -19,30 +19,23 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from src.vrc_gp.data_loader import load_units
 from src.vrc_gp.expression.evaluator import evaluate
 from src.vrc_gp.expression.repair import repair_expression
+from src.vrc_gp.expression.unit_bridge import UnitBridge
 from src.vrc_gp.expression.validation import validate_expression, is_valid
 from src.vrc_gp.gp.initialization import initialize_population
 from src.vrc_gp.gp.operators import crossover, mutate
 
 
-DIMENSIONS_PATH = (
-    PROJECT_ROOT / "data" / "evaluation" / "feynman" / "variable_dimensions_preview.json"
-)
-OUTPUT_JSON = PROJECT_ROOT / "results" / "repair_verification_10000.json"
-OUTPUT_CSV = PROJECT_ROOT / "results" / "repair_verification_10000_summary.csv"
+OUTPUT_JSON = PROJECT_ROOT / "results" / "repair_verification_target_unit.json"
+OUTPUT_CSV = PROJECT_ROOT / "results" / "repair_verification_target_unit.csv"
 
 PROBLEMS = ["I.12.1", "I.14.3", "I.43.16", "II.38.14"]
 TOTAL_OPERATIONS = 10_000
 MAX_DEPTH = 4
 POOL_SIZE = 120
 RANDOM_SEED = 42
-
-
-def load_variable_dimensions(problem_id, dim_data):
-    entry = dim_data[problem_id]
-    names = entry["input_variables"]
-    return [tuple(entry["input_dimensions"][name]) for name in names]
 
 
 def make_stress_inputs(n_variables, rng):
@@ -60,9 +53,6 @@ def make_stress_inputs(n_variables, rng):
 def run_verification():
     random.seed(RANDOM_SEED)
     np_rng = np.random.default_rng(RANDOM_SEED)
-
-    with open(DIMENSIONS_PATH, encoding="utf-8") as f:
-        dim_data = json.load(f)
 
     ops_per_problem = TOTAL_OPERATIONS // len(PROBLEMS)
     remainder = TOTAL_OPERATIONS % len(PROBLEMS)
@@ -83,9 +73,15 @@ def run_verification():
     total_non_finite_repaired = 0
 
     for idx, problem_id in enumerate(PROBLEMS):
-        var_dims = load_variable_dimensions(problem_id, dim_data)
+        var_dims, target_dim = load_units(problem_id, "feynman")
         n_vars = len(var_dims)
         X = make_stress_inputs(n_vars, np_rng)
+        # The stress inputs contain zeros. When the target unit can only be
+        # formed by dividing by an input, no safe expression has that unit, and
+        # only consistency inside the tree is required.
+        target_reachable = UnitBridge(var_dims, X).can_reach(target_dim)
+        if not target_reachable:
+            target_dim = None
         n_ops = ops_per_problem + (1 if idx < remainder else 0)
 
         pool = initialize_population(
@@ -128,6 +124,7 @@ def run_verification():
                 X,
                 max_depth=MAX_DEPTH,
                 variable_dimensions=var_dims,
+                target_dimension=target_dim,
             )
             if not before["is_valid"]:
                 invalid_before += 1
@@ -144,6 +141,7 @@ def run_verification():
                 X=X,
                 max_depth=MAX_DEPTH,
                 variable_dimensions=var_dims,
+                target_dimension=target_dim,
             )
 
             if repair_log:
@@ -166,11 +164,13 @@ def run_verification():
                 X,
                 max_depth=MAX_DEPTH,
                 variable_dimensions=var_dims,
+                target_dimension=target_dim,
             )
             valid_flag = is_valid(
                 repaired_tree,
                 X=X,
                 variable_dimensions=var_dims,
+                target_dimension=target_dim,
                 max_depth=MAX_DEPTH,
             )
 
@@ -198,6 +198,7 @@ def run_verification():
         per_problem_results.append({
             "problem": problem_id,
             "n_variables": n_vars,
+            "target_unit_reachable": target_reachable,
             "total_operations": n_ops,
             "crossover_operations": crossover_ops,
             "mutation_operations": mutation_ops,

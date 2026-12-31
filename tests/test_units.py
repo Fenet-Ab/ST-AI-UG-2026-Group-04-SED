@@ -78,3 +78,17 @@ class TestDimensionalValidation(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_rounding_error_of_an_exponent_does_not_enter_the_unit():
+    from src.vrc_gp.expression.nodes import (
+        ConstantNode, OperatorNode, VariableNode,
+    )
+    from src.vrc_gp.expression.units import infer_dimension
+
+    # 3 * 4e-10 exceeds the comparison tolerance of 1e-9.
+    base_unit = (-3.0, 1.0, 4.0, 2.0, 0.0, 0.0, 0.0)
+    power = OperatorNode("^", [VariableNode(0), ConstantNode(-4.0e-10)])
+    sine = OperatorNode("sin", [power])
+    assert infer_dimension(power, [base_unit]) == (0.0,) * 7
+    assert infer_dimension(sine, [base_unit]) == (0.0,) * 7

@@ -240,8 +240,9 @@ def parse_ground_truth(tokens):
     Reconstruct a reference equation from ground_truth.json tokens.
     """
 
+    # SRToolkit writes unary minus as the token "u-".
     expression = " ".join(
-        str(token) for token in tokens
+        "-" if token == "u-" else str(token) for token in tokens
     )
 
     expression = expression.replace("^", "**")

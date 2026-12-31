@@ -1,18 +1,21 @@
-"""Resumable symbolic regression benchmark with persistent workers and incremental I/O.
+"""Resumable symbolic regression benchmark with persistent workers.
 
-Key operational properties:
-- Appends result rows directly to baseline_results.csv (O(1) RAM, O(N) disk writes).
-- Appends generation rows directly to generation_metrics.csv, deduplicated per run key.
-- Keeps baseline_results.json as a lightweight checkpoint and running summary only.
-- Reuses persistent spawned workers (separate phase for PySR/Julia) with periodic
-  restarts so Julia boots once per worker lifetime instead of once per run.
-- Polls active workers via connection.wait(timeout=0.05) instead of sleep(0.2).
-- Retains failed and timed-out rows in CSV and retries them automatically on resume.
-- Preserves all scientific settings: 112 equations, 5 methods, seeds 0-29,
-  sigmas {0, 0.01, 0.05}, full training split (--subset-size 1000000), budget 1000.
+Methods, their settings and the ablation variants are defined in
+configs/benchmark_methods.py. Every run records accuracy inside and outside
+the training range, expression size, recovery of the true equation, and
+whether the expression's units are correct.
+
+Operational properties:
+- Appends result rows directly to baseline_results.csv and generation rows to
+  generation_metrics.csv, so memory use does not grow with the run count.
+- Keeps baseline_results.json as a checkpoint and running summary.
+- Reuses persistent spawned workers, restarted periodically. Methods that need
+  Julia run in their own phase with their own worker limit.
+- Retains failed and timed-out rows and retries them on resume.
 """
 
 import argparse
+import contextlib
 import csv
 import datetime as dt
 import gc
@@ -35,27 +38,42 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from src.vrc_gp.baselines import (
-    StandardGPBaseline,
-    ParsimonyPressureGPBaseline,
-    FullVRCGPBaseline,
-    GPLearnBaseline,
-    PySRBaseline,
-    RESULT_FIELDS,
-    evaluate_baseline,
+from configs.benchmark_methods import (
+    ABLATION_METHODS,
+    COMPARISON_METHODS,
+    CONTAINER_METHODS,
+    JULIA_METHODS,
+    METHOD_NAMES,
+    create_method,
+    requires_units,
 )
-from src.vrc_gp.data_loader import load_problem
+from src.vrc_gp.baselines import RESULT_FIELDS, evaluate_baseline
+from src.vrc_gp.data_loader import (
+    DATA_DIRS,
+    list_problems,
+    load_problem,
+    load_units,
+)
 
-
-DIMENSIONS_DIR = PROJECT_ROOT / "data" / "evaluation"
-
-METHOD_NAMES = [
-    "Standard GP",
-    "Parsimony Pressure GP",
-    "Full VRC-GP",
-    "gplearn",
-    "PySR",
-]
+METHOD_GROUPS = {
+    "comparison": COMPARISON_METHODS,
+    "ablation": ["Full VRC-GP", *ABLATION_METHODS],
+    "all": METHOD_NAMES,
+    # Subsets for repeating only what a change affects.
+    "in_house_comparison": [
+        "Full VRC-GP", "Standard GP", "Parsimony Pressure GP",
+    ],
+    "in_house": [
+        "Full VRC-GP", "Standard GP", "Parsimony Pressure GP",
+        *ABLATION_METHODS,
+    ],
+    "vrc_gp": ["Full VRC-GP"],
+    "pysr": ["PySR", "PySR (units)"],
+    "udsr": ["uDSR"],
+    "ai_feynman": ["AI Feynman"],
+    # For budgets at which running every method takes too long.
+    "strongest": ["Full VRC-GP", "Operon", "PySR", "PySR (units)"],
+}
 
 IDENTITY_FIELDS = [
     "benchmark",
@@ -77,78 +95,11 @@ GENERATION_FIELDS = IDENTITY_FIELDS + [
     "best_size",
     "best_depth",
     "time_seconds",
-    "memory_current_mb",
-    "memory_peak_mb",
     "total_evaluations",
 ]
 assert len(GENERATION_FIELDS) == len(set(GENERATION_FIELDS)), (
     "Duplicate column in GENERATION_FIELDS"
 )
-
-
-# ---------------------------------------------------------------------
-# Dataset and baseline helpers
-# ---------------------------------------------------------------------
-
-def load_dimensions(benchmark):
-    path = DIMENSIONS_DIR / benchmark / "variable_dimensions_preview.json"
-    with path.open(encoding="utf-8") as f:
-        return json.load(f)
-
-
-def discover_equations(benchmark):
-    path = DIMENSIONS_DIR / benchmark / "ground_truth.json"
-    with path.open(encoding="utf-8") as f:
-        metadata = json.load(f)
-    return sorted(metadata.keys())
-
-
-def get_variable_dimensions(dimensions, equation):
-    entry = dimensions[equation]
-    variable_names = entry["input_variables"]
-    dimension_map = entry["input_dimensions"]
-    return [
-        tuple(float(value) for value in dimension_map[name])
-        for name in variable_names
-    ]
-
-
-def create_methods(seed, variable_dimensions, budget):
-    """Create fresh baseline instances for one experiment."""
-    common = {
-        "population_size": 30,
-        "generations": 50,
-        "max_depth": 5,
-        "random_seed": seed,
-        "max_evaluations": budget,
-    }
-
-    return {
-        "Standard GP": StandardGPBaseline(
-            **common,
-            variable_dimensions=variable_dimensions,
-        ),
-        "Parsimony Pressure GP": ParsimonyPressureGPBaseline(
-            **common,
-            variable_dimensions=variable_dimensions,
-        ),
-        "Full VRC-GP": FullVRCGPBaseline(
-            **common,
-            variable_dimensions=variable_dimensions,
-            constant_optimization_rate=0.05,
-            constant_optimization_iterations=5,
-        ),
-        "gplearn": GPLearnBaseline(
-            population_size=40,
-            generations=25,
-            random_seed=seed,
-            max_evaluations=budget,
-        ),
-        "PySR": PySRBaseline(
-            random_seed=seed,
-            max_evaluations=budget,
-        ),
-    }
 
 
 # ---------------------------------------------------------------------
@@ -256,40 +207,76 @@ def _extract_compact_summary(row, budget):
     )
 
 
+def drop_incomplete_rows(path, keep=lambda key: True):
+    """Remove rows cut off by an interrupted write, and rows keep() rejects.
+
+    Returns the number of removed rows. The file is replaced atomically, and
+    only if a row was removed.
+    """
+    with path.open("rb") as f:
+        f.seek(-1, 2)
+        ends_with_newline = f.read(1) == b"\n"
+
+    temporary = path.with_name(path.name + ".tmp")
+    removed = 0
+    with path.open("r", newline="", encoding="utf-8") as source, \
+            temporary.open("w", newline="", encoding="utf-8") as target:
+        reader = csv.DictReader(source)
+        writer = csv.DictWriter(target, fieldnames=reader.fieldnames)
+        writer.writeheader()
+        row = next(reader, None)
+        while row is not None:
+            following = next(reader, None)
+            complete = (
+                None not in row
+                and None not in row.values()
+                and (following is not None or ends_with_newline)
+            )
+            try:
+                complete = complete and keep(make_run_key(row))
+            except ValueError:
+                complete = False
+            if complete:
+                writer.writerow(row)
+            else:
+                removed += 1
+            row = following
+
+    if removed:
+        temporary.replace(path)
+    else:
+        temporary.unlink()
+    return removed
+
+
 def scan_existing_results(csv_path, generation_csv_path, budget):
-    """Stream existing CSVs to recover completed keys and compact summary state."""
+    """Stream existing CSVs to recover completed keys and compact summary state.
+
+    Cut-off rows are removed first. Generation rows are kept only for completed
+    runs, because every other run will be repeated and will log them again.
+    """
     completed = set()
     latest_by_key = {}
     logged_gen_runs = set()
     total_csv_rows = 0
     total_gen_rows = 0
-    skipped_malformed = 0
 
-    if csv_path.exists() and csv_path.stat().st_size > 0:
-        with csv_path.open("r", newline="", encoding="utf-8") as f:
-            reader = csv.DictReader(f)
-            for row in reader:
-                try:
-                    key = make_run_key(row)
-                except (KeyError, TypeError, ValueError):
-                    skipped_malformed += 1
-                    continue
-                total_csv_rows += 1
-                latest_by_key[key] = _extract_compact_summary(row, budget)
-                if row.get("status") in ("success", "unavailable"):
-                    completed.add(key)
+    removed_rows = drop_incomplete_rows(csv_path)
+    with csv_path.open("r", newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            key = make_run_key(row)
+            total_csv_rows += 1
+            latest_by_key[key] = _extract_compact_summary(row, budget)
+            if row["status"] in ("success", "unavailable"):
+                completed.add(key)
 
-    if generation_csv_path.exists() and generation_csv_path.stat().st_size > 0:
-        with generation_csv_path.open("r", newline="", encoding="utf-8") as f:
-            reader = csv.DictReader(f)
-            for row in reader:
-                try:
-                    key = make_run_key(row)
-                except (KeyError, TypeError, ValueError):
-                    skipped_malformed += 1
-                    continue
-                total_gen_rows += 1
-                logged_gen_runs.add(key)
+    removed_rows += drop_incomplete_rows(
+        generation_csv_path, keep=completed.__contains__
+    )
+    with generation_csv_path.open("r", newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            total_gen_rows += 1
+            logged_gen_runs.add(make_run_key(row))
 
     return (
         completed,
@@ -297,7 +284,7 @@ def scan_existing_results(csv_path, generation_csv_path, budget):
         logged_gen_runs,
         total_csv_rows,
         total_gen_rows,
-        skipped_malformed,
+        removed_rows,
     )
 
 
@@ -539,7 +526,6 @@ def _execute_one_task(task):
         sigma,
         seed,
         method_name,
-        variable_dimensions,
         subset_limit,
         budget,
     ) = task
@@ -547,7 +533,7 @@ def _execute_one_task(task):
     noise_std = None
     subset_size = 0
     data = X_train = y_train_fit = X_val = y_val = X_test = y_test = None
-    X_search = y_search = methods = model = None
+    X_search = y_search = model = None
 
     try:
         # Fully reset random state before each task so workers never leak RNG state.
@@ -578,25 +564,41 @@ def _execute_one_task(task):
         X_search = np.array(X_train[indices], dtype=float, copy=True)
         y_search = np.array(y_train_fit[indices], dtype=float, copy=True)
 
-        if len(variable_dimensions) != X_search.shape[1]:
+        variable_dimensions, target_dimension = load_units(equation, benchmark)
+        if (
+            variable_dimensions is not None
+            and len(variable_dimensions) != X_search.shape[1]
+        ):
             raise ValueError(
                 "Dimension metadata does not match the number of input columns."
             )
 
-        methods = create_methods(seed, variable_dimensions, budget)
-        model = methods[method_name]
-
-        result = evaluate_baseline(
-            name=method_name,
-            model=model,
-            X_train=X_search,
-            y_train=y_search,
-            X_val=X_val,
-            y_val=y_val,
-            X_test=X_test,
-            y_test=y_test,
-            max_evaluations=budget,
+        model = create_method(
+            method_name,
+            seed=seed,
+            budget=budget,
+            variable_dimensions=variable_dimensions,
+            target_dimension=target_dimension,
         )
+        X_extra, y_extra = data["extrapolation"] or (None, None)
+
+        # The search prints its progress; only one line per run is logged.
+        with contextlib.redirect_stdout(io.StringIO()):
+            result = evaluate_baseline(
+                name=method_name,
+                model=model,
+                X_train=X_search,
+                y_train=y_search,
+                X_val=X_val,
+                y_val=y_val,
+                X_test=X_test,
+                y_test=y_test,
+                max_evaluations=budget,
+                X_extrapolation=X_extra,
+                y_extrapolation=y_extra,
+                variable_dimensions=variable_dimensions,
+                target_dimension=target_dimension,
+            )
 
         identity = {
             "benchmark": benchmark,
@@ -635,7 +637,7 @@ def _execute_one_task(task):
     finally:
         # Release all per-task references so memory does not accumulate across tasks.
         del data, X_train, y_train_fit, X_val, y_val, X_test, y_test
-        del X_search, y_search, methods, model
+        del X_search, y_search, model
         gc.collect()
 
 
@@ -827,21 +829,10 @@ def run_task_phase(
                 elapsed = time.monotonic() - worker["started_at"]
 
                 if id(worker) in ready_workers:
+                    worker["current_task"] = None
                     try:
                         payload = worker["res_conn"].recv()
-                        worker["current_task"] = None
-          
-          
-                        worker["started_at"] = None
-                        worker["tasks_done"] += 1
-                        record_callback(payload)
-
-                        # Periodic restart for memory hygiene.
-                        if worker["tasks_done"] >= worker_max_tasks:
-                            stop_worker(worker, force=False)
-                            to_remove.append(worker)
                     except (EOFError, OSError) as exc:
-                        worker["current_task"] = None
                         stop_worker(worker, force=True)
                         to_remove.append(worker)
                         failed = make_failed_row(
@@ -859,6 +850,19 @@ def run_task_phase(
                             "result": failed,
                             "generation_records": [],
                         })
+                        continue
+
+                    worker["started_at"] = None
+                    worker["tasks_done"] += 1
+                    # Outside the try block: an error while saving, such as a
+                    # full disk, must stop the session, not count as a failure
+                    # of the method.
+                    record_callback(payload)
+
+                    # Periodic restart for memory hygiene.
+                    if worker["tasks_done"] >= worker_max_tasks:
+                        stop_worker(worker, force=False)
+                        to_remove.append(worker)
                     continue
 
                 if elapsed > timeout_seconds:
@@ -928,7 +932,7 @@ def main():
     parser.add_argument(
         "--benchmarks",
         nargs="+",
-        choices=["feynman", "nguyen"],
+        choices=sorted(DATA_DIRS),
         default=["feynman", "nguyen"],
     )
     parser.add_argument(
@@ -962,7 +966,13 @@ def main():
         nargs="+",
         choices=METHOD_NAMES,
         default=None,
-        help="Optional subset of methods (default: all 5).",
+        help="Explicit list of methods. Overrides --method-group.",
+    )
+    parser.add_argument(
+        "--method-group",
+        choices=sorted(METHOD_GROUPS),
+        default="comparison",
+        help="Predefined list of methods (default: comparison).",
     )
     parser.add_argument(
         "--subset-size",
@@ -970,12 +980,25 @@ def main():
         default=1000000,
         help="Maximum training examples. Large value uses the full training split.",
     )
-    parser.add_argument("--budget", type=int, default=1000)
+    parser.add_argument("--budget", type=int, default=10_000)
     parser.add_argument(
         "--max-workers",
         type=int,
         default=1,
         help="Number of parallel worker processes (default: 1 for RAM safety).",
+    )
+    parser.add_argument(
+        "--julia-workers",
+        type=int,
+        default=1,
+        help="Parallel workers for PySR, about 1 GB of memory each.",
+    )
+    parser.add_argument(
+        "--container-workers",
+        type=int,
+        default=2,
+        help="Parallel containers for uDSR and AI Feynman, up to 1.5 GB of "
+        "memory each.",
     )
     parser.add_argument(
         "--timeout-seconds",
@@ -1023,6 +1046,8 @@ def main():
         args.subset_size,
         args.budget,
         args.max_workers,
+        args.julia_workers,
+        args.container_workers,
         args.timeout_seconds,
         args.worker_max_tasks,
         args.pysr_worker_max_tasks,
@@ -1049,7 +1074,7 @@ def main():
     if args.pilot_equations is not None and args.pilot_equations < 1:
         parser.error("pilot-equations must be positive.")
 
-    selected_methods = args.methods if args.methods is not None else METHOD_NAMES
+    selected_methods = args.methods or METHOD_GROUPS[args.method_group]
 
     output_dir = Path(args.output_dir)
     csv_path = output_dir / "baseline_results.csv"
@@ -1065,10 +1090,7 @@ def main():
         "training_subset_size": args.subset_size,
         "evaluation_budget_per_method": args.budget,
         "methods": selected_methods,
-        "max_workers": args.max_workers,
         "timeout_seconds": args.timeout_seconds,
-        "worker_max_tasks": args.worker_max_tasks,
-        "pysr_worker_max_tasks": args.pysr_worker_max_tasks,
         "training_noise_only": True,
         "validation_and_test_noise": 0.0,
     }
@@ -1099,7 +1121,7 @@ def main():
         logged_gen_runs,
         total_csv_rows,
         total_gen_rows,
-        skipped_malformed,
+        removed_rows,
     ) = scan_existing_results(csv_path, generation_csv_path, args.budget)
 
     if completed or total_csv_rows:
@@ -1107,8 +1129,8 @@ def main():
             f"Resumed: {len(completed)} completed runs, "
             f"{total_csv_rows} CSV rows, {total_gen_rows} generation rows."
         )
-    if skipped_malformed:
-        print(f"Warning: skipped {skipped_malformed} malformed trailing row(s).")
+    if removed_rows:
+        print(f"Removed {removed_rows} incomplete or superseded row(s).")
 
     # -------------------------------------------------------------
     # Build equation worklist
@@ -1122,7 +1144,7 @@ def main():
                     f"Invalid equation '{spec}'. Use benchmark/equation."
                 )
             benchmark, equation = spec.split("/", 1)
-            if benchmark not in ("feynman", "nguyen"):
+            if benchmark not in DATA_DIRS:
                 parser.error(f"Unknown benchmark in '{spec}'.")
             worklist_by_benchmark.setdefault(benchmark, []).append(equation)
 
@@ -1136,22 +1158,24 @@ def main():
     # phase and its memory is completely freed before/after Python-only phases.
     python_tasks = []
     pysr_tasks = []
+    container_tasks = []
     expected_total = 0
 
     for benchmark, requested_equations in worklist_by_benchmark.items():
         print(f"\nDiscovering {benchmark} equations...")
-        available = discover_equations(benchmark)
-        dimensions = load_dimensions(benchmark)
+        available = list_problems(benchmark)
+        methods = [
+            name for name in selected_methods
+            if benchmark == "feynman" or not requires_units(name)
+        ]
 
         if requested_equations is not None:
             missing = [
-                eq
-                for eq in requested_equations
-                if eq not in available or eq not in dimensions
+                eq for eq in requested_equations if eq not in available
             ]
             if missing:
                 parser.error(
-                    f"Unknown {benchmark} equation(s) or missing dimensions: {missing}"
+                    f"Unknown {benchmark} equation(s): {missing}"
                 )
             equations = requested_equations
         else:
@@ -1164,13 +1188,12 @@ def main():
             len(equations)
             * len(args.sigmas)
             * len(args.seeds)
-            * len(selected_methods)
+            * len(methods)
         )
 
         for equation in equations:
-            variable_dimensions = get_variable_dimensions(dimensions, equation)
             for sigma in args.sigmas:
-                for method_name in selected_methods:
+                for method_name in methods:
                     for seed in args.seeds:
                         key = (
                             benchmark,
@@ -1188,22 +1211,25 @@ def main():
                             float(sigma),
                             int(seed),
                             method_name,
-                            variable_dimensions,
                             args.subset_size,
                             args.budget,
                         )
-                        if method_name == "PySR":
+                        if method_name in JULIA_METHODS:
                             pysr_tasks.append(task)
+                        elif method_name in CONTAINER_METHODS:
+                            container_tasks.append(task)
                         else:
                             python_tasks.append(task)
 
-    total_pending = len(python_tasks) + len(pysr_tasks)
+    total_pending = (
+        len(python_tasks) + len(pysr_tasks) + len(container_tasks)
+    )
     print("\n" + "=" * 85)
     print("INCREMENTAL PERSISTENT-WORKER FULL BENCHMARK")
     print("=" * 85)
     print(f"Expected total runs:    {expected_total}")
     print(f"Already completed:      {len(completed)}")
-    print(f"Pending runs:           {total_pending} (Python={len(python_tasks)}, PySR={len(pysr_tasks)})")
+    print(f"Pending runs:           {total_pending} (Python={len(python_tasks)}, PySR={len(pysr_tasks)}, containers={len(container_tasks)})")
     print(f"Workers:                {args.max_workers}")
     print(f"Worker restart (Py/SR): {args.worker_max_tasks} / {args.pysr_worker_max_tasks} tasks")
     print(f"Timeout per method:     {args.timeout_seconds} seconds")
@@ -1291,7 +1317,7 @@ def main():
     try:
         # Phase 1: Pure-Python / C baselines (low memory footprint).
         run_task_phase(
-            phase_name="Python baselines (Standard GP, Parsimony, Full VRC-GP, gplearn)",
+            phase_name="Methods without Julia",
             phase_tasks=python_tasks,
             max_workers=args.max_workers,
             worker_max_tasks=args.worker_max_tasks,
@@ -1304,8 +1330,19 @@ def main():
         run_task_phase(
             phase_name="PySR (persistent Julia worker)",
             phase_tasks=pysr_tasks,
-            max_workers=args.max_workers,
+            max_workers=args.julia_workers,
             worker_max_tasks=args.pysr_worker_max_tasks,
+            timeout_seconds=args.timeout_seconds,
+            record_callback=record_result,
+            stop_limit_reached=stop_limit_reached,
+        )
+
+        # Phase 3: tools with outdated dependencies, one container per run.
+        run_task_phase(
+            phase_name="Methods in containers",
+            phase_tasks=container_tasks,
+            max_workers=args.container_workers,
+            worker_max_tasks=args.worker_max_tasks,
             timeout_seconds=args.timeout_seconds,
             record_callback=record_result,
             stop_limit_reached=stop_limit_reached,

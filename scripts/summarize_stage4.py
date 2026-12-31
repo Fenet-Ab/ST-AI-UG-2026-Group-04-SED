@@ -1,9 +1,11 @@
+
 """Summarize Stage 4 VRC-GP results using mean and standard deviation."""
 
 import argparse
 from pathlib import Path
 
 import pandas as pd
+
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
@@ -39,7 +41,9 @@ def load_results(path):
     """Load successful experiment runs."""
 
     if not path.exists():
-        raise FileNotFoundError(f"Experiment results not found: {path}")
+        raise FileNotFoundError(
+            f"Experiment results not found: {path}"
+        )
 
     df = pd.read_csv(path)
 
@@ -54,7 +58,9 @@ def load_results(path):
     missing = required - set(df.columns)
 
     if missing:
-        raise ValueError(f"Missing required columns: {sorted(missing)}")
+        raise ValueError(
+            f"Missing required columns: {sorted(missing)}"
+        )
 
     successful = df[df["status"] == "success"].copy()
 
@@ -84,16 +90,26 @@ def load_recovery(path):
     missing = required - set(recovery.columns)
 
     if missing:
-        raise ValueError(f"Missing recovery columns: {sorted(missing)}")
+        raise ValueError(
+            f"Missing recovery columns: {sorted(missing)}"
+        )
 
     # Pandas reads empty CSV cells as NaN by default.
     # Convert missing error messages to empty strings.
-    recovery["analysis_error"] = recovery["analysis_error"].fillna("").astype(str)
+    recovery["analysis_error"] = (
+        recovery["analysis_error"]
+        .fillna("")
+        .astype(str)
+    )
 
     # Keep only expressions that were analyzed successfully.
-    recovery["analysis_error"] = recovery["analysis_error"].str.strip()
+    recovery["analysis_error"] = (
+        recovery["analysis_error"].str.strip()
+    )
 
-    valid_recovery = recovery[recovery["analysis_error"] == ""].copy()
+    valid_recovery = recovery[
+        recovery["analysis_error"] == ""
+    ].copy()
 
     print("\n===== SYMBOLIC RECOVERY CHECK =====")
     print("Total recovery records:", len(recovery))
@@ -113,10 +129,16 @@ def load_recovery(path):
 def calculate_group_summary(df, group_columns):
     """Calculate mean and sample standard deviation."""
 
-    available_metrics = [metric for metric in METRICS if metric in df.columns]
+    available_metrics = [
+        metric
+        for metric in METRICS
+        if metric in df.columns
+    ]
 
     summary = (
-        df.groupby(group_columns)[available_metrics].agg(["mean", "std"]).reset_index()
+        df.groupby(group_columns)[available_metrics]
+        .agg(["mean", "std"])
+        .reset_index()
     )
 
     summary.columns = [
@@ -136,7 +158,9 @@ def add_recovery_summary(summary, recovery, group_columns):
         return summary
 
     recovery_metrics = [
-        metric for metric in RECOVERY_METRICS if metric in recovery.columns
+        metric
+        for metric in RECOVERY_METRICS
+        if metric in recovery.columns
     ]
 
     if not recovery_metrics:
@@ -146,7 +170,10 @@ def add_recovery_summary(summary, recovery, group_columns):
         recovery.groupby(group_columns)
         .agg(
             analyzed_expressions=("analysis_error", "size"),
-            **{f"{metric}_rate": (metric, "mean") for metric in recovery_metrics},
+            **{
+                f"{metric}_rate": (metric, "mean")
+                for metric in recovery_metrics
+            },
         )
         .reset_index()
     )
@@ -270,10 +297,16 @@ def main():
     ]
 
     available_columns = [
-        column for column in display_columns if column in overall_summary.columns
+        column
+        for column in display_columns
+        if column in overall_summary.columns
     ]
 
-    print(overall_summary[available_columns].to_string(index=False))
+    print(
+        overall_summary[available_columns].to_string(
+            index=False
+        )
+    )
 
     print("\nSummary saved to:", output_path)
     print("\nSTAGE 4 SUMMARY COMPLETE")

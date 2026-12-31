@@ -1,3 +1,4 @@
+
 """
 Central configuration for the four-way VRC-GP ablation study.
 
@@ -17,6 +18,7 @@ COMMON_CONFIG = {
     "crossover_rate": 0.8,
     "mutation_rate": 0.2,
     "tournament_size": 3,
+
     # Keep constant optimization disabled for all four methods.
     "constant_optimization_rate": 0.0,
     "constant_optimization_iterations": 25,
@@ -48,14 +50,17 @@ ABLATION_CONFIGS = {
         "use_repair": False,
         "complexity_weight": 0.0,
     },
+
     "GP + Repair": {
         "use_repair": True,
         "complexity_weight": 0.0,
     },
+
     "GP + Complexity": {
         "use_repair": False,
         "complexity_weight": 0.01,
     },
+
     "Full VRC-GP": {
         "use_repair": True,
         "complexity_weight": 0.01,

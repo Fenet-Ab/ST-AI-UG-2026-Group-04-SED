@@ -1,114 +1,76 @@
-"""Validity repair for symbolic expression trees."""
+"""Validity repair for symbolic expression trees.
+
+Repair runs bottom-up, so every operator sees children that are already valid.
+At each operator, unit violations are fixed first and numerical domain
+violations second. Unit repair prefers, in order:
+
+1. converting the offending operand with a product of input variables
+   (see unit_bridge), which keeps the operand;
+2. reusing a compatible subtree of the operand;
+3. substituting a safe terminal.
+
+When the target's unit is known, the root is finally converted to it.
+"""
+
+import random
 
 import numpy as np
 
+from .domains import DOMAIN_EPSILON, domain_violation
+from .evaluator import evaluate_node
 from .nodes import (
     ConstantNode,
     PiNode,
     VariableNode,
     OperatorNode,
-    DIMENSION_SIZE,
+    DIMENSIONLESS,
 )
 from .tree import ExpressionTree
-from .evaluator import evaluate_node, MAX_EXP_INPUT
+from .unit_bridge import UnitBridge, build_product
 from .units import (
-    infer_dimension,
-    dimensions_equal,
-    is_dimensionless,
     DimensionError,
+    dimensions_equal,
+    infer_dimension,
+    is_dimensionless,
+    normalize_dimension,
+    operator_dimension,
 )
 
 
-def _validate_variable_dimensions(variable_dimensions, n_variables):
-    """Validate and normalize variable dimension vectors."""
-    if len(variable_dimensions) != n_variables:
-        raise ValueError(
-            "variable_dimensions length must match n_variables."
-        )
+# operator: (child to replace, safe value, log message)
+DOMAIN_FIXES = {
+    "/": (1, 1.0, "Replaced invalid division denominator with a safe constant."),
+    "^": (1, 1.0, "Replaced invalid power exponent with a safe constant."),
+    "ln": (0, 1.0, "Replaced invalid ln argument with a safe constant."),
+    "sqrt": (0, 1.0, "Replaced invalid sqrt argument with a safe constant."),
+    "exp": (0, 0.0, "Replaced invalid exp argument with a safe constant."),
+}
 
-    normalized = []
-    for dim in variable_dimensions:
-        if len(dim) != DIMENSION_SIZE or not np.all(np.isfinite(dim)):
-            raise ValueError(
-                f"Each variable dimension must contain "
-                f"{DIMENSION_SIZE} finite values."
-            )
-        normalized.append(tuple(float(v) for v in dim))
-    return normalized
+# Largest exponent allowed when snapping the power of a dimensional base.
+MAX_SNAPPED_EXPONENT = 4.0
 
 
-def _clone_node(node):
-    """Return an independent deep copy of a single AST node subtree."""
+def _clone(node):
     return ExpressionTree(node).copy().root
 
 
-def _find_subtree_with_dimension(node, target_dim, var_dims):
-    """Return a copy of the largest subtree inside node matching target_dim."""
-    try:
-        node_dim = infer_dimension(node, var_dims)
-        if dimensions_equal(node_dim, target_dim):
-            return _clone_node(node)
-    except DimensionError:
-        pass
-
-    if isinstance(node, OperatorNode):
-        for child in node.children:
-            match = _find_subtree_with_dimension(child, target_dim, var_dims)
-            if match is not None:
-                return match
-
-    return None
+def _height(node):
+    return ExpressionTree(node).depth()
 
 
-def _find_dimensionless_subtree(node, var_dims, operator=None, X=None, epsilon=1e-8):
-    """Return a copy of a dimensionless (and operator-safe) subtree if one exists."""
-    def is_safe_for_op(candidate):
-        if operator is None:
-            return True
-        if isinstance(candidate, ConstantNode):
-            if not np.isfinite(candidate.value):
-                return False
-            if operator == "ln" and candidate.value <= epsilon:
-                return False
-            if operator == "exp" and abs(candidate.value) > MAX_EXP_INPUT:
-                return False
-        if X is not None:
-            try:
-                vals = evaluate_node(candidate, X)
-                if not np.all(np.isfinite(vals)):
-                    return False
-                if operator == "ln" and np.any(vals <= epsilon):
-                    return False
-                if operator == "exp" and np.any(np.abs(vals) > MAX_EXP_INPUT):
-                    return False
-            except Exception:
-                return False
-        return True
-
-    try:
-        node_dim = infer_dimension(node, var_dims)
-        if is_dimensionless(node_dim) and is_safe_for_op(node):
-            return _clone_node(node)
-    except DimensionError:
-        pass
-
-    if isinstance(node, OperatorNode):
-        for child in node.children:
-            match = _find_dimensionless_subtree(
-                child, var_dims, operator=operator, X=X, epsilon=epsilon
-            )
-            if match is not None:
-                return match
-
-    return None
+def _subtrees_by_size(node):
+    """Return the node's subtrees, largest first."""
+    return sorted(
+        ExpressionTree(node).traverse(),
+        key=lambda n: ExpressionTree(n).size(),
+        reverse=True,
+    )
 
 
-def _find_variable_with_dimension(target_dim, var_dims):
-    """Return the first variable index matching target_dim, or None."""
-    for idx, dim in enumerate(var_dims):
-        if dimensions_equal(dim, target_dim):
-            return idx
-    return None
+def _snap_exponent(value):
+    """Return the nearest non-zero half-integer within the allowed range."""
+    magnitude = min(max(round(2.0 * abs(value)) / 2.0, 0.5), MAX_SNAPPED_EXPONENT)
+    return magnitude if value >= 0 else -magnitude
 
 
 def repair_expression(
@@ -116,10 +78,17 @@ def repair_expression(
     n_variables,
     X=None,
     max_depth=3,
-    epsilon=1e-8,
+    epsilon=DOMAIN_EPSILON,
     variable_dimensions=None,
+    target_dimension=None,
 ):
-    """Repair invalid constants, variables, dimensions, domains, and depth.
+    """Repair constants, variables, units, numerical domains, and depth.
+
+    Args:
+        variable_dimensions: One seven-component SI unit vector per input.
+            Unit rules are only enforced when it is supplied.
+        target_dimension: The target's unit. When supplied, the repaired root
+            is converted to it.
 
     Returns:
         repaired_tree: A repaired copy of the expression tree.
@@ -137,28 +106,126 @@ def repair_expression(
 
     X = None if X is None else np.asarray(X, dtype=float)
 
-    if X is not None:
-        if X.ndim != 2 or X.shape[1] != n_variables:
-            raise ValueError("X must have the expected number of features.")
+    if X is not None and (X.ndim != 2 or X.shape[1] != n_variables):
+        raise ValueError("X must have the expected number of features.")
 
-    var_dims = (
-        None
-        if variable_dimensions is None
-        else _validate_variable_dimensions(variable_dimensions, n_variables)
-    )
+    var_dims = bridge = target = None
 
-    repaired = tree.copy()
+    if variable_dimensions is not None:
+        if len(variable_dimensions) != n_variables:
+            raise ValueError(
+                "variable_dimensions length must match n_variables."
+            )
+        var_dims = [normalize_dimension(d) for d in variable_dimensions]
+        bridge = UnitBridge(var_dims, X)
+
+    if target_dimension is not None:
+        if var_dims is None:
+            raise ValueError("target_dimension requires variable_dimensions.")
+        target = normalize_dimension(target_dimension)
+
     repair_log = []
 
+    def unsafe(operator, children):
+        """Return whether the operator violates its numerical domain."""
+        if operator not in DOMAIN_FIXES:
+            return False
+
+        if X is not None:
+            values = [evaluate_node(child, X) for child in children]
+        else:
+            # Without data only constant operands can be judged.
+            if operator == "/":
+                known = isinstance(children[1], ConstantNode)
+            else:
+                known = all(isinstance(c, ConstantNode) for c in children)
+            if not known:
+                return False
+            values = [
+                np.array([c.value if isinstance(c, ConstantNode) else 1.0])
+                for c in children
+            ]
+
+        return domain_violation(operator, values, epsilon) is not None
+
+    def convert(node, required, max_height):
+        return bridge.convert(
+            node, infer_dimension(node, var_dims), required, max_height, random
+        )
+
+    def matching_subtree(node, required, operator=None):
+        """Return a copy of the largest subtree with the required unit."""
+        for candidate in _subtrees_by_size(node):
+            if dimensions_equal(
+                infer_dimension(candidate, var_dims), required
+            ) and not (operator and unsafe(operator, [candidate])):
+                return _clone(candidate)
+        return None
+
+    def repair_units(node, children, child_height):
+        """Fix the operands of one operator so that its unit rule holds."""
+        operator = node.operator
+        left_dim = infer_dimension(children[0], var_dims)
+
+        if operator in {"+", "-"}:
+            children[1] = (
+                convert(children[1], left_dim, child_height)
+                or matching_subtree(children[1], left_dim)
+                or _matching_terminal(children[0], left_dim)
+            )
+            repair_log.append(
+                f"Repaired dimensional mismatch at '{operator}' by converting "
+                f"the right operand."
+            )
+
+        elif operator == "^":
+            exponent = children[1]
+            if not is_dimensionless(left_dim):
+                children[1] = ConstantNode(
+                    _snap_exponent(exponent.value)
+                    if isinstance(exponent, ConstantNode)
+                    else 1.0
+                )
+            else:
+                children[1] = (
+                    convert(exponent, DIMENSIONLESS, child_height)
+                    or matching_subtree(exponent, DIMENSIONLESS)
+                    or ConstantNode(1.0)
+                )
+            repair_log.append(
+                "Repaired dimensional mismatch at '^' by replacing the "
+                "exponent."
+            )
+
+        else:  # sin, cos, ln, exp need a dimensionless argument
+            converted = convert(children[0], DIMENSIONLESS, child_height)
+            if converted is not None and unsafe(operator, [converted]):
+                converted = None
+            children[0] = (
+                converted
+                or matching_subtree(children[0], DIMENSIONLESS, operator)
+                or ConstantNode(1.0 if operator == "ln" else 0.0)
+            )
+            repair_log.append(
+                f"Repaired dimensional mismatch at '{operator}' by making "
+                f"the argument dimensionless."
+            )
+
+    def _matching_terminal(left, left_dim):
+        """Return a node with the left operand's unit."""
+        if not isinstance(left, OperatorNode):
+            return _clone(left)
+        for index, dimension in enumerate(var_dims):
+            if dimensions_equal(dimension, left_dim):
+                return VariableNode(index)
+        return _clone(left)
+
     def repair_node(node, depth=0):
-        # Prevent excessive expression depth: operators at max_depth
-        # would place their children at max_depth + 1.
+        # An operator at max_depth would place its children below the limit.
         if depth > max_depth or (
             depth == max_depth and isinstance(node, OperatorNode)
         ):
-            repair_log.append(
-                f"Replaced subtree exceeding depth {max_depth}."
-            )
+            repair_log.append(f"Replaced subtree exceeding depth {max_depth}.")
             return VariableNode(0)
 
         if isinstance(node, ConstantNode):
@@ -167,7 +234,6 @@ def repair_expression(
                     f"Replaced non-finite constant {node.value} with 1.0."
                 )
                 return ConstantNode(1.0)
-
             return ConstantNode(node.value)
 
         if isinstance(node, PiNode):
@@ -177,365 +243,74 @@ def repair_expression(
             if node.index >= n_variables:
                 new_index = node.index % n_variables
                 repair_log.append(
-                    f"Changed invalid variable X_{node.index} "
-                    f"to X_{new_index}."
+                    f"Changed invalid variable X_{node.index} to X_{new_index}."
                 )
                 return VariableNode(new_index)
-
             return VariableNode(node.index)
 
-        if isinstance(node, OperatorNode):
-            children = [
-                repair_node(child, depth + 1)
-                for child in node.children
-            ]
+        if not isinstance(node, OperatorNode):
+            repair_log.append(
+                f"Replaced unsupported node {type(node).__name__} with X_0."
+            )
+            return VariableNode(0)
 
-            # -------------------------------------------------
-            # Structure-preserving dimensional repair
-            # -------------------------------------------------
-            if var_dims is not None:
-                if node.operator in {"+", "-"}:
-                    left_dim = infer_dimension(children[0], var_dims)
-                    right_dim = infer_dimension(children[1], var_dims)
+        children = [repair_node(child, depth + 1) for child in node.children]
 
-                    if not dimensions_equal(left_dim, right_dim):
-                        reused = _find_subtree_with_dimension(
-                            children[1], left_dim, var_dims
-                        )
-                        if reused is not None:
-                            children[1] = reused
-                        elif isinstance(
-                            children[0],
-                            (VariableNode, ConstantNode, PiNode),
-                        ):
-                            children[1] = _clone_node(children[0])
-                        else:
-                            match_idx = _find_variable_with_dimension(
-                                left_dim, var_dims
-                            )
-                            if match_idx is not None:
-                                children[1] = VariableNode(match_idx)
-                            else:
-                                children[1] = _clone_node(children[0])
+        if var_dims is not None:
+            try:
+                operator_dimension(
+                    node.operator,
+                    children,
+                    [infer_dimension(child, var_dims) for child in children],
+                )
+            except DimensionError:
+                repair_units(node, children, max_depth - depth - 1)
 
-                        repair_log.append(
-                            f"Repaired dimensional mismatch at "
-                            f"'{node.operator}' by replacing incompatible "
-                            f"operand."
-                        )
+        if unsafe(node.operator, children):
+            slot, value, message = DOMAIN_FIXES[node.operator]
+            children[slot] = ConstantNode(value)
+            repair_log.append(message)
 
-                elif node.operator in {"sin", "cos", "ln", "exp"}:
-                    arg_dim = infer_dimension(children[0], var_dims)
+        return OperatorNode(node.operator, children)
 
-                    if not is_dimensionless(arg_dim):
-                        reused = _find_dimensionless_subtree(
-                            children[0],
-                            var_dims,
-                            operator=node.operator,
-                            X=X,
-                            epsilon=epsilon,
-                        )
-                        if reused is not None:
-                            children[0] = reused
-                        elif node.operator == "ln":
-                            children[0] = ConstantNode(1.0)
-                        else:
-                            children[0] = ConstantNode(0.0)
+    def convert_root(root):
+        """Give the root the target's unit, keeping as much as possible."""
+        if dimensions_equal(infer_dimension(root, var_dims), target):
+            return root
 
-                        repair_log.append(
-                            f"Repaired dimensional mismatch at "
-                            f"'{node.operator}' by making argument "
-                            f"dimensionless."
-                        )
+        for candidate in _subtrees_by_size(root):
+            converted = convert(candidate, target, max_depth)
+            if converted is not None:
+                repair_log.append(
+                    "Converted the expression to the target's unit."
+                )
+                return converted
 
-                elif node.operator == "^":
-                    base_dim = infer_dimension(children[0], var_dims)
-                    exp_dim = infer_dimension(children[1], var_dims)
-                    exponent_node = children[1]
+        fallback = [
+            VariableNode(index) for index, dimension in enumerate(var_dims)
+            if dimensions_equal(dimension, target)
+        ] or [
+            product
+            for _, powers in bridge.products(target)
+            for product in (build_product(powers),)
+            if _height(product) <= max_depth
+        ]
+        if not fallback and is_dimensionless(target):
+            fallback = [ConstantNode(1.0)]
+        if fallback:
+            repair_log.append(
+                "Replaced the expression with a terminal or product of the "
+                "target's unit."
+            )
+            return fallback[0]
 
-                    invalid_dim_power = (
-                        not is_dimensionless(exp_dim)
-                        or (
-                            isinstance(exponent_node, PiNode)
-                            and not is_dimensionless(base_dim)
-                        )
-                        or (
-                            not isinstance(exponent_node, ConstantNode)
-                            and not is_dimensionless(base_dim)
-                        )
-                    )
+        # No product of the inputs has the target's unit: leave the tree as it
+        # is, so that validation reports it as invalid.
+        return root
 
-                    if invalid_dim_power:
-                        children[1] = ConstantNode(1.0)
-                        repair_log.append(
-                            "Repaired dimensional mismatch at '^' by "
-                            "replacing exponent with a safe constant."
-                        )
+    root = repair_node(tree.copy().root)
 
-            # -------------------------------------------------
-            # Numerical domain safety repair
-            # -------------------------------------------------
-            if node.operator == "/":
-                denominator = children[1]
-                invalid_denominator = False
+    if target is not None:
+        root = convert_root(root)
 
-                if (
-                    isinstance(denominator, ConstantNode)
-                    and abs(denominator.value) <= epsilon
-                ):
-                    invalid_denominator = True
-
-                if X is not None:
-                    try:
-                        values = evaluate_node(denominator, X)
-
-                        if (
-                            not np.all(np.isfinite(values))
-                            or np.any(np.abs(values) <= epsilon)
-                        ):
-                            invalid_denominator = True
-
-                    except (ValueError, TypeError, FloatingPointError):
-                        invalid_denominator = True
-
-                if invalid_denominator:
-                    repair_log.append(
-                        "Replaced invalid division denominator with "
-                        "a safe constant."
-                    )
-                    children[1] = ConstantNode(1.0)
-
-            elif node.operator == "^":
-                base = children[0]
-                exponent = children[1]
-                invalid_power = False
-                invalid_base = False
-
-                if (
-                    isinstance(base, ConstantNode)
-                    and isinstance(exponent, ConstantNode)
-                ):
-                    if abs(base.value) <= epsilon and exponent.value < 0:
-                        invalid_power = True
-                    elif (
-                        base.value < 0
-                        and exponent.value != round(exponent.value)
-                    ):
-                        invalid_power = True
-                    else:
-                        with np.errstate(
-                            divide="ignore",
-                            invalid="ignore",
-                            over="ignore",
-                        ):
-                            val = np.power(base.value, exponent.value)
-                        if not np.isfinite(val):
-                            invalid_power = True
-
-                if X is not None:
-                    try:
-                        base_values = evaluate_node(base, X)
-                        exponent_values = evaluate_node(exponent, X)
-
-                        if not np.all(np.isfinite(base_values)):
-                            invalid_power = True
-                            invalid_base = True
-                        elif not np.all(np.isfinite(exponent_values)):
-                            invalid_power = True
-                        else:
-                            zero_base_negative_exp = np.any(
-                                (np.abs(base_values) <= epsilon)
-                                & (exponent_values < 0)
-                            )
-                            negative_base_fractional_exp = np.any(
-                                (base_values < 0)
-                                & (
-                                    exponent_values
-                                    != np.round(exponent_values)
-                                )
-                            )
-
-                            with np.errstate(
-                                divide="ignore",
-                                invalid="ignore",
-                                over="ignore",
-                            ):
-                                power_values = np.power(
-                                    base_values, exponent_values
-                                )
-
-                            if (
-                                zero_base_negative_exp
-                                or negative_base_fractional_exp
-                                or not np.all(np.isfinite(power_values))
-                            ):
-                                invalid_power = True
-
-                    except (
-                        ValueError,
-                        TypeError,
-                        FloatingPointError,
-                        OverflowError,
-                    ):
-                        invalid_power = True
-
-                if invalid_base:
-                    repair_log.append(
-                        "Replaced invalid power expression with "
-                        "a safe constant."
-                    )
-                    return ConstantNode(1.0)
-
-                if invalid_power:
-                    repair_log.append(
-                        "Replaced invalid power exponent with "
-                        "a safe constant."
-                    )
-                    children[1] = ConstantNode(1.0)
-
-            elif node.operator == "ln":
-                argument = children[0]
-                invalid_ln = False
-
-                if isinstance(argument, ConstantNode) and (
-                    not np.isfinite(argument.value)
-                    or argument.value <= epsilon
-                ):
-                    invalid_ln = True
-
-                if X is not None:
-                    try:
-                        arg_values = evaluate_node(argument, X)
-
-                        if (
-                            not np.all(np.isfinite(arg_values))
-                            or np.any(arg_values <= epsilon)
-                        ):
-                            invalid_ln = True
-
-                    except (
-                        ValueError,
-                        TypeError,
-                        FloatingPointError,
-                        OverflowError,
-                    ):
-                        invalid_ln = True
-
-                if invalid_ln:
-                    repair_log.append(
-                        "Replaced invalid ln argument with "
-                        "a safe constant."
-                    )
-                    children[0] = ConstantNode(1.0)
-
-            elif node.operator == "sqrt":
-                argument = children[0]
-                invalid_sqrt = False
-
-                if isinstance(argument, ConstantNode) and (
-                    not np.isfinite(argument.value)
-                    or argument.value < 0
-                ):
-                    invalid_sqrt = True
-
-                if X is not None:
-                    try:
-                        arg_values = evaluate_node(argument, X)
-
-                        if (
-                            not np.all(np.isfinite(arg_values))
-                            or np.any(arg_values < 0)
-                        ):
-                            invalid_sqrt = True
-
-                    except (
-                        ValueError,
-                        TypeError,
-                        FloatingPointError,
-                        OverflowError,
-                    ):
-                        invalid_sqrt = True
-
-                if invalid_sqrt:
-                    repair_log.append(
-                        "Replaced invalid sqrt argument with "
-                        "a safe constant."
-                    )
-                    children[0] = ConstantNode(1.0)
-
-            elif node.operator in {"sin", "cos"}:
-                argument = children[0]
-                invalid_trig = False
-
-                if isinstance(argument, ConstantNode) and (
-                    not np.isfinite(argument.value)
-                ):
-                    invalid_trig = True
-
-                if X is not None:
-                    try:
-                        arg_values = evaluate_node(argument, X)
-
-                        if not np.all(np.isfinite(arg_values)):
-                            invalid_trig = True
-
-                    except (
-                        ValueError,
-                        TypeError,
-                        FloatingPointError,
-                        OverflowError,
-                    ):
-                        invalid_trig = True
-
-                if invalid_trig:
-                    repair_log.append(
-                        f"Replaced invalid {node.operator} argument with "
-                        "a safe constant."
-                    )
-                    children[0] = ConstantNode(0.0)
-
-            elif node.operator == "exp":
-                argument = children[0]
-                invalid_exp = False
-
-                if isinstance(argument, ConstantNode) and (
-                    not np.isfinite(argument.value)
-                    or abs(argument.value) > MAX_EXP_INPUT
-                ):
-                    invalid_exp = True
-
-                if X is not None:
-                    try:
-                        arg_values = evaluate_node(argument, X)
-
-                        if (
-                            not np.all(np.isfinite(arg_values))
-                            or np.any(np.abs(arg_values) > MAX_EXP_INPUT)
-                        ):
-                            invalid_exp = True
-
-                    except (
-                        ValueError,
-                        TypeError,
-                        FloatingPointError,
-                        OverflowError,
-                    ):
-                        invalid_exp = True
-
-                if invalid_exp:
-                    repair_log.append(
-                        "Replaced invalid exp argument with "
-                        "a safe constant."
-                    )
-                    children[0] = ConstantNode(0.0)
-
-            return OperatorNode(node.operator, children)
-
-        repair_log.append(
-            f"Replaced unsupported node {type(node).__name__} with X_0."
-        )
-        return VariableNode(0)
-
-    repaired_tree = ExpressionTree(repair_node(repaired.root))
-
-    return repaired_tree, repair_log
+    return ExpressionTree(root), repair_log

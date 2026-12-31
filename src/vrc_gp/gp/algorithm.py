@@ -1,22 +1,44 @@
+
 """Genetic programming algorithm for symbolic equation discovery."""
 
 import random
 import time
-import tracemalloc
+from dataclasses import dataclass
 
 import numpy as np
 
-from ..expression.repair import repair_expression
-from ..expression.validation import validate_expression
-from .constant_optimization import (
-    LBFGS_MAX_ITERATIONS,
-    optimize_constants,
-)
-from .constant_optimization import SUPPORTED_METHODS as OPTIMIZATION_METHODS
-from .fitness import calculate_fitness, calculate_mdl_bic, calculate_rmse
 from .initialization import initialize_population
-from .operators import crossover, mutate
 from .selection import tournament_selection
+from .operators import mutate, crossover
+from .fitness import (
+    INVALID_FITNESS,
+    calculate_rmse,
+    calculate_fitness,
+    calculate_mdl_bic,
+)
+from .constant_optimization import (
+    optimize_constants,
+    LBFGS_MAX_ITERATIONS,
+    SUPPORTED_METHODS as OPTIMIZATION_METHODS,
+)
+from ..expression.repair import repair_expression
+from ..expression.tree import ExpressionTree
+from ..expression.unit_bridge import UnitBridge
+from ..expression.validation import validate_expression
+
+
+@dataclass
+class Candidate:
+    """A processed expression with its validity.
+
+    predictions holds its values on the training inputs, or None if they have
+    to be computed when needed.
+    """
+
+    tree: ExpressionTree
+    is_valid: bool
+    predictions: np.ndarray | None
+
 
 ABLATION_VARIANTS = {
     "vanilla": {
@@ -29,6 +51,11 @@ ABLATION_VARIANTS = {
         "use_complexity": False,
         "complexity_metric": "none",
     },
+    "repair_linear": {
+        "use_repair": True,
+        "use_complexity": True,
+        "complexity_metric": "linear",
+    },
     "complexity_only": {
         "use_repair": False,
         "use_complexity": True,
@@ -40,6 +67,12 @@ ABLATION_VARIANTS = {
         "complexity_metric": "mdl_bic",
     },
 }
+
+# How many copies per population member may be refused in one generation.
+REFUSALS_PER_MEMBER = 5
+
+# Stop after this many successive generations without a new expression.
+CONVERGED_GENERATIONS = 50
 
 COMPLEXITY_METRICS = {"none", "linear", "mdl_bic"}
 
@@ -66,6 +99,9 @@ def genetic_programming(
     use_complexity=None,
     complexity_metric="linear",
     optimize_elites_only=False,
+    target_dimension=None,
+    reject_invalid=False,
+    unique_population=False,
 ):
     """Evolve expression trees using genetic programming.
 
@@ -75,6 +111,22 @@ def genetic_programming(
         - Optional numerical constant optimization.
         - Optional validation diagnostics.
         - Generated-tree and invalid-tree tracking.
+
+    Handling of invalid expressions:
+        use_repair=True repairs them. reject_invalid=True discards them: they
+        receive INVALID_FITNESS and are never evaluated on the training data,
+        so they consume no evaluation budget. A tree that repair could not fix
+        is rejected as well. With both off, invalid trees compete normally
+        through the protected evaluator.
+
+    unique_population=True keeps at most one copy of an expression in each
+    generation, so that the population cannot converge to a single one.
+
+    An expression that was evaluated before, with the same constants, keeps
+    its stored result and is not charged to max_evaluations again.
+
+    target_dimension is the seven-component SI unit of y. When supplied, an
+    expression is valid only if its own unit equals it.
 
     Diagnostic definitions:
         generated_trees:
@@ -107,6 +159,12 @@ def genetic_programming(
 
     if not isinstance(use_repair, bool):
         raise ValueError("use_repair must be True or False.")
+
+    if not isinstance(reject_invalid, bool):
+        raise ValueError("reject_invalid must be True or False.")
+
+    if not isinstance(unique_population, bool):
+        raise ValueError("unique_population must be True or False.")
 
     if not isinstance(optimize_elites_only, bool):
         raise ValueError("optimize_elites_only must be True or False.")
@@ -153,6 +211,17 @@ def genetic_programming(
     if not isinstance(return_diagnostics, bool):
         raise ValueError("return_diagnostics must be True or False.")
 
+    if (
+        target_dimension is not None
+        and variable_dimensions is not None
+        and not UnitBridge(variable_dimensions, X).can_reach(target_dimension)
+    ):
+        raise ValueError(
+            "No product of the inputs has the target's unit without dividing "
+            "by, or taking a root of, an input that is unsafe for it on the "
+            "training data. Check the units, or omit target_dimension."
+        )
+
     if population_size < 2:
         raise ValueError("population_size must be at least 2.")
 
@@ -169,13 +238,17 @@ def genetic_programming(
         raise ValueError("mutation_rate must be between 0 and 1.")
 
     if not 0 <= constant_optimization_rate <= 1:
-        raise ValueError("constant_optimization_rate must be between 0 and 1.")
+        raise ValueError(
+            "constant_optimization_rate must be between 0 and 1."
+        )
 
     if tournament_size < 1:
         raise ValueError("tournament_size must be at least 1.")
 
     if constant_optimization_iterations < 1:
-        raise ValueError("constant_optimization_iterations must be at least 1.")
+        raise ValueError(
+            "constant_optimization_iterations must be at least 1."
+        )
 
     normalized_opt_method = str(constant_optimization_method).strip().lower()
     if normalized_opt_method not in OPTIMIZATION_METHODS:
@@ -197,7 +270,9 @@ def genetic_programming(
     )
 
     if not np.isfinite(complexity_weight) or complexity_weight < 0:
-        raise ValueError("complexity_weight must be non-negative and finite.")
+        raise ValueError(
+            "complexity_weight must be non-negative and finite."
+        )
 
     # ---------------------------------------------------------
     # 2. Initialize random generators and input data
@@ -252,25 +327,16 @@ def genetic_programming(
         "gradient_evaluations": 0,
         "total_evaluations": 0,
         "evaluation_budget": max_evaluations,
+        "repeated_expressions": 0,
         "budget_exhausted": False,
         "variant": normalized_variant,
         "use_repair": use_repair,
-        "use_complexity": use_complexity
-        if use_complexity is not None
-        else (effective_complexity_weight > 0),
+        "reject_invalid": reject_invalid,
+        "use_complexity": use_complexity if use_complexity is not None else (effective_complexity_weight > 0),
         "complexity_metric": effective_complexity_metric,
         "generation_log": [],
-        "peak_memory_mb": 0.0,
         "mean_generation_time_seconds": 0.0,
     }
-
-    # Track Python heap usage without clobbering an outer tracemalloc session.
-    started_tracemalloc = False
-    if not tracemalloc.is_tracing():
-        tracemalloc.start()
-        started_tracemalloc = True
-    else:
-        tracemalloc.reset_peak()
 
     def remaining_budget():
         if max_evaluations is None:
@@ -283,12 +349,24 @@ def genetic_programming(
         diagnostics["function_evaluations"] += opt_stats["function_evaluations"]
         diagnostics["gradient_evaluations"] += opt_stats["gradient_evaluations"]
         diagnostics["total_evaluations"] = (
-            diagnostics["function_evaluations"] + diagnostics["gradient_evaluations"]
+            diagnostics["function_evaluations"]
+            + diagnostics["gradient_evaluations"]
         )
         if opt_stats["budget_exhausted"]:
             diagnostics["budget_exhausted"] = True
 
+    # RMSE of every evaluated expression.
+    measured = {}
+    # Results of validation, without the predictions. Repair results are not
+    # kept, because repair chooses among several conversions at random.
+    validated = {}
+    # Results of constant optimization: text before -> tree after.
+    fitted = {}
+
     def run_constant_optimization(tree):
+        key = tree.to_string()
+        if key in fitted:
+            return fitted[key]
         remaining = remaining_budget()
         if remaining == 0:
             diagnostics["budget_exhausted"] = True
@@ -302,19 +380,18 @@ def genetic_programming(
             method=normalized_opt_method,
             max_evaluations=remaining,
             return_stats=True,
+            variable_dimensions=variable_dimensions,
         )
         record_opt_stats(opt_stats)
+        fitted[key] = optimized_tree
         return optimized_tree
 
     # ---------------------------------------------------------
     # 5. Repair function
     # ---------------------------------------------------------
 
-    def maybe_repair(tree):
-        """Repair an expression when repair is enabled."""
-
-        if not use_repair:
-            return tree
+    def repair(tree):
+        """Repair an invalid expression and record what was changed."""
 
         repaired_tree, repair_log = repair_expression(
             tree,
@@ -322,6 +399,7 @@ def genetic_programming(
             X=X,
             max_depth=max_depth,
             variable_dimensions=variable_dimensions,
+            target_dimension=target_dimension,
         )
 
         repair_stats["total_calls"] += 1
@@ -333,8 +411,8 @@ def genetic_programming(
 
             diagnostics["repaired_trees"] += 1
 
-            for repair in repair_log:
-                repair_type = repair.split(".")[0]
+            for entry in repair_log:
+                repair_type = entry.split(".")[0]
 
                 repair_stats["repair_types"][repair_type] = (
                     repair_stats["repair_types"].get(repair_type, 0) + 1
@@ -370,31 +448,80 @@ def genetic_programming(
     # 7. Validate and optionally repair one candidate
     # ---------------------------------------------------------
 
-    def process_candidate(tree):
-        """Validate, optionally repair, and validate again."""
-
-        before = validate_expression(
+    def validate(tree):
+        key = tree.to_string()
+        if key in validated:
+            return validated[key]
+        result = validate_expression(
             tree,
             X,
             max_depth=max_depth,
             variable_dimensions=variable_dimensions,
+            target_dimension=target_dimension,
         )
+        # Predictions are too large to keep for every expression.
+        validated[key] = {**result, "predictions": None}
+        return result
 
+    def process_candidate(tree):
+        """Validate a tree, repair it if needed, and validate it again."""
+
+        result = validate(tree)
         diagnostics["expressions_checked"] += 1
-        record_validation(before, "before")
+        record_validation(result, "before")
 
-        processed_tree = maybe_repair(tree)
+        if use_repair and not result["is_valid"]:
+            tree = repair(tree)
+            result = validate(tree)
 
-        after = validate_expression(
-            processed_tree,
+        record_validation(result, "after")
+
+        return Candidate(tree, result["is_valid"], result["predictions"])
+
+    def score(tree, rmse):
+        """Return the fitness of a tree under the active objective."""
+        if effective_complexity_metric == "mdl_bic":
+            return calculate_mdl_bic(tree, X, y, rmse=rmse)
+        return calculate_fitness(
+            tree,
             X,
-            max_depth=max_depth,
-            variable_dimensions=variable_dimensions,
+            y,
+            complexity_weight=(
+                0.0
+                if effective_complexity_metric == "none"
+                else effective_complexity_weight
+            ),
+            rmse=rmse,
         )
 
-        record_validation(after, "after")
+    def evaluate_candidate(candidate):
+        """Return the training RMSE of a candidate.
 
-        return processed_tree
+        Only a new expression is charged to the budget.
+        """
+        if not candidate.is_valid and (use_repair or reject_invalid):
+            return INVALID_FITNESS
+
+        key = candidate.tree.to_string()
+        if key in measured:
+            diagnostics["repeated_expressions"] += 1
+            return measured[key]
+
+        if remaining_budget() == 0:
+            diagnostics["budget_exhausted"] = True
+            return float("inf")
+
+        diagnostics["function_evaluations"] += 1
+        diagnostics["total_evaluations"] = (
+            diagnostics["function_evaluations"]
+            + diagnostics["gradient_evaluations"]
+        )
+        # calculate_rmse evaluates the tree if its predictions were not kept.
+        rmse = calculate_rmse(
+            candidate.tree, X, y, predictions=candidate.predictions
+        )
+        measured[key] = rmse
+        return rmse
 
     # ---------------------------------------------------------
     # 8. Generate and process initial population
@@ -409,7 +536,10 @@ def genetic_programming(
     # Count every tree in the initial population.
     diagnostics["generated_trees"] += len(population)
 
-    population = [process_candidate(individual) for individual in population]
+    population = [
+        process_candidate(individual)
+        for individual in population
+    ]
 
     # ---------------------------------------------------------
     # 9. Initialize best solution and history
@@ -425,51 +555,26 @@ def genetic_programming(
     # 10. Main genetic programming loop
     # ---------------------------------------------------------
 
+    generations_without_evaluation = 0
+
     for generation in range(generations):
         gen_start = time.perf_counter()
+        evaluations_before = diagnostics["total_evaluations"]
 
         # Calculate prediction errors (counting each evaluation in budget).
-        rmse_scores = []
-        for individual in population:
-            remaining = remaining_budget()
-            if remaining == 0:
-                diagnostics["budget_exhausted"] = True
-                rmse_scores.append(float("inf"))
-                continue
-            rmse = calculate_rmse(individual, X, y)
-            diagnostics["function_evaluations"] += 1
-            diagnostics["total_evaluations"] = (
-                diagnostics["function_evaluations"]
-                + diagnostics["gradient_evaluations"]
-            )
-            rmse_scores.append(rmse)
+        rmse_scores = [
+            evaluate_candidate(candidate) for candidate in population
+        ]
+        fitness_scores = [
+            score(candidate.tree, rmse)
+            for candidate, rmse in zip(population, rmse_scores)
+        ]
 
-        # Calculate fitness according to the active ablation switch.
-        if effective_complexity_metric == "mdl_bic":
-            fitness_scores = [
-                calculate_mdl_bic(
-                    individual,
-                    X,
-                    y,
-                    rmse=rmse,
-                )
-                for individual, rmse in zip(population, rmse_scores)
-            ]
+        # A population that yields only known expressions has converged.
+        if diagnostics["total_evaluations"] > evaluations_before:
+            generations_without_evaluation = 0
         else:
-            fitness_scores = [
-                calculate_fitness(
-                    individual,
-                    X,
-                    y,
-                    complexity_weight=(
-                        0.0
-                        if effective_complexity_metric == "none"
-                        else effective_complexity_weight
-                    ),
-                    rmse=rmse,
-                )
-                for individual, rmse in zip(population, rmse_scores)
-            ]
+            generations_without_evaluation += 1
 
         # Find the best individual.
         best_index = int(np.argmin(fitness_scores))
@@ -477,7 +582,8 @@ def genetic_programming(
 
         if generation_best_score < best_score:
             best_score = generation_best_score
-            best_tree = population[best_index].copy()
+            best = population[best_index]
+            best_tree = best.tree
             best_rmse = rmse_scores[best_index]
 
         # Memetic elite-only polish: spend gradient budget only on the best
@@ -491,38 +597,19 @@ def genetic_programming(
             tree_key = best_tree.to_string()
             if tree_key not in polished_elites:
                 polished_elites.add(tree_key)
-                polished = run_constant_optimization(best_tree)
-                polished = process_candidate(polished)
-                polished_key = polished.to_string()
+                polished = process_candidate(
+                    run_constant_optimization(best_tree)
+                )
+                polished_key = polished.tree.to_string()
                 if polished_key != tree_key:
                     polished_elites.add(polished_key)
-                    remaining = remaining_budget()
-                    if remaining != 0:
-                        polished_rmse = calculate_rmse(polished, X, y)
-                        diagnostics["function_evaluations"] += 1
-                        diagnostics["total_evaluations"] = (
-                            diagnostics["function_evaluations"]
-                            + diagnostics["gradient_evaluations"]
-                        )
-                        if effective_complexity_metric == "mdl_bic":
-                            polished_score = calculate_mdl_bic(
-                                polished, X, y, rmse=polished_rmse
-                            )
-                        else:
-                            polished_score = calculate_fitness(
-                                polished,
-                                X,
-                                y,
-                                complexity_weight=(
-                                    0.0
-                                    if effective_complexity_metric == "none"
-                                    else effective_complexity_weight
-                                ),
-                                rmse=polished_rmse,
-                            )
+                    if remaining_budget() != 0:
+                        polished_rmse = evaluate_candidate(polished)
+                        polished_score = score(polished.tree, polished_rmse)
                         if polished_score < best_score:
                             best_score = polished_score
-                            best_tree = polished.copy()
+                            best = polished
+                            best_tree = best.tree
                             best_rmse = polished_rmse
 
         history.append(best_rmse)
@@ -538,43 +625,57 @@ def genetic_programming(
             )
 
         # Preserve the best solution (elitism).
-        if diagnostics["budget_exhausted"]:
+        if (
+            diagnostics["budget_exhausted"]
+            or generations_without_evaluation >= CONVERGED_GENERATIONS
+        ):
             gen_elapsed = time.perf_counter() - gen_start
-            cur_mem, peak_mem = tracemalloc.get_traced_memory()
-            peak_mb = peak_mem / (1024 * 1024)
-            diagnostics["peak_memory_mb"] = max(
-                diagnostics["peak_memory_mb"], round(peak_mb, 4)
-            )
-            diagnostics["generation_log"].append(
-                {
-                    "generation": generation + 1,
-                    "best_fitness": float(best_score),
-                    "best_rmse": float(best_rmse),
-                    "best_size": int(best_tree.size()),
-                    "best_depth": int(best_tree.depth()),
-                    "time_seconds": round(gen_elapsed, 6),
-                    "memory_current_mb": round(cur_mem / (1024 * 1024), 4),
-                    "memory_peak_mb": round(peak_mb, 4),
-                    "total_evaluations": int(diagnostics["total_evaluations"]),
-                }
-            )
+            diagnostics["generation_log"].append({
+                "generation": generation + 1,
+                "best_fitness": float(best_score),
+                "best_rmse": float(best_rmse),
+                "best_size": int(best_tree.size()),
+                "best_depth": int(best_tree.depth()),
+                "time_seconds": round(gen_elapsed, 6),
+                "total_evaluations": int(diagnostics["total_evaluations"]),
+            })
             break
 
-        new_population = [best_tree.copy()]
+        new_population = [best]
+        present = {best.tree.to_string()}
+        # Copies are only refused for a while, so that a generation ends even
+        # if the search space has fewer expressions than the population.
+        refusals_left = (
+            REFUSALS_PER_MEMBER * population_size if unique_population else 0
+        )
+
+        def is_refused(tree):
+            """Whether the tree is a copy that may not join the generation."""
+            nonlocal refusals_left
+            if refusals_left == 0:
+                return False
+            key = tree.to_string()
+            if key in present:
+                refusals_left -= 1
+                return True
+            present.add(key)
+            return False
+        trees = [candidate.tree for candidate in population]
 
         # -----------------------------------------------------
         # 11. Generate offspring
         # -----------------------------------------------------
 
         while len(new_population) < population_size:
+
             parent1 = tournament_selection(
-                population,
+                trees,
                 fitness_scores,
                 tournament_size,
             )
 
             parent2 = tournament_selection(
-                population,
+                trees,
                 fitness_scores,
                 tournament_size,
             )
@@ -610,9 +711,13 @@ def genetic_programming(
 
             # Draw both optimization decisions in the same order,
             # regardless of whether the second offspring is retained.
-            child1_optimized = random.random() < constant_optimization_rate
+            child1_optimized = (
+                random.random() < constant_optimization_rate
+            )
 
-            child2_optimized = random.random() < constant_optimization_rate
+            child2_optimized = (
+                random.random() < constant_optimization_rate
+            )
 
             # -------------------------------------------------
             # 12. Process first offspring
@@ -621,52 +726,43 @@ def genetic_programming(
             child1 = process_candidate(child1)
 
             if child1_optimized and not optimize_elites_only:
-                child1 = run_constant_optimization(child1)
+                child1 = run_constant_optimization(child1.tree)
 
                 # Validate and optionally repair after optimization.
                 child1 = process_candidate(child1)
 
-            new_population.append(child1)
+            if not is_refused(child1.tree):
+                new_population.append(child1)
 
             # -------------------------------------------------
             # 13. Process second offspring only if retained
             # -------------------------------------------------
 
             if len(new_population) < population_size:
+
                 child2 = process_candidate(child2)
 
                 if child2_optimized and not optimize_elites_only:
-                    child2 = run_constant_optimization(child2)
+                    child2 = run_constant_optimization(child2.tree)
 
                     # Validate and optionally repair after optimization.
                     child2 = process_candidate(child2)
 
-                new_population.append(child2)
+                if not is_refused(child2.tree):
+                    new_population.append(child2)
 
         population = new_population
 
         gen_elapsed = time.perf_counter() - gen_start
-        cur_mem, peak_mem = tracemalloc.get_traced_memory()
-        peak_mb = peak_mem / (1024 * 1024)
-        diagnostics["peak_memory_mb"] = max(
-            diagnostics["peak_memory_mb"], round(peak_mb, 4)
-        )
-        diagnostics["generation_log"].append(
-            {
-                "generation": generation + 1,
-                "best_fitness": float(best_score),
-                "best_rmse": float(best_rmse),
-                "best_size": int(best_tree.size()),
-                "best_depth": int(best_tree.depth()),
-                "time_seconds": round(gen_elapsed, 6),
-                "memory_current_mb": round(cur_mem / (1024 * 1024), 4),
-                "memory_peak_mb": round(peak_mb, 4),
-                "total_evaluations": int(diagnostics["total_evaluations"]),
-            }
-        )
-
-    if started_tracemalloc:
-        tracemalloc.stop()
+        diagnostics["generation_log"].append({
+            "generation": generation + 1,
+            "best_fitness": float(best_score),
+            "best_rmse": float(best_rmse),
+            "best_size": int(best_tree.size()),
+            "best_depth": int(best_tree.depth()),
+            "time_seconds": round(gen_elapsed, 6),
+            "total_evaluations": int(diagnostics["total_evaluations"]),
+        })
 
     if diagnostics["generation_log"]:
         diagnostics["mean_generation_time_seconds"] = round(
@@ -682,23 +778,37 @@ def genetic_programming(
     if use_repair:
         print("\nRepair Statistics:")
 
-        print(f"Total repair calls: {repair_stats['total_calls']}")
+        print(
+            f"Total repair calls: {repair_stats['total_calls']}"
+        )
 
-        print(f"Expressions changed: {repair_stats['changed_expressions']}")
+        print(
+            f"Expressions changed: "
+            f"{repair_stats['changed_expressions']}"
+        )
 
-        print(f"Repaired trees: {repair_stats['repaired_trees']}")
+        print(
+            f"Repaired trees: "
+            f"{repair_stats['repaired_trees']}"
+        )
 
-        print(f"Total repair operations: {repair_stats['total_repairs']}")
+        print(
+            f"Total repair operations: "
+            f"{repair_stats['total_repairs']}"
+        )
 
-        print(f"Repair types: {repair_stats['repair_types']}")
+        print(
+            f"Repair types: {repair_stats['repair_types']}"
+        )
 
-        if repair_stats["total_calls"] > 0:
+        if diagnostics["expressions_checked"] > 0:
             repair_percentage = (
-                repair_stats["repaired_trees"] / repair_stats["total_calls"]
+                repair_stats["repaired_trees"]
+                / diagnostics["expressions_checked"]
             ) * 100
 
             print(
-                f"Percentage of calls that changed expressions: "
+                f"Percentage of processed expressions repaired: "
                 f"{repair_percentage:.2f}%"
             )
 
@@ -717,11 +827,15 @@ def genetic_programming(
     # Calculate invalid-tree rates using the number of trees
     # actually validated at each stage.
     diagnostics["invalid_rate_before_pct"] = (
-        (invalid_before / checks_before) * 100 if checks_before > 0 else 0.0
+        (invalid_before / checks_before) * 100
+        if checks_before > 0
+        else 0.0
     )
 
     diagnostics["invalid_rate_after_pct"] = (
-        (invalid_after / checks_after) * 100 if checks_after > 0 else 0.0
+        (invalid_after / checks_after) * 100
+        if checks_after > 0
+        else 0.0
     )
 
     # Calculate the percentage of invalid trees fixed by repair.
